@@ -23,7 +23,7 @@ export function FileManagerApp() {
                 {items.map((item) => (
                     <button
                         key={item.appId}
-                        onClick={() =>
+                        onDoubleClick={() =>
                             openWindow({
                                 id: item.appId,
                                 title: item.name,
@@ -35,7 +35,8 @@ export function FileManagerApp() {
                                 height: item.height,
                             })
                         }
-                        className="flex flex-col items-center gap-1 p-3 rounded-sm hover:bg-white/5 border border-gray-700/40 transition-colors"
+                        title={`Double-click to open ${item.name}`}
+                        className="flex flex-col items-center gap-1 p-3 rounded-sm hover:bg-white/5 border border-gray-700/40 transition-colors cursor-pointer select-none"
                     >
                         <span className="text-2xl">{item.icon}</span>
                         <span className="text-[11px]">{item.name}</span>

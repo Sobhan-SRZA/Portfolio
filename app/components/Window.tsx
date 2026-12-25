@@ -1,6 +1,7 @@
 "use client";
 
 import { Rnd } from "react-rnd";
+import { motion } from "framer-motion";
 import { useWindowStore, WindowState } from "../store/useWindowStore";
 
 interface WindowProps {
@@ -16,7 +17,7 @@ export function Window({ window: win }: WindowProps) {
     const updateWindowSize = useWindowStore((s) => s.updateWindowSize);
     const isActive = useWindowStore((s) => s.activeWindowId === win.id);
 
-    if (win.isMinimized) return null;
+    const minimized = win.isMinimized;
 
     return (
         <Rnd
@@ -36,11 +37,22 @@ export function Window({ window: win }: WindowProps) {
                 updateWindowPosition(win.id, position.x, position.y);
             }}
             onMouseDown={() => focusWindow(win.id)}
-            style={{ zIndex: win.zIndex }}
-            enableResizing={!win.isMaximized}
-            disableDragging={win.isMaximized}
+            style={{
+                zIndex: win.zIndex,
+                // در حالت مینیمایز، اجازه نده کلیک‌ها به پنجره برسن
+                pointerEvents: minimized ? "none" : "auto",
+            }}
+            enableResizing={!win.isMaximized && !minimized}
+            disableDragging={win.isMaximized || minimized}
         >
-            <div
+            <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{
+                    opacity: minimized ? 0 : 1,
+                    scale: minimized ? 0.85 : 1,
+                }}
+                exit={{ opacity: 0, scale: 0.92 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
                 className={`flex flex-col w-full h-full border ${isActive
                     ? "border-[#FFE083]/60 shadow-lg"
                     : "border-gray-600 shadow-md"
@@ -84,7 +96,7 @@ export function Window({ window: win }: WindowProps) {
                 <div className="flex-1 overflow-auto p-4 text-sm bg-[#1e2226]">
                     {win.content}
                 </div>
-            </div>
+            </motion.div>
         </Rnd>
     );
 }
