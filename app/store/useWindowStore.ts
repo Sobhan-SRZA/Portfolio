@@ -25,6 +25,7 @@ interface WindowStore {
     focusWindow: (id: string) => void;
     updateWindowPosition: (id: string, x: number, y: number) => void;
     updateWindowSize: (id: string, width: number, height: number) => void;
+    hydrateWindows: (windows: WindowState[], activeWindowId: string | null) => void; // ← جدید
 }
 
 export const useWindowStore = create<WindowStore>((set, get) => ({
@@ -100,4 +101,6 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
                 w.id === id ? { ...w, width, height } : w
             ),
         })),
+
+    hydrateWindows: (windows, activeWindowId) => set({ windows, activeWindowId }),
 }));

@@ -1,32 +1,49 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useWindowStore } from "../store/useWindowStore";
-import { MenuIcon } from "./icons/OSIcons";
-
 import { APP_LIST, appToWindowState } from "../lib/apps";
 
 export function StartMenu({ onClose }: { onClose: () => void }) {
     const openWindow = useWindowStore((s) => s.openWindow);
+    const menuRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handler = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            // اگر داخل منو کلیک شد، نبند
+            if (menuRef.current?.contains(target)) return;
+            // اگر روی دکمه‌ی بازکننده‌ی منو کلیک شد، Panel خودش toggle می‌کنه
+            if (target.closest("[data-start-menu-trigger]")) return;
+            onClose();
+        };
+        document.addEventListener("mousedown", handler);
+        return () => document.removeEventListener("mousedown", handler);
+    }, [onClose]);
 
     return (
         <div
-            className="absolute bottom-10 left-2 w-80 bg-[#1e2226] border border-gray-600/60 rounded-sm shadow-2xl z-50 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
+            ref={menuRef}
+            className="absolute bottom-10 left-2 w-72 bg-[#1e2226] border border-gray-600/60 rounded-md shadow-2xl z-50 overflow-hidden"
         >
-            <div className="flex items-center gap-2 px-3 py-2 bg-[#2d3436] border-b border-gray-700/50">
-                <MenuIcon size={18} />
-                <span className="text-xs font-semibold text-gray-200">Linux Lite Menu</span>
+            <div className="px-3 py-2 bg-[#2d3436] border-b border-gray-700/50">
+                <span className="text-xs font-semibold text-gray-200">Applications</span>
             </div>
 
-            <div className="p-2 grid grid-cols-2 gap-1">
+            <div className="py-1 max-h-96 overflow-y-auto">
                 {APP_LIST.map((app) => (
                     <button
                         key={app.id}
-                        onClick={() => { openWindow(appToWindowState(app)); onClose(); }}
-                        className="flex flex-col items-center gap-1 p-2 rounded-sm hover:bg-[#FFE083]/10 transition-colors"
+                        onClick={() => {
+                            openWindow(appToWindowState(app));
+                            onClose();
+                        }}
+                        className="w-full flex items-center gap-3 px-3 py-2 text-xs text-gray-200 hover:bg-[#FFE083]/10 hover:text-[#FFE083] transition-colors text-left"
                     >
-                        <app.Icon size={24} />
-                        <span className="text-[10px] text-gray-300">{app.title}</span>
+                        <div className="w-6 h-6 flex items-center justify-center shrink-0">
+                            <app.Icon size={18} />
+                        </div>
+                        <span>{app.title}</span>
                     </button>
                 ))}
             </div>

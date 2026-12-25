@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
 import { motion } from "framer-motion";
 import { useWindowStore, WindowState } from "../store/useWindowStore";
+import { APPS, type AppId } from "../lib/apps";
 
 interface WindowProps {
     window: WindowState;
@@ -19,6 +20,9 @@ export function Window({ window: win }: WindowProps) {
     const isActive = useWindowStore((s) => s.activeWindowId === win.id);
 
     const minimized = win.isMinimized;
+
+    const app = APPS[win.id as AppId];
+    const IconComp = app?.Icon;
 
     const [transitioning, setTransitioning] = useState(false);
     const isFirstToggle = useRef(true);
@@ -37,7 +41,7 @@ export function Window({ window: win }: WindowProps) {
             position={win.isMaximized ? { x: 0, y: 0 } : { x: win.x, y: win.y }}
             size={
                 win.isMaximized
-                    ? { width: "100%", height:"100%" }
+                    ? { width: "100%", height: "100%" }
                     : { width: win.width, height: win.height }
             }
             minWidth={320}
@@ -69,24 +73,27 @@ export function Window({ window: win }: WindowProps) {
                 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className={`flex flex-col w-full h-full border ${
-                    isActive
-                        ? "border-[#FFE083]/60 shadow-lg"
-                        : "border-gray-600 shadow-md"
-                } bg-[#1e2226] text-gray-200 overflow-hidden`}
+                className={`flex flex-col w-full h-full border ${isActive
+                    ? "border-[#FFE083]/60 shadow-lg"
+                    : "border-gray-600 shadow-md"
+                    } bg-[#1e2226] text-gray-200 overflow-hidden`}
             >
                 {/* نوار عنوان — بدون cursor-move */}
                 <div
-                    className={`window-title-bar flex items-center justify-between px-2 py-1 select-none ${
-                        isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
-                    }`}
+                    className={`window-title-bar flex items-center justify-between px-2 py-1 select-none ${isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
+                        }`}
                     style={{ cursor: "default" }}
                     onDoubleClick={() => maximizeWindow(win.id)}
                 >
                     <div className="flex items-center gap-2">
-                        <span className="text-sm">{win.icon}</span>
+                        {IconComp ? (
+                            <IconComp size={14} />
+                        ) : (
+                            <span className="text-sm">{win.icon}</span>
+                        )}
                         <span className="text-xs font-medium truncate">{win.title}</span>
                     </div>
+
                     <div className="flex items-center gap-1">
                         <button
                             onClick={() => minimizeWindow(win.id)}

@@ -1,16 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence } from "framer-motion";
-import { useWindowStore } from "../store/useWindowStore";
+import { useWindowStore, type WindowState } from "../store/useWindowStore";
 import { Window } from "./Window";
 import { APP_LIST, APPS, appToWindowState, type AppId } from "../lib/apps";
+import { STORAGE_KEYS, loadJSON, saveJSON } from "../lib/storage";
 
 const GRID_X = 16, GRID_Y = 16, CELL_W = 84, CELL_H = 88;
 const ICON_W = 80, ICON_H = 84, DRAG_THRESHOLD = 5;
 
 type GridPos = { col: number; row: number };
+
+type SavedWindow = {
+    id: string;
+    title: string;
+    icon: string;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    isMinimized: boolean;
+    isMaximized: boolean;
+    zIndex: number;
+};
 
 function findNearestFreeCell(
     targetCol: number, targetRow: number,
@@ -34,6 +48,8 @@ function findNearestFreeCell(
 export function Desktop() {
     const windows = useWindowStore((s) => s.windows);
     const openWindow = useWindowStore((s) => s.openWindow);
+    const hydrateWindows = useWindowStore((s) => s.hydrateWindows);
+
     const containerRef = useRef<HTMLDivElement>(null);
     const dragDistanceRef = useRef(0);
     const [selectedIconId, setSelectedIconId] = useState<string | null>(null);
@@ -51,6 +67,56 @@ export function Desktop() {
         positions[id] ?? { col: 0, row: index };
     const pixelX = (col: number) => GRID_X + col * CELL_W;
     const pixelY = (row: number) => GRID_Y + row * CELL_H;
+
+    // ─── Load persisted desktop icon positions ───
+    useEffect(() => {
+        const saved = loadJSON<Record<string, GridPos>>(STORAGE_KEYS.DESKTOP_POSITIONS, {});
+        if (Object.keys(saved).length > 0) {
+            setPositions(saved);
+        }
+    }, []);
+
+    // ─── Save positions on change (skip empty) ───
+    useEffect(() => {
+        if (Object.keys(positions).length === 0) return;
+        saveJSON(STORAGE_KEYS.DESKTOP_POSITIONS, positions);
+    }, [positions]);
+
+    // ─── Restore persisted windows on mount ───
+    useEffect(() => {
+        const saved = loadJSON<SavedWindow[]>(STORAGE_KEYS.WINDOWS, []);
+        if (saved.length === 0) return;
+        const restored = saved.map((s) => {
+            const app = APPS[s.id as AppId];
+            if (!app) return null;
+            return {
+                ...s,
+                title: app.title,
+                icon: app.emojiIcon,
+                content: app.content,
+            } as WindowState;
+        }).filter((w): w is WindowState => w !== null);
+        if (restored.length > 0) {
+            const activeId = saved.find((s) => !s.isMinimized)?.id ?? null;
+            hydrateWindows(restored, activeId);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    // ─── Save windows on change (skip initial mount) ───
+    const didMountWindows = useRef(false);
+    useEffect(() => {
+        if (!didMountWindows.current) {
+            didMountWindows.current = true;
+            return;
+        }
+        const serializable: SavedWindow[] = windows.map((w) => ({
+            id: w.id, title: w.title, icon: w.icon,
+            x: w.x, y: w.y, width: w.width, height: w.height,
+            isMinimized: w.isMinimized, isMaximized: w.isMaximized, zIndex: w.zIndex,
+        }));
+        saveJSON(STORAGE_KEYS.WINDOWS, serializable);
+    }, [windows]);
 
     const onPointerDown = (itemId: string, index: number) =>
         (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -136,7 +202,6 @@ export function Desktop() {
                         onDoubleClick={(e) => {
                             if (dragDistanceRef.current > DRAG_THRESHOLD) { e.stopPropagation(); return; }
                             e.stopPropagation();
-                            // روت و URL رو RouteSync هندل می‌کنه
                             openWindow(appToWindowState(APPS[item.id]));
                             setSelectedIconId(null);
                         }}
