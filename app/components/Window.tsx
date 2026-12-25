@@ -20,7 +20,6 @@ export function Window({ window: win }: WindowProps) {
 
     const minimized = win.isMinimized;
 
-    // فقط در لحظه‌ی تغییر isMaximized، ترنزیشن CSS را فعال کن
     const [transitioning, setTransitioning] = useState(false);
     const isFirstToggle = useRef(true);
     useEffect(() => {
@@ -38,7 +37,7 @@ export function Window({ window: win }: WindowProps) {
             position={win.isMaximized ? { x: 0, y: 0 } : { x: win.x, y: win.y }}
             size={
                 win.isMaximized
-                    ? { width: "100%", height: "100%" }
+                    ? { width: "100%", height:100 }
                     : { width: win.width, height: win.height }
             }
             minWidth={320}
@@ -52,11 +51,9 @@ export function Window({ window: win }: WindowProps) {
             }}
             onMouseDown={() => focusWindow(win.id)}
             style={{
-                // z-index: 20+ (بالای آیکون‌ها 10-11، زیر پنل 50)
                 zIndex: 20 + win.zIndex,
-                // در حالت مینیمایز، کلیک‌ها به پنجره نرسن
                 pointerEvents: minimized ? "none" : "auto",
-                // انیمیشن نرم هنگام مکسیمایز/آنمکسیمایز
+                cursor: "default",
                 transition: transitioning
                     ? "left 0.3s ease-in-out, top 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out"
                     : undefined,
@@ -72,15 +69,18 @@ export function Window({ window: win }: WindowProps) {
                 }}
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.18, ease: "easeOut" }}
-                className={`flex flex-col w-full h-full border ${isActive
+                className={`flex flex-col w-full h-full border ${
+                    isActive
                         ? "border-[#FFE083]/60 shadow-lg"
                         : "border-gray-600 shadow-md"
-                    } bg-[#1e2226] text-gray-200 overflow-hidden`}
+                } bg-[#1e2226] text-gray-200 overflow-hidden`}
             >
-                {/* نوار عنوان XFCE — دابل‌کلیک برای مکسیمایز/آنمکسیمایز */}
+                {/* نوار عنوان — بدون cursor-move */}
                 <div
-                    className={`window-title-bar flex items-center justify-between px-2 py-1 select-none cursor-move ${isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
-                        }`}
+                    className={`window-title-bar flex items-center justify-between px-2 py-1 select-none ${
+                        isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
+                    }`}
+                    style={{ cursor: "default" }}
                     onDoubleClick={() => maximizeWindow(win.id)}
                 >
                     <div className="flex items-center gap-2">
