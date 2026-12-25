@@ -68,6 +68,8 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
             windows: state.windows.map((w) =>
                 w.id === id ? { ...w, isMinimized: true } : w
             ),
+            activeWindowId:
+                state.activeWindowId === id ? null : state.activeWindowId,
         })),
 
     maximizeWindow: (id) =>

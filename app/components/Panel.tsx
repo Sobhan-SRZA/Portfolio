@@ -2,23 +2,13 @@
 import { useEffect, useState } from "react";
 import { useWindowStore } from "../store/useWindowStore";
 import { StartMenu } from "./StartMenu";
-import { AboutApp } from "./apps/AboutApp";
-import { ProjectsApp } from "./apps/ProjectsApp";
-import { SkillsApp } from "./apps/SkillsApp";
-import { ContactApp } from "./apps/ContactApp";
-import { TerminalApp } from "./apps/TerminalApp";
-import { FileManagerApp } from "./apps/FileManagerApp";
 import {
-    AboutIcon, ProjectsIcon, SkillsIcon, ContactIcon, TerminalIcon, FilesIcon,
     MenuIcon, VolumeIcon, NetworkIcon,
 } from "./icons/OSIcons";
 
-const quickLaunch = [
-    { id: "about", label: "About", Icon: AboutIcon, content: <AboutApp />, width: 500, height: 400 },
-    { id: "projects", label: "Projects", Icon: ProjectsIcon, content: <ProjectsApp />, width: 600, height: 460 },
-    { id: "terminal", label: "Terminal", Icon: TerminalIcon, content: <TerminalApp />, width: 560, height: 360 },
-    { id: "files", label: "Files", Icon: FilesIcon, content: <FileManagerApp />, width: 440, height: 340 },
-];
+import { APPS, APP_LIST, appToWindowState } from "../lib/apps";
+
+const quickLaunch = ["about", "projects", "terminal", "files"] as const;
 
 export function Panel() {
     const [isStartOpen, setStartOpen] = useState(false);
@@ -54,7 +44,7 @@ export function Panel() {
 
                     <div className="w-px h-5 bg-gray-700 mx-1" />
 
-                    {quickLaunch.map((item) => (
+                    {APP_LIST.map((item) => (
                         <button
                             key={item.id}
                             onClick={() => {
@@ -62,20 +52,11 @@ export function Panel() {
                                 if (win) {
                                     win.isMinimized ? focusWindow(win.id) : minimizeWindow(win.id);
                                 } else {
-                                    openWindow({
-                                        id: item.id,
-                                        title: item.label,
-                                        icon: item.label,
-                                        content: item.content,
-                                        x: 150,
-                                        y: 100,
-                                        width: item.width,
-                                        height: item.height,
-                                    });
+                                    openWindow(appToWindowState(APPS[item.id]));
                                 }
                             }}
                             className="w-8 h-8 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors"
-                            title={item.label}
+                            title={item.title}
                         >
                             <item.Icon size={18} />
                         </button>

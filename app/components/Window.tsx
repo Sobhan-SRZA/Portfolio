@@ -37,7 +37,7 @@ export function Window({ window: win }: WindowProps) {
             position={win.isMaximized ? { x: 0, y: 0 } : { x: win.x, y: win.y }}
             size={
                 win.isMaximized
-                    ? { width: "100%", height:100 }
+                    ? { width: "100%", height:"100%" }
                     : { width: win.width, height: win.height }
             }
             minWidth={320}
