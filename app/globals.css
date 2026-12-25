@@ -1,108 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  --background: #ffffff;
+  --foreground: #171717;
 }
 
-html {
-  scroll-behavior: smooth;
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
 }
 
 body {
-  margin: 0;
-  background: #050505;
-  color: #f4f4f5;
+  background: var(--background);
+  color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
-}
-
-::selection {
-  background: #ffffff;
-  color: #000000;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #050505;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #27272a;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
-}
-
-.nav-link {
-  position: relative;
-  color: #71717a;
-  font-size: 13px;
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-  color: #ffffff;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -7px;
-  width: 0;
-  height: 1px;
-  background: #ffffff;
-  transition: width 0.2s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-.section-shell {
-  position: relative;
-  z-index: 10;
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 120px 20px;
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.pill {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  padding: 7px 13px;
-  font-size: 11px;
-  color: #71717a;
-  background: rgba(255, 255, 255, 0.015);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    background 0.2s ease;
-}
-
-.pill:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-@media (min-width: 1024px) {
-  .section-shell {
-    padding-left: 32px;
-    padding-right: 32px;
-  }
-}
-
-@media (max-width: 640px) {
-  .section-shell {
-    padding-top: 90px;
-    padding-bottom: 90px;
-  }
 }
