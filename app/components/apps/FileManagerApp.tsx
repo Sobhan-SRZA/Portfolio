@@ -1,44 +1,33 @@
 "use client";
 
 import { useWindowStore } from "../../store/useWindowStore";
-import { AboutApp } from "./AboutApp";
-import { ProjectsApp } from "./ProjectsApp";
-import { SkillsApp } from "./SkillsApp";
-import { ContactApp } from "./ContactApp";
-
-const items = [
-    { name: "About Me", icon: "👤", appId: "about", content: <AboutApp />, width: 500, height: 400 },
-    { name: "Projects", icon: "📁", appId: "projects", content: <ProjectsApp />, width: 600, height: 460 },
-    { name: "Skills", icon: "📊", appId: "skills", content: <SkillsApp />, width: 480, height: 420 },
-    { name: "Contact", icon: "✉️", appId: "contact", content: <ContactApp />, width: 460, height: 400 },
-];
+import { APP_LIST, appToWindowState } from "@/app/lib/apps";
 
 export function FileManagerApp() {
     const openWindow = useWindowStore((s) => s.openWindow);
 
     return (
-        <div className="text-gray-200">
-            <div className="text-xs text-gray-500 mb-3">/home/srza</div>
-            <div className="grid grid-cols-2 gap-2">
-                {items.map((item) => (
+        <div className="text-gray-200 h-full">
+            <div className="text-xs text-gray-500 mb-3 pb-2 border-b border-gray-700/40">
+                /home/srza
+            </div>
+
+            <div
+                className="grid gap-1"
+                style={{ gridTemplateColumns: "repeat(auto-fill, 80px)" }}
+            >
+                {APP_LIST.map((app) => (
                     <button
-                        key={item.appId}
-                        onClick={() =>
-                            openWindow({
-                                id: item.appId,
-                                title: item.name,
-                                icon: item.icon,
-                                content: item.content,
-                                x: 120,
-                                y: 80,
-                                width: item.width,
-                                height: item.height,
-                            })
-                        }
-                        className="flex flex-col items-center gap-1 p-3 rounded-sm hover:bg-white/5 border border-gray-700/40 transition-colors"
+                        key={app.id}
+                        onDoubleClick={() => openWindow(appToWindowState(app))}
+                        title={`Double-click to open ${app.title}`}
+                        className="flex flex-col items-center justify-center gap-1 p-2 rounded hover:bg-white/10 cursor-default select-none transition-colors"
+                        style={{ width: 80, height: 84 }}
                     >
-                        <span className="text-2xl">{item.icon}</span>
-                        <span className="text-[11px]">{item.name}</span>
+                        <app.Icon size={32} className="drop-shadow-md pointer-events-none" />
+                        <span className="text-[10px] text-gray-200 font-medium text-center leading-tight pointer-events-none truncate w-full">
+                            {app.title}
+                        </span>
                     </button>
                 ))}
             </div>

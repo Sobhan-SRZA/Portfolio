@@ -2,30 +2,15 @@
 import { useEffect, useState } from "react";
 import { useWindowStore } from "../store/useWindowStore";
 import { StartMenu } from "./StartMenu";
-import { AboutApp } from "./apps/AboutApp";
-import { ProjectsApp } from "./apps/ProjectsApp";
-import { SkillsApp } from "./apps/SkillsApp";
-import { ContactApp } from "./apps/ContactApp";
-import { TerminalApp } from "./apps/TerminalApp";
-import { FileManagerApp } from "./apps/FileManagerApp";
-import {
-    AboutIcon, ProjectsIcon, SkillsIcon, ContactIcon, TerminalIcon, FilesIcon,
-    MenuIcon, VolumeIcon, NetworkIcon,
-} from "./icons/OSIcons";
-
-const quickLaunch = [
-    { id: "about", label: "About", Icon: AboutIcon, content: <AboutApp />, width: 500, height: 400 },
-    { id: "projects", label: "Projects", Icon: ProjectsIcon, content: <ProjectsApp />, width: 600, height: 460 },
-    { id: "terminal", label: "Terminal", Icon: TerminalIcon, content: <TerminalApp />, width: 560, height: 360 },
-    { id: "files", label: "Files", Icon: FilesIcon, content: <FileManagerApp />, width: 440, height: 340 },
-];
+import { MenuIcon, VolumeIcon, NetworkIcon } from "./icons/OSIcons";
+import { APPS, type AppId } from "../lib/apps";
 
 export function Panel() {
     const [isStartOpen, setStartOpen] = useState(false);
     const windows = useWindowStore((s) => s.windows);
+    const activeWindowId = useWindowStore((s) => s.activeWindowId);
     const focusWindow = useWindowStore((s) => s.focusWindow);
     const minimizeWindow = useWindowStore((s) => s.minimizeWindow);
-    const openWindow = useWindowStore((s) => s.openWindow);
 
     const [currentTime, setCurrentTime] = useState<string | null>(null);
 
@@ -42,47 +27,62 @@ export function Panel() {
 
     return (
         <>
-            <div className="absolute bottom-0 left-0 right-0 h-10 bg-[#1a1d1f]/95 border-t border-gray-700/60 flex items-center justify-between px-2 z-50 backdrop-blur-sm">
-                <div className="flex items-center gap-1">
-                    <button
-                        onClick={() => setStartOpen(!isStartOpen)}
-                        className="flex items-center gap-1.5 px-2 h-8 rounded-sm bg-[#FFE083]/10 hover:bg-[#FFE083]/20 text-[#FFE083] text-xs font-medium transition-colors"
-                    >
-                        <MenuIcon size={16} />
-                        <span className="hidden sm:inline">Menu</span>
-                    </button>
+            <div className="absolute bottom-0 left-0 right-0 h-10 bg-[#1a1d1f]/95 border-t border-gray-700/60 flex items-center gap-2 px-2 z-50 backdrop-blur-sm">
+                {/* Start button */}
+                <button
+                    data-start-menu-trigger
+                    onClick={() => setStartOpen(!isStartOpen)}
+                    className="flex items-center gap-1.5 px-2 h-8 rounded-sm bg-[#FFE083]/10 hover:bg-[#FFE083]/20 text-[#FFE083] text-xs font-medium transition-colors shrink-0"
+                >
+                    <MenuIcon size={16} />
+                    <span className="hidden sm:inline">Menu</span>
+                </button>
 
-                    <div className="w-px h-5 bg-gray-700 mx-1" />
+                <div className="w-px h-5 bg-gray-700 shrink-0" />
 
-                    {quickLaunch.map((item) => (
-                        <button
-                            key={item.id}
-                            onClick={() => {
-                                const win = windows.find((w) => w.id === item.id);
-                                if (win) {
-                                    win.isMinimized ? focusWindow(win.id) : minimizeWindow(win.id);
-                                } else {
-                                    openWindow({
-                                        id: item.id,
-                                        title: item.label,
-                                        icon: item.label,
-                                        content: item.content,
-                                        x: 150,
-                                        y: 100,
-                                        width: item.width,
-                                        height: item.height,
-                                    });
-                                }
-                            }}
-                            className="w-8 h-8 flex items-center justify-center rounded-sm hover:bg-white/10 transition-colors"
-                            title={item.label}
-                        >
-                            <item.Icon size={18} />
-                        </button>
-                    ))}
+                {/* Taskbar: running apps */}
+                <div className="flex items-center gap-1 flex-1 min-w-0 overflow-x-auto">
+                    {windows.map((win) => {
+                        const isActive = activeWindowId === win.id && !win.isMinimized;
+                        const isMinimized = win.isMinimized;
+                        const app = APPS[win.id as AppId];
+                        const IconComp = app?.Icon;
+
+                        return (
+                            <button
+                                key={win.id}
+                                onClick={() => {
+                                    if (isMinimized) focusWindow(win.id);
+                                    else if (isActive) minimizeWindow(win.id);
+                                    else focusWindow(win.id);
+                                }}
+                                title={win.title}
+                                className={`relative flex items-center gap-1.5 px-2 h-8 rounded-sm text-xs max-w-[160px] shrink-0 transition-colors ${isActive
+                                        ? "bg-[#FFE083]/25 text-[#FFE083] border border-[#FFE083]/50"
+                                        : isMinimized
+                                            ? "bg-gray-800/50 text-gray-500 border border-gray-700/40"
+                                            : "bg-gray-700/50 text-gray-300 border border-gray-700/60 hover:bg-gray-600/60"
+                                    }`}
+                            >
+                                {IconComp ? (
+                                    <IconComp size={16} />
+                                ) : (
+                                    <span className="shrink-0">{win.icon}</span>
+                                )}
+                                <span className="truncate">{win.title}</span>
+                                {(isActive || isMinimized) && (
+                                    <span
+                                        className={`absolute -bottom-px left-1/2 -translate-x-1/2 w-6 h-0.5 rounded-t ${isActive ? "bg-[#FFE083]" : "bg-gray-500"
+                                            }`}
+                                    />
+                                )}
+                            </button>
+                        );
+                    })}
                 </div>
 
-                <div className="flex items-center gap-2 text-gray-300 text-xs">
+                {/* System tray */}
+                <div className="flex items-center gap-2 text-gray-300 text-xs shrink-0">
                     <VolumeIcon size={14} />
                     <NetworkIcon size={14} />
                     <span className="font-mono text-[11px] tabular-nums">
