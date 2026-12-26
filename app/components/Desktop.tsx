@@ -305,12 +305,15 @@ export function Desktop() {
             {desktopIcons.map((item, index) => {
                 const p = getPos(item.id, index);
                 const isDragging = !!dragState?.draggingIds.includes(item.id) && dragState.moved;
-                const left = isDragging
-                    ? dragState!.initialPositions[item.id].left + dragState!.currentDelta.dx
-                    : pixelX(p.col);
-                const top = isDragging
-                    ? dragState!.initialPositions[item.id].top + dragState!.currentDelta.dy
-                    : pixelY(p.row);
+
+                // موقعیت پایه از گرید
+                const baseX = pixelX(p.col);
+                const baseY = pixelY(p.row);
+
+                // دلتا فقط در حین درگ واقعی اعمال می‌شه
+                const deltaX = isDragging ? dragState!.currentDelta.dx : 0;
+                const deltaY = isDragging ? dragState!.currentDelta.dy : 0;
+
                 const isSelected = selectedIds.has(item.id);
                 const isPrimaryDrag = dragState?.primaryItemId === item.id && isDragging;
 
@@ -330,13 +333,20 @@ export function Desktop() {
                         title={`Double-click to open ${item.label}`}
                         style={{
                             position: "absolute",
-                            left, top,
-                            width: ICON_W, height: ICON_H,
-                            cursor: "default",
-                            zIndex: isPrimaryDrag ? 25 : isSelected ? 12 : 11,
+                            left: 0,
+                            top: 0,
+                            width: ICON_W,
+                            height: ICON_H,
+                            // ✅ transform به جای left/top → GPU-accelerated، بدون layout reflow
+                            transform: `translate3d(${baseX + deltaX}px, ${baseY + deltaY}px, 0)`,
+                            // ✅ ترنزیشن کوتاه و تند مثل ویندوز
                             transition: isDragging
                                 ? "none"
-                                : "left 0.2s ease-out, top 0.2s ease-out",
+                                : "transform 100ms cubic-bezier(0.3, 0.9, 0.4, 1)",
+                            // ✅ GPU layer hint
+                            willChange: "transform",
+                            cursor: "default",
+                            zIndex: isPrimaryDrag ? 25 : isSelected ? 12 : 11,
                             touchAction: "none",
                         }}
                         className={`flex flex-col items-center justify-center gap-1 p-2 rounded ${isSelected

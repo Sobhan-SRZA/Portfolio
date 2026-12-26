@@ -9,14 +9,25 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        const handler = (e: MouseEvent) => {
-            const target = e.target as HTMLElement;
-            if (menuRef.current?.contains(target)) return;
-            if (target.closest("[data-start-menu-trigger]")) return;
+        const handler = (e: PointerEvent) => {
+            const target = e.target;
+            if (!(target instanceof Element))
+                return;
+
+            // کلیک داخل خود منو → نبند
+            if (menuRef.current?.contains(target))
+                return;
+
+            // کلیک روی دکمه‌ی بازکننده‌ی منو → Panel خودش toggle می‌کنه
+            if (target.closest("[data-start-menu-trigger]"))
+                return;
+
             onClose();
         };
-        document.addEventListener("mousedown", handler);
-        return () => document.removeEventListener("mousedown", handler);
+
+        // ✅ capture phase: قبل از هر handler دیگه‌ای (از جمله pointerdown آیکون‌ها)
+        document.addEventListener("pointerdown", handler, true);
+        return () => document.removeEventListener("pointerdown", handler, true);
     }, [onClose]);
 
     return (
