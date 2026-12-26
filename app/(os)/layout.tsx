@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Desktop } from "@/app/components/Desktop";
 import { Panel } from "@/app/components/Panel";
 import { RouteSync } from "@/app/components/RouteSync";
+import { BootScreen } from "@/app/components/BootScreen";
 
 export default function OSLayout({
     children,
@@ -16,6 +17,7 @@ export default function OSLayout({
             </Suspense>
             <RouteSync />
             {children}
+            <BootScreen />
         </main>
     );
 }

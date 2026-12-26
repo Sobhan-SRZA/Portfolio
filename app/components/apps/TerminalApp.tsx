@@ -16,7 +16,7 @@ const commands: Record<string, string> = {
 
 export function TerminalApp() {
     const [lines, setLines] = useState<string[]>([
-        "Linux Lite 6.0 LTS (XFCE) — Terminal",
+        "SRZA OS 1.0 LTS (XFCE) — Terminal",
         "Type `help` to see available commands.",
     ]);
     const [input, setInput] = useState("");

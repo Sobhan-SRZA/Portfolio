@@ -95,7 +95,7 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
                         className="w-12 h-12 border-4 border-gray-700 border-t-[#FFE083] rounded-full mx-auto mb-4"
                     />
                     <p className="text-sm text-gray-400">Shutting down...</p>
-                    <p className="text-[10px] text-gray-600 mt-2">SRZA OS · Linux Lite</p>
+                    <p className="text-[10px] text-gray-600 mt-2">SRZA OS . v1.0</p>
                 </motion.div>
             )}
 
