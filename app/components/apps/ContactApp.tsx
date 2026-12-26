@@ -21,14 +21,14 @@ const links = [
     },
     {
         label: "Telegram",
-        value: "t.me/SobhanSRZA",
-        href: "https://t.me/SobhanSRZA",
+        value: "t.me/Sobhan_SRZA",
+        href: "https://t.me/Sobhan_SRZA",
         Icon: TelegramIcon,
     },
     {
         label: "Instagram",
-        value: "instagram.com/SobhanSRZA",
-        href: "https://instagram.com/SobhanSRZA",
+        value: "instagram.com/mr.sinre",
+        href: "https://instagram.com/mr.sinre",
         Icon: InstagramIcon,
     },
 ];

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import React from "react";
+import { SourceRect } from "../lib/apps";
 
 export interface WindowState {
     id: string;
@@ -13,6 +14,7 @@ export interface WindowState {
     isMinimized: boolean;
     isMaximized: boolean;
     zIndex: number;
+    sourceRect?: SourceRect;
 }
 
 interface WindowStore {

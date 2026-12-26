@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Rnd } from "react-rnd";
 import { motion } from "framer-motion";
 import { useWindowStore, WindowState } from "../store/useWindowStore";
@@ -20,21 +20,68 @@ export function Window({ window: win }: WindowProps) {
     const isActive = useWindowStore((s) => s.activeWindowId === win.id);
 
     const minimized = win.isMinimized;
-
     const app = APPS[win.id as AppId];
     const IconComp = app?.Icon;
 
+    // Maximize transition
     const [transitioning, setTransitioning] = useState(false);
     const isFirstToggle = useRef(true);
     useEffect(() => {
-        if (isFirstToggle.current) {
-            isFirstToggle.current = false;
-            return;
-        }
+        if (isFirstToggle.current) { isFirstToggle.current = false; return; }
         setTransitioning(true);
         const t = setTimeout(() => setTransitioning(false), 350);
         return () => clearTimeout(t);
     }, [win.isMaximized]);
+
+    // Minimize target (from taskbar button)
+    const [minimizeTarget, setMinimizeTarget] = useState<{ dx: number; dy: number } | null>(null);
+    const prevMinimizedRef = useRef(false);
+
+    useLayoutEffect(() => {
+        const wasMinimized = prevMinimizedRef.current;
+        prevMinimizedRef.current = minimized;
+        if (!minimized || wasMinimized) return;
+
+        // Compute actual rendered bounds
+        let actualX = win.x, actualY = win.y;
+        let actualW = win.width, actualH = win.height;
+        if (win.isMaximized && typeof window !== "undefined") {
+            actualX = 0; actualY = 0;
+            actualW = window.innerWidth; actualH = window.innerHeight;
+        }
+        const winCenterX = actualX + actualW / 2;
+        const winCenterY = actualY + actualH / 2;
+
+        const btn = document.querySelector(
+            `[data-taskbar-button="${win.id}"]`
+        ) as HTMLElement | null;
+        if (btn) {
+            const rect = btn.getBoundingClientRect();
+            setMinimizeTarget({
+                dx: rect.left + rect.width / 2 - winCenterX,
+                dy: rect.top + rect.height / 2 - winCenterY,
+            });
+        } else {
+            setMinimizeTarget({ dx: 0, dy: 200 });
+        }
+    }, [minimized, win.id, win.x, win.y, win.width, win.height, win.isMaximized]);
+
+    // Opening animation offsets (from sourceRect)
+    const openingAnim = (() => {
+        if (!win.sourceRect) {
+            return { x: 0, y: 0, scale: 0.92 };
+        }
+        const sr = win.sourceRect;
+        const winCenterX = win.x + win.width / 2;
+        const winCenterY = win.y + win.height / 2;
+        const srcCenterX = sr.x + sr.width / 2;
+        const srcCenterY = sr.y + sr.height / 2;
+        return {
+            x: srcCenterX - winCenterX,
+            y: srcCenterY - winCenterY,
+            scale: Math.min(sr.width / win.width, sr.height / win.height, 0.3),
+        };
+    })();
 
     return (
         <Rnd
@@ -66,19 +113,26 @@ export function Window({ window: win }: WindowProps) {
             disableDragging={win.isMaximized || minimized}
         >
             <motion.div
-                initial={{ opacity: 0, scale: 0.92 }}
+                initial={{
+                    opacity: 0,
+                    x: openingAnim.x,
+                    y: openingAnim.y,
+                    scale: openingAnim.scale,
+                }}
                 animate={{
                     opacity: minimized ? 0 : 1,
-                    scale: minimized ? 0.85 : 1,
+                    x: minimized && minimizeTarget ? minimizeTarget.dx : 0,
+                    y: minimized && minimizeTarget ? minimizeTarget.dy : 0,
+                    scale: minimized ? 0.1 : 1,
                 }}
                 exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
+                transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                 className={`flex flex-col w-full h-full border ${isActive
-                    ? "border-[#FFE083]/60 shadow-lg"
-                    : "border-gray-600 shadow-md"
+                        ? "border-[#FFE083]/60 shadow-lg"
+                        : "border-gray-600 shadow-md"
                     } bg-[#1e2226] text-gray-200 overflow-hidden`}
             >
-                {/* نوار عنوان — بدون cursor-move */}
+                {/* نوار عنوان */}
                 <div
                     className={`window-title-bar flex items-center justify-between px-2 py-1 select-none ${isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
                         }`}
@@ -93,7 +147,6 @@ export function Window({ window: win }: WindowProps) {
                         )}
                         <span className="text-xs font-medium truncate">{win.title}</span>
                     </div>
-
                     <div className="flex items-center gap-1">
                         <button
                             onClick={() => minimizeWindow(win.id)}

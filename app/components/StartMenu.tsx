@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useWindowStore } from "../store/useWindowStore";
-import { APP_LIST, appToWindowState } from "../lib/apps";
+import { APP_LIST, appToWindowState, type SourceRect } from "../lib/apps";
 
 export function StartMenu({ onClose }: { onClose: () => void }) {
     const openWindow = useWindowStore((s) => s.openWindow);
@@ -11,9 +11,7 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
     useEffect(() => {
         const handler = (e: MouseEvent) => {
             const target = e.target as HTMLElement;
-            // اگر داخل منو کلیک شد، نبند
             if (menuRef.current?.contains(target)) return;
-            // اگر روی دکمه‌ی بازکننده‌ی منو کلیک شد، Panel خودش toggle می‌کنه
             if (target.closest("[data-start-menu-trigger]")) return;
             onClose();
         };
@@ -34,8 +32,13 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
                 {APP_LIST.map((app) => (
                     <button
                         key={app.id}
-                        onClick={() => {
-                            openWindow(appToWindowState(app));
+                        onClick={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const sourceRect: SourceRect = {
+                                x: rect.left, y: rect.top,
+                                width: rect.width, height: rect.height,
+                            };
+                            openWindow(appToWindowState(app, sourceRect));
                             onClose();
                         }}
                         className="w-full flex items-center gap-3 px-3 py-2 text-xs text-gray-200 hover:bg-[#FFE083]/10 hover:text-[#FFE083] transition-colors text-left"

@@ -10,7 +10,7 @@ const commands: Record<string, string> = {
     projects:
         "Aparat.js, @persian-caesar/discord-player, All-For-One-Bot, Ticker Boy, Padio, DJ Boy, HyCom",
     contact:
-        "Email: sobhan.rasoulzadeh.asl@gmail.com | GitHub: github.com/Sobhan-SRZA | Telegram: t.me/SobhanSRZA",
+        "Email: sobhan.rasoulzadeh.asl@gmail.com | GitHub: github.com/Sobhan-SRZA | Telegram: t.me/Sobhan_SRZA",
     date: "",
 };
 

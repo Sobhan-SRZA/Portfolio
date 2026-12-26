@@ -1,7 +1,7 @@
 "use client";
 
 import { useWindowStore } from "../../store/useWindowStore";
-import { APP_LIST, appToWindowState } from "@/app/lib/apps";
+import { APP_LIST, appToWindowState, type SourceRect } from "@/app/lib/apps";
 
 export function FileManagerApp() {
     const openWindow = useWindowStore((s) => s.openWindow);
@@ -12,14 +12,18 @@ export function FileManagerApp() {
                 /home/srza
             </div>
 
-            <div
-                className="grid gap-1"
-                style={{ gridTemplateColumns: "repeat(auto-fill, 80px)" }}
-            >
+            <div className="grid gap-1" style={{ gridTemplateColumns: "repeat(auto-fill, 80px)" }}>
                 {APP_LIST.map((app) => (
                     <button
                         key={app.id}
-                        onDoubleClick={() => openWindow(appToWindowState(app))}
+                        onDoubleClick={(e) => {
+                            const rect = e.currentTarget.getBoundingClientRect();
+                            const sourceRect: SourceRect = {
+                                x: rect.left, y: rect.top,
+                                width: rect.width, height: rect.height,
+                            };
+                            openWindow(appToWindowState(app, sourceRect));
+                        }}
                         title={`Double-click to open ${app.title}`}
                         className="flex flex-col items-center justify-center gap-1 p-2 rounded hover:bg-white/10 cursor-default select-none transition-colors"
                         style={{ width: 80, height: 84 }}
