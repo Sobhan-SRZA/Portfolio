@@ -1,12 +1,18 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { useWindowStore } from "../store/useWindowStore";
 import { StartMenu } from "./StartMenu";
+import { PowerDialog } from "./PowerDialog";
 import { MenuIcon, VolumeIcon, NetworkIcon } from "./icons/OSIcons";
 import { APPS, type AppId } from "../lib/apps";
 
 export function Panel() {
     const [isStartOpen, setStartOpen] = useState(false);
+
+    const [showPowerDialog, setShowPowerDialog] = useState(false);
+
     const windows = useWindowStore((s) => s.windows);
     const activeWindowId = useWindowStore((s) => s.activeWindowId);
     const focusWindow = useWindowStore((s) => s.focusWindow);
@@ -92,7 +98,23 @@ export function Panel() {
                 </div>
             </div>
 
-            {isStartOpen && <StartMenu onClose={() => setStartOpen(false)} />}
+             <AnimatePresence>
+                {isStartOpen && (
+                    <StartMenu
+                        onClose={() => setStartOpen(false)}
+                        onPower={() => {
+                            setStartOpen(false);
+                            setShowPowerDialog(true);
+                        }}
+                    />
+                )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+                {showPowerDialog && (
+                    <PowerDialog onCancel={() => setShowPowerDialog(false)} />
+                )}
+            </AnimatePresence>
         </>
     );
 }

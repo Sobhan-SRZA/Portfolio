@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
 import { useWindowStore } from "../store/useWindowStore";
 import { APP_LIST, appToWindowState, type SourceRect } from "../lib/apps";
+import { PowerIcon } from "./icons/OSIcons";
 
-export function StartMenu({ onClose }: { onClose: () => void }) {
+interface StartMenuProps {
+    onClose: () => void;
+    onPower: () => void;
+}
+
+export function StartMenu({ onClose, onPower }: StartMenuProps) {
     const openWindow = useWindowStore((s) => s.openWindow);
     const menuRef = useRef<HTMLDivElement>(null);
 
@@ -14,25 +21,26 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
             if (!(target instanceof Element))
                 return;
 
-            // کلیک داخل خود منو → نبند
             if (menuRef.current?.contains(target))
                 return;
 
-            // کلیک روی دکمه‌ی بازکننده‌ی منو → Panel خودش toggle می‌کنه
             if (target.closest("[data-start-menu-trigger]"))
                 return;
 
             onClose();
         };
-
-        // ✅ capture phase: قبل از هر handler دیگه‌ای (از جمله pointerdown آیکون‌ها)
         document.addEventListener("pointerdown", handler, true);
         return () => document.removeEventListener("pointerdown", handler, true);
     }, [onClose]);
 
     return (
-        <div
+        <motion.div
             ref={menuRef}
+            initial={{ opacity: 0, y: 16, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
+            style={{ transformOrigin: "bottom left" }}
             className="absolute bottom-10 left-2 w-72 bg-[#1e2226] border border-gray-600/60 rounded-md shadow-2xl z-50 overflow-hidden"
         >
             <div className="px-3 py-2 bg-[#2d3436] border-b border-gray-700/50">
@@ -46,8 +54,10 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
                         onClick={(e) => {
                             const rect = e.currentTarget.getBoundingClientRect();
                             const sourceRect: SourceRect = {
-                                x: rect.left, y: rect.top,
-                                width: rect.width, height: rect.height,
+                                x: rect.left,
+                                y: rect.top,
+                                width: rect.width,
+                                height: rect.height,
                             };
                             openWindow(appToWindowState(app, sourceRect));
                             onClose();
@@ -61,6 +71,18 @@ export function StartMenu({ onClose }: { onClose: () => void }) {
                     </button>
                 ))}
             </div>
-        </div>
+
+            {/* Power footer */}
+            <div className="border-t border-gray-700/50 px-2 py-1.5 flex items-center justify-between bg-[#1a1d1f]/50">
+                <span className="text-[10px] text-gray-500">SRZA OS</span>
+                <button
+                    onClick={onPower}
+                    title="Power"
+                    className="flex items-center gap-1 px-2 py-1 rounded-sm text-gray-400 hover:bg-red-500/20 hover:text-red-400 transition-colors"
+                >
+                    <PowerIcon size={14} />
+                </button>
+            </div>
+        </motion.div>
     );
 }
