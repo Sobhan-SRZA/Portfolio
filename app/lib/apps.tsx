@@ -11,6 +11,13 @@ import {
 
 export type AppId = "about" | "projects" | "skills" | "contact" | "terminal" | "files";
 
+export interface SourceRect {
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+}
+
 export interface AppConfig {
     id: AppId;
     title: string;
@@ -32,8 +39,7 @@ export const APPS: Record<AppId, AppConfig> = {
 
 export const APP_LIST = Object.values(APPS);
 
-/** تبدیل AppConfig به payload مورد نیاز openWindow */
-export function appToWindowState(app: AppConfig) {
+export function appToWindowState(app: AppConfig, sourceRect?: SourceRect) {
     return {
         id: app.id,
         title: app.title,
@@ -43,5 +49,6 @@ export function appToWindowState(app: AppConfig) {
         y: 80 + Math.random() * 60,
         width: app.width,
         height: app.height,
+        sourceRect,
     };
 }

@@ -1,3 +1,4 @@
+import { IconBrandWhatsapp } from "@tabler/icons-react";
 import {
     GithubIcon,
     LinkedinIcon,
@@ -5,32 +6,51 @@ import {
     InstagramIcon,
     ContactIcon,
 } from "../icons/OSIcons";
+import { PhoneIcon } from "lucide-react";
 
 const links = [
     {
         label: "GitHub",
         value: "github.com/Sobhan-SRZA",
         href: "https://github.com/Sobhan-SRZA",
-        Icon: GithubIcon,
+        Icon: GithubIcon
     },
     {
         label: "LinkedIn",
-        value: "linkedin.com/in/Sobhan-SRZA",
-        href: "https://linkedin.com/in/Sobhan-SRZA",
-        Icon: LinkedinIcon,
+        value: "linkedin.com/in/sobhan-rasoulzadeh-asl-a0679635b",
+        href: "https://linkedin.com/in/sobhan-rasoulzadeh-asl-a0679635b/",
+        Icon: LinkedinIcon
     },
     {
         label: "Telegram",
-        value: "t.me/SobhanSRZA",
-        href: "https://t.me/SobhanSRZA",
-        Icon: TelegramIcon,
+        value: "t.me/Sobhan_SRZA",
+        href: "https://t.me/Sobhan_SRZA",
+        Icon: TelegramIcon
+    },
+    {
+        label: "Telegram 2",
+        value: "t.me/mrsinre",
+        href: "https://t.me/mrsinre",
+        Icon: TelegramIcon
     },
     {
         label: "Instagram",
-        value: "instagram.com/SobhanSRZA",
-        href: "https://instagram.com/SobhanSRZA",
+        value: "instagram.com/mr.sinre",
+        href: "https://instagram.com/mr.sinre",
         Icon: InstagramIcon,
     },
+    {
+        label: "WhatsApp",
+        value: "+98 993 434 7502",
+        href: "https://wa.me/+989934347502",
+        Icon: IconBrandWhatsapp,
+    },
+    {
+        label: "Phone Number",
+        value: "+98 993 434 7502",
+        href: "tel:+989934347502",
+        Icon: PhoneIcon,
+    }
 ];
 
 export function ContactApp() {

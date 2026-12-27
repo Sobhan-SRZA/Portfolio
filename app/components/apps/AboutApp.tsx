@@ -23,6 +23,9 @@ import {
 } from "lucide-react";
 
 import { IconBrandGithub } from "@tabler/icons-react";
+import Image from "next/image";
+
+import profileImage from "../../../public/profile.jpg"
 
 const technologies = [
     { name: "JavaScript", category: "Primary Language", icon: Code2 },
@@ -269,10 +272,15 @@ export function AboutApp() {
                 <div className="absolute -right-5 -top-5 w-24 h-24 rounded-full border border-[#FFE083]/10" />
 
                 <div className="relative flex items-start gap-3">
-                    <div className="w-14 h-14 shrink-0 rounded-sm bg-[#FFE083]/10 border border-[#FFE083]/30 flex items-center justify-center">
-                        <span className="text-xl font-bold tracking-tight text-[#FFE083]">
-                            SRZA
-                        </span>
+                    <div className="w-14 h-14 shrink-0 rounded-sm overflow-hidden border border-[#FFE083]/30">
+                        <Image
+                            src={profileImage}
+                            alt="Sobhan Rasoulzadeh Asl"
+                            width={56}
+                            height={56}
+                            className="w-full h-full object-cover"
+                            priority
+                        />
                     </div>
 
                     <div className="min-w-0">

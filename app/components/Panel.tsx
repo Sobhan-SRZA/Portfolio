@@ -1,12 +1,18 @@
 "use client";
+
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
 import { useWindowStore } from "../store/useWindowStore";
 import { StartMenu } from "./StartMenu";
+import { PowerDialog } from "./PowerDialog";
 import { MenuIcon, VolumeIcon, NetworkIcon } from "./icons/OSIcons";
 import { APPS, type AppId } from "../lib/apps";
 
 export function Panel() {
     const [isStartOpen, setStartOpen] = useState(false);
+
+    const [showPowerDialog, setShowPowerDialog] = useState(false);
+
     const windows = useWindowStore((s) => s.windows);
     const activeWindowId = useWindowStore((s) => s.activeWindowId);
     const focusWindow = useWindowStore((s) => s.focusWindow);
@@ -51,6 +57,7 @@ export function Panel() {
                         return (
                             <button
                                 key={win.id}
+                                data-taskbar-button={win.id}
                                 onClick={() => {
                                     if (isMinimized) focusWindow(win.id);
                                     else if (isActive) minimizeWindow(win.id);
@@ -58,10 +65,10 @@ export function Panel() {
                                 }}
                                 title={win.title}
                                 className={`relative flex items-center gap-1.5 px-2 h-8 rounded-sm text-xs max-w-[160px] shrink-0 transition-colors ${isActive
-                                        ? "bg-[#FFE083]/25 text-[#FFE083] border border-[#FFE083]/50"
-                                        : isMinimized
-                                            ? "bg-gray-800/50 text-gray-500 border border-gray-700/40"
-                                            : "bg-gray-700/50 text-gray-300 border border-gray-700/60 hover:bg-gray-600/60"
+                                    ? "bg-[#FFE083]/25 text-[#FFE083] border border-[#FFE083]/50"
+                                    : isMinimized
+                                        ? "bg-gray-800/50 text-gray-500 border border-gray-700/40"
+                                        : "bg-gray-700/50 text-gray-300 border border-gray-700/60 hover:bg-gray-600/60"
                                     }`}
                             >
                                 {IconComp ? (
@@ -91,7 +98,23 @@ export function Panel() {
                 </div>
             </div>
 
-            {isStartOpen && <StartMenu onClose={() => setStartOpen(false)} />}
+             <AnimatePresence>
+                {isStartOpen && (
+                    <StartMenu
+                        onClose={() => setStartOpen(false)}
+                        onPower={() => {
+                            setStartOpen(false);
+                            setShowPowerDialog(true);
+                        }}
+                    />
+                )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+                {showPowerDialog && (
+                    <PowerDialog onCancel={() => setShowPowerDialog(false)} />
+                )}
+            </AnimatePresence>
         </>
     );
 }

@@ -10,13 +10,13 @@ const commands: Record<string, string> = {
     projects:
         "Aparat.js, @persian-caesar/discord-player, All-For-One-Bot, Ticker Boy, Padio, DJ Boy, HyCom",
     contact:
-        "Email: sobhan.rasoulzadeh.asl@gmail.com | GitHub: github.com/Sobhan-SRZA | Telegram: t.me/SobhanSRZA",
+        "Email: sobhan.rasoulzadeh.asl@gmail.com | GitHub: github.com/Sobhan-SRZA | Telegram: t.me/Sobhan_SRZA",
     date: "",
 };
 
 export function TerminalApp() {
     const [lines, setLines] = useState<string[]>([
-        "Linux Lite 6.0 LTS (XFCE) — Terminal",
+        "SRZA OS 1.0 LTS (XFCE) — Terminal",
         "Type `help` to see available commands.",
     ]);
     const [input, setInput] = useState("");

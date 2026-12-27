@@ -144,3 +144,18 @@ export function InstagramIcon(props: IconProps) {
         </svg>
     );
 }
+
+export function PowerIcon(props: IconProps) {
+    return (
+        <svg
+            {...base(props)}
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d="M12 3v9" />
+            <path d="M18.5 6.5a9 9 0 1 1-13 0" />
+        </svg>
+    );
+}
