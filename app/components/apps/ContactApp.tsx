@@ -17,8 +17,8 @@ const links = [
     },
     {
         label: "LinkedIn",
-        value: "linkedin.com/in/sobhan-rasoulzadeh-asl-a0679635b",
-        href: "https://linkedin.com/in/sobhan-rasoulzadeh-asl-a0679635b/",
+        value: "linkedin.com/in/sobhan-rasoulzadeh-asl",
+        href: "https://linkedin.com/in/sobhan-rasoulzadeh-asl/",
         Icon: LinkedinIcon
     },
     {

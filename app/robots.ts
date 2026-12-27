@@ -1,13 +1,21 @@
-import type { MetadataRoute } from "next"
-import { host_url } from "./config"
+import type { MetadataRoute } from "next";
+import config from "./config";
 
 export default function robots(): MetadataRoute.Robots {
     return {
-        rules: {
-            userAgent: "*",
-            allow: "/",
-            disallow: "/private/",
-        },
-        sitemap: `${host_url}/sitemap.xml`,
-    }
+        rules: [
+            { userAgent: "*", allow: "/", disallow: ["/private/", "/api/"] },
+            { userAgent: "GPTBot", allow: "/" },
+            { userAgent: "OAI-SearchBot", allow: "/" },
+            { userAgent: "ChatGPT-User", allow: "/" },
+            { userAgent: "PerplexityBot", allow: "/" },
+            { userAgent: "Claude-SearchBot", allow: "/" },
+            { userAgent: "Claude-User", allow: "/" },
+            { userAgent: "Google-Extended", allow: "/" },
+            { userAgent: "Applebot-Extended", allow: "/" },
+            { userAgent: "ClaudeBot", allow: "/" },
+            { userAgent: "CCBot", allow: "/" },
+        ],
+        sitemap: `${config.host_url}/sitemap.xml`,
+    };
 }
