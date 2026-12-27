@@ -17,6 +17,7 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
         if (stage !== "shutting-down") return;
         const t = setTimeout(() => {
             setStage("shutdown");
+            
             // تلاش برای بستن تب (اکثر مرورگرها فقط تب‌های اسکریپت-باز شده رو می‌بندن)
             try {
                 window.close();

@@ -1,25 +1,21 @@
-import type { MetadataRoute } from "next"
-import { host_url } from "./config"
+import type { MetadataRoute } from "next";
+import config from "./config";
+
+const apps = ["about", "projects", "skills", "contact", "terminal", "files"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
     return [
         {
-            url: `${host_url}`,
-            lastModified: new Date(),
-            changeFrequency: "yearly",
-            priority: 1
-        },
-        {
-            url: `${host_url}/about`,
+            url: config.host_url,
             lastModified: new Date(),
             changeFrequency: "monthly",
-            priority: 0.8
+            priority: 1,
         },
-        {
-            url: `${host_url}/blog`,
+        ...apps.map((app) => ({
+            url: `${config.host_url}/${app}`,
             lastModified: new Date(),
-            changeFrequency: "weekly",
-            priority: 0.5
-        },
-    ]
+            changeFrequency: "monthly" as const,
+            priority: 0.8,
+        })),
+    ];
 }
