@@ -2,3 +2,6 @@
 /package-lock.json
 /dist
 /*.zip
+/.next
+next-env.d.ts
+project_snapshot.txt
