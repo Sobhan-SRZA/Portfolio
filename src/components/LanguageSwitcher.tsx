@@ -1,101 +1,204 @@
-// LanguageSwitcher.tsx: Component for switching between supported languages, updating the document's language and direction, with a dropdown menu.
 
-// Import Popover components from Headless UI for creating a dropdown menu.
 import {
     Popover,
     PopoverButton,
     PopoverPanel
 } from "@headlessui/react";
 
-// Import ChevronDownIcon from Heroicons for the dropdown indicator.
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
+import {
+    ChevronDownIcon
+} from "@heroicons/react/24/outline";
 
-// Import useTranslation hook from react-i18next for internationalization support.
 import { useTranslation } from "react-i18next";
 
-import { useRef } from "react";
-// Interface for component props, allowing an optional callback for language changes.
+type MenuPlacement = "top" | "bottom" | "left" | "right";
+
 interface LanguageSwitcherProps {
-    onChange?: () => void; // Optional callback function triggered on language change
+    onChange?: () => void;
+    placement?: MenuPlacement;
 }
 
-// LanguageSwitcher component, defined as a functional component using TypeScript.
-const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({ onChange }) => {
-    // Access i18n instance for language management.
+const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
+    onChange,
+    placement = "bottom"
+}) => {
     const { i18n } = useTranslation();
 
-    // Array of supported languages with their codes and display names.
     const languages = [
-        { code: "en", name: "English" }, // English language option
-        { code: "fa", name: "فارسی" }   // Persian language option
+        { code: "en", name: "English", dir: "ltr" },
+        { code: "fa", name: "فارسی", dir: "rtl" }
     ];
 
-    // Determine the current language, defaulting to the first language (English) if not found.
-    const currentLanguage = languages.find((lang) => lang.code === i18n.language) || languages[0];
+    const currentLanguage =
+        languages.find((lang) => lang.code === i18n.language) || languages[0];
 
-    // Function to handle language change, updating i18n, document attributes, and local storage.
-    const handleLanguageChange = (code: string) => {
-        i18n.changeLanguage(code); // Update the active language in i18next
-        document.documentElement.setAttribute("lang", code); // Set document language attribute
-        document.documentElement.setAttribute("dir", code === "fa" ? "rtl" : "ltr"); // Set text direction (RTL for Persian, LTR for others)
-        localStorage.setItem("language", code); // Persist language choice in local storage
+    const isRTL = currentLanguage.dir === "rtl";
 
-        if (onChange)
-            onChange(); // Trigger optional callback if provided
+    const placementClasses: Record<
+        MenuPlacement,
+        {
+            position: string;
+            animation: string;
+            openAnimation: string;
+            closedAnimation: string;
+            arrowRotation: string;
+        }
+    > = {
+        top: {
+            position: "bottom-full mb-2 left-1/2 -translate-x-1/2",
+            animation: "origin-bottom",
+            openAnimation: "scale-100",
+            closedAnimation: "scale-95",
+            arrowRotation: "rotate-180"
+        },
+        bottom: {
+            position: "top-full mt-2 left-1/2 -translate-x-1/2",
+            animation: "origin-top",
+            openAnimation: "scale-100",
+            closedAnimation: "scale-95",
+            arrowRotation: "rotate-0"
+        },
+        left: {
+            position: "right-full mr-2 top-1/2 -translate-y-1/2",
+            animation: "origin-right",
+            openAnimation: "scale-100",
+            closedAnimation: "scale-95",
+            arrowRotation: "-rotate-90"
+        },
+        right: {
+            position: "left-full ml-2 top-1/2 -translate-y-1/2",
+            animation: "origin-left",
+            openAnimation: "scale-100",
+            closedAnimation: "scale-95",
+            arrowRotation: "rotate-90"
+        }
     };
 
-    const buttonRef = useRef<HTMLButtonElement>(null);
-    const panelRef = useRef<HTMLDivElement>(null);
+    const currentPlacement = placementClasses[placement];
 
-    // Render the language switcher with a popover dropdown menu.
+    const handleLanguageChange = (code: string) => {
+        if (code === currentLanguage.code) return;
+
+        i18n.changeLanguage(code);
+
+        const direction = code === "fa" ? "rtl" : "ltr";
+
+        document.documentElement.setAttribute("lang", code);
+        document.documentElement.setAttribute("dir", direction);
+
+        localStorage.setItem("language", code);
+
+        onChange?.();
+    };
+
     return (
         <Popover className="relative inline-flex">
-            {({ open }) => {
-                return (
-                    <>
-                        {/* Popover button displaying the current language */}
-                        <PopoverButton
-                            ref={buttonRef}
-                            className="cursor-pointer inline-flex items-center gap-x-3 px-3 py-1.5 text-sm font-medium text-(--text) bg-transparent border border-(--border) rounded-md transition-all hover:bg-(--nav-hover) hover:text-(--nav-text-hover) focus:outline-none"
-                            aria-label="Select language" // Accessible label for screen readers
-                        >
-                            {currentLanguage.name} {/* Display name of the current language */}
-                            <ChevronDownIcon className={`h-4 w-4 transition-transform duration-300 ${open ? "rotate-180" : "rotate-0"}`} aria-hidden="true" /> {/* Dropdown indicator icon */}
-                        </PopoverButton>
+            {({ open, close }) => (
+                <>
+                    <PopoverButton
+                        className="
+                            inline-flex items-center gap-x-3
+                            cursor-pointer
+                            rounded-md border border-(--border)
+                            bg-transparent px-3 py-1.5
+                            text-sm font-medium text-(--text)
+                            transition-all duration-200
+                            hover:bg-(--nav-hover)
+                            hover:text-(--nav-text-hover)
+                            focus:outline-none
+                            focus-visible:ring-2
+                            focus-visible:ring-(--accent)
+                        "
+                        aria-label="Select language"
+                        aria-expanded={open}
+                    >
+                        <span>{currentLanguage.name}</span>
 
-                        {/* Popover panel containing language options */}
-                        <PopoverPanel
-                            ref={panelRef}
-                            className="absolute z-50 top-9 w-32 rounded-md border border-(--border) bg-(--lgs-bg) shadow-sm transition-all duration-150  right-0 opacity-0 scale-90 invisible data-open:opacity-100 data-open:scale-100 data-open:top-13.75 data-open:visible"
-                            static
+                        <ChevronDownIcon
+                            className={`
+                                h-4 w-4 shrink-0
+                                transition-transform duration-200
+                                ${open
+                                    ? currentPlacement.arrowRotation
+                                    : "rotate-0"
+                                }
+                            `}
+                            aria-hidden="true"
+                        />
+                    </PopoverButton>
+
+                    <PopoverPanel
+                        static
+                        className={`
+                            absolute z-50 w-36
+                            rounded-lg border border-(--border)
+                            bg-(--lgs-bg)
+                            p-1.5 shadow-lg
+                            transition-all duration-200 ease-out
+                            ${currentPlacement.position}
+                            ${currentPlacement.animation}
+                            ${open
+                                ? `visible opacity-100 ${currentPlacement.openAnimation} pointer-events-auto`
+                                : `invisible opacity-0 ${currentPlacement.closedAnimation} pointer-events-none`
+                            }
+                        `}
+                    >
+                        <div
+                            dir={isRTL ? "rtl" : "ltr"}
+                            className="flex flex-col gap-1"
                         >
-                            <div className="p-2">
-                                {languages.map((lang) => (
-                                    // Button for each language option
+                            {languages.map((lang) => {
+                                const isActive =
+                                    currentLanguage.code === lang.code;
+
+                                return (
                                     <button
-                                        key={lang.code} // Unique key for each language (using language code)
-                                        onClick={() => handleLanguageChange(lang.code)} // Trigger language change on click
-                                        className={
-                                            `mt-1 mb-1 block w-full px-3 py-2 text-sm font-medium text-left rounded-md transition-all ${currentLanguage.code === lang.code
-                                                ? 'backdrop-blur-2xl border-3 border-(--accent) bg-(--accent-hover)/30 cursor-not-allowed'
-                                                : 'cursor-pointer hover:bg-(--nav-hover) hover:text-(--nav-text-hover) text-(--text)'
-                                            }`
-                                        }
-                                        role="menuitem" // ARIA role for accessibility
+                                        key={lang.code}
+                                        type="button"
+                                        dir={lang.dir}
+                                        onClick={() => {
+                                            handleLanguageChange(lang.code);
+                                            close();
+                                        }}
+                                        aria-current={isActive ? "true" : undefined}
+                                        className={`
+                                            flex w-full items-center
+                                            rounded-md px-3 py-2
+                                            text-sm font-medium
+                                            transition-all duration-150
+                                            ${lang.dir === "rtl"
+                                                ? "text-right"
+                                                : "text-left"
+                                            }
+                                            ${isActive
+                                                ? `
+                                                    border border-(--accent)
+                                                    bg-(--accent-hover)/30
+                                                    text-(--text)
+                                                    cursor-default
+                                                `
+                                                : `
+                                                    border border-transparent
+                                                    text-(--text)
+                                                    cursor-pointer
+                                                    hover:bg-(--nav-hover)
+                                                    hover:text-(--nav-text-hover)
+                                                `
+                                            }
+                                        `}
                                     >
-                                        {lang.name} {/* Display name of the language */}
+                                        {lang.name}
                                     </button>
-                                ))}
-                            </div>
-                        </PopoverPanel>
-                    </>
-                )
-            }}
-        </Popover >
+                                );
+                            })}
+                        </div>
+                    </PopoverPanel>
+                </>
+            )}
+        </Popover>
     );
 };
 
-// Export the LanguageSwitcher component as the default export.
 export default LanguageSwitcher;
 
 /**
