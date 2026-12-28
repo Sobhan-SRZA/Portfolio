@@ -247,7 +247,7 @@ const Projects: React.FC = () => {
                 <div className="mb-6 transition-all h-5 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-20"></div>
 
                 <div
-                  className={`transition-colors rounded-md bg-(--accent-hover)/10 mx-9 sm:mx-11 lg:mx-43 py-5 mb-12 w-fit place-self-center ${i18n.language === "fa"
+                  className={`transition-colors rounded-md bg-(--accent-hover)/10 mx-9 sm:mx-11 lg:mx-43 py-5 mb-12 max-w-160 w-full place-self-center ${i18n.language === "fa"
                     ? " pr-5 border-r-4 border-r-(--accent)"
                     : " pl-5 border-l-4 border-l-(--accent)"}`}
                 >
@@ -257,10 +257,10 @@ const Projects: React.FC = () => {
                       : "text-left"
                       }`}
                   >
-                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-134"></div>
-                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-60"></div>
-                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-96"></div>
-                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-156"></div>
+                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-11/12"></div>
+                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-1/4"></div>
+                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-5/12"></div>
+                    <div className="h-1 bg-linear-to-r bg-(--loding-item) bg-size-[200%_100%] animate-shimmer rounded-full w-9/12"></div>
                   </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-5 transition-all">
