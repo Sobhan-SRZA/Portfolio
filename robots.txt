@@ -1,0 +1,9 @@
+User-agent: *
+
+Allow: /
+Allow: /biography
+Allow: /social
+Allow: /contact
+Allow: /projects
+Allow: /resume-en.pdf
+Allow: /resume-fa.pdf
