@@ -73,42 +73,42 @@ const projects = [
 
 export function ProjectsApp() {
     return (
-        <div className="space-y-4 text-gray-200">
+        <div className="space-y-5 text-gray-200">
             <div>
-                <h2 className="text-lg font-semibold text-[#FFE083]">Projects</h2>
-                <p className="text-xs text-gray-400 mt-0.5">
+                <h2 className="text-xl font-semibold text-[#FFE083]">Projects</h2>
+                <p className="text-sm text-gray-400 mt-1">
                     Selected work from GitHub and client projects — {projects.length} items
                 </p>
             </div>
 
-            <div className="grid gap-3">
+            <div className="grid gap-4">
                 {projects.map((p) => (
                     <div
                         key={p.title}
-                        className="p-3 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/40 transition-colors"
+                        className="p-4 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/40 transition-colors"
                     >
-                        <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-start justify-between gap-3">
                             <div>
-                                <div className="text-sm font-medium text-gray-100">{p.title}</div>
-                                <div className="text-[10px] text-[#FFE083] mt-0.5">{p.category}</div>
+                                <div className="text-base font-medium text-gray-100">{p.title}</div>
+                                <div className="text-xs text-[#FFE083] mt-1">{p.category}</div>
                             </div>
                             {p.link && (
                                 <a
                                     href={p.link}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="text-[10px] text-gray-400 hover:text-[#FFE083] shrink-0"
+                                    className="text-sm text-gray-400 hover:text-[#FFE083] shrink-0"
                                 >
                                     GitHub ↗
                                 </a>
                             )}
                         </div>
-                        <p className="text-xs text-gray-400 mt-1.5 leading-relaxed">{p.desc}</p>
-                        <div className="flex flex-wrap gap-1 mt-2">
+                        <p className="text-sm text-gray-400 mt-2 leading-relaxed">{p.desc}</p>
+                        <div className="flex flex-wrap gap-1.5 mt-3">
                             {p.tech.map((t) => (
                                 <span
                                     key={t}
-                                    className="px-1.5 py-0.5 text-[9px] rounded-sm bg-[#1e2226] text-gray-400 border border-gray-700/60"
+                                    className="px-2 py-1 text-xs rounded-sm bg-[#1e2226] text-gray-400 border border-gray-700/60"
                                 >
                                     {t}
                                 </span>

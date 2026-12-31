@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from "react";
 
 const commands: Record<string, string> = {
-    help: "Available commands: help, whoami, skills, projects, contact, clear, date",
+    help: "Available commands: help, whoami, skills, projects, contact, clear, date, font",
     whoami:
         "Sobhan Rasoulzadeh Asl — Full-Stack Developer (Mr.Sinre / Sobhan-SRZA). Founder of Persian Caesar.",
     skills:
@@ -12,6 +12,7 @@ const commands: Record<string, string> = {
     contact:
         "Email: sobhan.rasoulzadeh.asl@gmail.com | GitHub: github.com/Sobhan-SRZA | Telegram: t.me/Sobhan_SRZA",
     date: "",
+    font: "Open the Start Menu → right panel → Font Size slider to customize.",
 };
 
 export function TerminalApp() {
@@ -42,8 +43,8 @@ export function TerminalApp() {
     };
 
     return (
-        <div className="flex flex-col h-full bg-[#1a1d1f] font-mono text-xs text-gray-300">
-            <div className="flex-1 overflow-auto p-3 space-y-1">
+        <div className="flex flex-col h-full bg-[#1a1d1f] font-mono text-sm text-gray-300">
+            <div className="flex-1 overflow-auto p-4 space-y-1.5">
                 {lines.map((line, i) => (
                     <div key={i} className={line.startsWith("$") ? "text-[#a8e6a3]" : "text-gray-300"}>
                         {line}
@@ -57,7 +58,7 @@ export function TerminalApp() {
                     run(input);
                     setInput("");
                 }}
-                className="flex items-center gap-1 border-t border-gray-700 px-3 py-1.5"
+                className="flex items-center gap-2 border-t border-gray-700 px-4 py-2"
             >
                 <span className="text-[#a8e6a3]">$</span>
                 <input

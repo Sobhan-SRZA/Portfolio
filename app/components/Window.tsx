@@ -141,9 +141,9 @@ export function Window({ window: win }: WindowProps) {
                 >
                     <div className="flex items-center gap-2">
                         {IconComp ? (
-                            <IconComp size={14} />
+                            <IconComp size={16} />
                         ) : (
-                            <span className="text-sm">{win.icon}</span>
+                            <span className="text-xs">{win.icon}</span>
                         )}
                         <span className="text-xs font-medium truncate">{win.title}</span>
                     </div>
@@ -173,7 +173,7 @@ export function Window({ window: win }: WindowProps) {
                 </div>
 
                 {/* محتوای پنجره */}
-                <div className="flex-1 overflow-auto p-4 text-sm bg-[#1e2226]">
+                <div className="flex-1 overflow-auto p-5 text-base bg-[#1e2226]">
                     {win.content}
                 </div>
             </motion.div>
