@@ -5,11 +5,25 @@ import { SkillsApp } from "@/app/components/apps/SkillsApp";
 import { ContactApp } from "@/app/components/apps/ContactApp";
 import { TerminalApp } from "@/app/components/apps/TerminalApp";
 import { FileManagerApp } from "@/app/components/apps/FileManagerApp";
+import { SettingsApp } from "@/app/components/apps/SettingsApp";
 import {
-    AboutIcon, ProjectsIcon, SkillsIcon, ContactIcon, TerminalIcon, FilesIcon,
+    AboutIcon,
+    ProjectsIcon,
+    SkillsIcon,
+    ContactIcon,
+    TerminalIcon,
+    FilesIcon,
+    SettingsIcon,
 } from "@/app/components/icons/OSIcons";
 
-export type AppId = "about" | "projects" | "skills" | "contact" | "terminal" | "files";
+export type AppId =
+    | "about"
+    | "projects"
+    | "skills"
+    | "contact"
+    | "terminal"
+    | "files"
+    | "settings";
 
 export interface SourceRect {
     x: number;
@@ -29,12 +43,69 @@ export interface AppConfig {
 }
 
 export const APPS: Record<AppId, AppConfig> = {
-    about: { id: "about", title: "About Me", emojiIcon: "👤", Icon: AboutIcon, content: <AboutApp />, width: 500, height: 400 },
-    projects: { id: "projects", title: "Projects", emojiIcon: "📁", Icon: ProjectsIcon, content: <ProjectsApp />, width: 600, height: 460 },
-    skills: { id: "skills", title: "Skills", emojiIcon: "📊", Icon: SkillsIcon, content: <SkillsApp />, width: 480, height: 420 },
-    contact: { id: "contact", title: "Contact", emojiIcon: "✉️", Icon: ContactIcon, content: <ContactApp />, width: 460, height: 400 },
-    terminal: { id: "terminal", title: "Terminal", emojiIcon: "💻", Icon: TerminalIcon, content: <TerminalApp />, width: 560, height: 360 },
-    files: { id: "files", title: "Files", emojiIcon: "🗂️", Icon: FilesIcon, content: <FileManagerApp />, width: 440, height: 340 },
+    about: {
+        id: "about",
+        title: "About Me",
+        emojiIcon: "👤",
+        Icon: AboutIcon,
+        content: <AboutApp />,
+        width: 500,
+        height: 400,
+    },
+    projects: {
+        id: "projects",
+        title: "Projects",
+        emojiIcon: "📁",
+        Icon: ProjectsIcon,
+        content: <ProjectsApp />,
+        width: 600,
+        height: 460,
+    },
+    skills: {
+        id: "skills",
+        title: "Skills",
+        emojiIcon: "📊",
+        Icon: SkillsIcon,
+        content: <SkillsApp />,
+        width: 480,
+        height: 420,
+    },
+    contact: {
+        id: "contact",
+        title: "Contact",
+        emojiIcon: "✉️",
+        Icon: ContactIcon,
+        content: <ContactApp />,
+        width: 460,
+        height: 400,
+    },
+    terminal: {
+        id: "terminal",
+        title: "Terminal",
+        emojiIcon: "💻",
+        Icon: TerminalIcon,
+        content: <TerminalApp />,
+        width: 560,
+        height: 360,
+    },
+    files: {
+        id: "files",
+        title: "Files",
+        emojiIcon: "🗂️",
+        Icon: FilesIcon,
+        content: <FileManagerApp />,
+        width: 440,
+        height: 340,
+    },
+    settings: {
+        id: "settings",
+        title: "Settings",
+        emojiIcon: "⚙️",
+        Icon: SettingsIcon,
+        content: <SettingsApp />,
+        width: 560,
+        height: 460,
+    },
 };
 
 export const APP_LIST = Object.values(APPS);
