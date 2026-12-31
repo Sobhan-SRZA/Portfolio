@@ -7,5 +7,3 @@ Allow: /contact
 Allow: /projects
 Allow: /resume-en.pdf
 Allow: /resume-fa.pdf
-
-Sitemap: /sitemap.xml
