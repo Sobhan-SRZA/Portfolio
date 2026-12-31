@@ -49,8 +49,8 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
                     className="w-[420px] max-w-[calc(100vw-2rem)] bg-os-menu border border-os-border-strong rounded-md shadow-2xl overflow-hidden"
                 >
                     <div className="p-5 flex items-start gap-4">
-                        <div className="w-12 h-12 shrink-0 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center">
-                            <PowerIcon size={24} className="text-red-400" />
+                        <div className="w-12 h-12 shrink-0 rounded-full bg-red-500/10 border border-danger/35 flex items-center justify-center">
+                            <PowerIcon size={24} className="text-danger-text" />
                         </div>
                         <div className="min-w-0">
                             <h3 className="text-base font-semibold text-os-text">

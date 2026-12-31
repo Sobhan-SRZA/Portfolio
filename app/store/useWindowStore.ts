@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import React from "react";
-import { AppId, SourceRect } from "../lib/apps";
+import { SourceRect } from "../lib/apps";
 
 export interface WindowState {
-    id: AppId;
+    id: string;
     title: string;
     icon: string;
     content: React.ReactNode;
@@ -31,26 +31,27 @@ interface WindowStore {
 }
 
 /**
- * zIndex را همیشه به 1..N نرمال می‌کند تا هیچ‌وقت بی‌نهایت بزرگ نشود
- * و پنجره‌ها بالای منوی استارت / منوی کلیک‌راست نیفتند.
+ * zIndex را 1..N نرمال می‌کند اما ترتیب آرایه‌ی windows را دست نمی‌زند
+ * تا ترتیب اپ‌ها در تسکبار با فوکوس/مینیمایز عوض نشود.
  */
 function normalizeZ(
     windows: WindowState[],
     topId: string | null = null
 ): WindowState[] {
     const sorted = [...windows].sort((a, b) => a.zIndex - b.zIndex);
-    let ordered = sorted;
+    const ordered = topId
+        ? [
+            ...sorted.filter((w) => w.id !== topId),
+            ...sorted.filter((w) => w.id === topId),
+        ]
+        : sorted;
 
-    if (topId) {
-        const top = sorted.find((w) => w.id === topId);
-        if (top) {
-            ordered = [...sorted.filter((w) => w.id !== topId), top];
-        }
-    }
+    const rank = new Map<string, number>();
+    ordered.forEach((w, i) => rank.set(w.id, i + 1));
 
-    return ordered.map((w, index) => ({
+    return windows.map((w) => ({
         ...w,
-        zIndex: index + 1,
+        zIndex: rank.get(w.id) ?? w.zIndex,
     }));
 }
 

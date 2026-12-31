@@ -26,9 +26,12 @@ export function Window({ window: win }: WindowProps) {
     const [transitioning, setTransitioning] = useState(false);
     const isFirstToggle = useRef(true);
     useEffect(() => {
-        if (isFirstToggle.current) { isFirstToggle.current = false; return; }
+        if (isFirstToggle.current) {
+            isFirstToggle.current = false;
+            return;
+        }
         setTransitioning(true);
-        const t = setTimeout(() => setTransitioning(false), 350);
+        const t = setTimeout(() => setTransitioning(false), 240);
         return () => clearTimeout(t);
     }, [win.isMaximized]);
 
@@ -72,7 +75,7 @@ export function Window({ window: win }: WindowProps) {
 
     const openingAnim = (() => {
         if (!win.sourceRect) {
-            return { x: 0, y: 0, scale: 0.92 };
+            return { x: 0, y: 0, scale: 0.96 };
         }
         const sr = win.sourceRect;
         const winCenterX = win.x + win.width / 2;
@@ -109,7 +112,7 @@ export function Window({ window: win }: WindowProps) {
                 pointerEvents: minimized ? "none" : "auto",
                 cursor: "default",
                 transition: transitioning
-                    ? "left 0.3s ease-in-out, top 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out"
+                    ? "left 0.2s ease-out, top 0.2s ease-out, width 0.2s ease-out, height 0.2s ease-out"
                     : undefined,
             }}
             enableResizing={!win.isMaximized && !minimized}
@@ -126,19 +129,19 @@ export function Window({ window: win }: WindowProps) {
                     opacity: minimized ? 0 : 1,
                     x: minimized && minimizeTarget ? minimizeTarget.dx : 0,
                     y: minimized && minimizeTarget ? minimizeTarget.dy : 0,
-                    scale: minimized ? 0.1 : 1,
+                    scale: minimized ? 0.12 : 1,
                 }}
-                exit={{ opacity: 0, scale: 0.92 }}
-                transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.18, ease: "easeOut" }}
                 className={`flex flex-col w-full h-full border ${isActive
-                        ? "border-accent/60 shadow-[0_0_28px_var(--os-glow)]"
-                        : "border-os-border shadow-lg"
-                    } bg-os-window text-os-text overflow-hidden rounded-sm transition-colors duration-200`}
+                    ? "border-accent/60 shadow-[0_0_24px_var(--os-glow)]"
+                    : "border-os-border shadow-lg"
+                    } bg-os-window text-os-text overflow-hidden rounded-sm`}
             >
                 <div
-                    className={`window-title-bar flex items-center justify-between px-2.5 py-1.5 select-none transition-colors duration-200 ${isActive
-                            ? "bg-os-title-active border-b border-accent/30"
-                            : "bg-os-title border-b border-os-border"
+                    className={`window-title-bar flex items-center justify-between px-2.5 py-1.5 select-none ${isActive
+                        ? "bg-os-title-active border-b border-accent/30"
+                        : "bg-os-title border-b border-os-border"
                         }`}
                     style={{ cursor: "default" }}
                     onDoubleClick={() => maximizeWindow(win.id)}
@@ -156,21 +159,21 @@ export function Window({ window: win }: WindowProps) {
                     <div className="flex items-center gap-1">
                         <button
                             onClick={() => minimizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
                             title="Minimize"
                         >
                             –
                         </button>
                         <button
                             onClick={() => maximizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
                             title="Maximize"
                         >
                             □
                         </button>
                         <button
                             onClick={() => closeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-red-500/80 text-os-text-2 hover:text-white transition-colors"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-danger hover:text-white text-os-text-2 transition-colors duration-100"
                             title="Close"
                         >
                             ✕

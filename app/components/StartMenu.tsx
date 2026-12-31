@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { useWindowStore } from "../store/useWindowStore";
+import { useSettingsStore } from "../store/useSettingsStore";
 import { APP_LIST, APPS, appToWindowState, type AppId, type SourceRect } from "../lib/apps";
 import {
     PowerIcon,
@@ -16,7 +17,6 @@ import {
 } from "./icons/OSIcons";
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import { PhoneIcon } from "lucide-react";
-import logoImage from "../../public/logo.png";
 
 interface StartMenuProps {
     onClose: () => void;
@@ -56,6 +56,8 @@ const CONTACT_LINKS: {
 
 export function StartMenu({ onClose, onPower }: StartMenuProps) {
     const openWindow = useWindowStore((s) => s.openWindow);
+    const theme = useSettingsStore((s) => s.theme);
+    const logoSrc = theme === "light" ? "/logo-light.png" : "/logo-dark.png";
     const menuRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -88,10 +90,10 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
     return (
         <motion.div
             ref={menuRef}
-            initial={{ opacity: 0, y: 16, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 10 }}
+            transition={{ duration: 0.12, ease: "easeOut" }}
             style={{
                 transformOrigin: "bottom left",
                 width: "min(620px, calc(100vw - 1rem))",
@@ -103,7 +105,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
             <div className="shrink-0 px-3 py-2 bg-os-title border-b border-os-border flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
                     <Image
-                        src={logoImage}
+                        src={logoSrc}
                         alt="SRZA OS"
                         width={24}
                         height={24}
@@ -115,7 +117,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
             </div>
 
             <div className="flex-1 min-h-0 flex">
-                {/* Left column: Applications */}
+                {/* Left column */}
                 <div className="flex-1 min-w-0 min-h-0 flex flex-col border-r border-os-border">
                     <div className="shrink-0 px-3 py-1.5 text-xs font-semibold text-os-muted uppercase tracking-wider">
                         Applications
@@ -127,7 +129,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                                 onClick={(e) =>
                                     openAppFromElement(app.id, e.currentTarget)
                                 }
-                                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors text-left"
+                                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors duration-100 text-left"
                             >
                                 <div
                                     className="flex items-center justify-center shrink-0"
@@ -149,7 +151,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                             style={{ width: 38, height: 38 }}
                         >
                             <Image
-                                src={logoImage}
+                                src={logoSrc}
                                 alt="SRZA"
                                 width={28}
                                 height={28}
@@ -171,7 +173,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                             onClick={(e) =>
                                 openAppFromElement("settings", e.currentTarget)
                             }
-                            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors"
+                            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors duration-100"
                         >
                             <SettingsIcon size={18} className="shrink-0" />
                             <span>Settings</span>
@@ -191,7 +193,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                                     href={link.href}
                                     target={isExternal ? "_blank" : undefined}
                                     rel={isExternal ? "noopener noreferrer" : undefined}
-                                    className="w-full flex items-center gap-2.5 px-3 py-1.5 text-xs text-os-text-2 hover:bg-accent/10 hover:text-accent transition-colors"
+                                    className="w-full flex items-center gap-2.5 px-3 py-1.5 text-xs text-os-text-2 hover:bg-accent/10 hover:text-accent transition-colors duration-100"
                                 >
                                     <span
                                         className="flex items-center justify-center shrink-0"
@@ -208,7 +210,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                     <div className="shrink-0 p-2 border-t border-os-border bg-os-panel/70">
                         <button
                             onClick={onPower}
-                            className="w-full flex items-center justify-center gap-2 h-9 rounded-sm bg-red-500/15 hover:bg-red-500/30 border border-red-500/30 text-xs font-medium text-red-400 hover:text-red-300 transition-colors"
+                            className="w-full flex items-center justify-center gap-2 h-9 rounded-sm bg-danger/15 hover:bg-danger/25 border border-danger/35 text-xs font-medium text-danger-text transition-colors duration-100"
                         >
                             <PowerIcon size={14} />
                             <span>Shut down</span>
