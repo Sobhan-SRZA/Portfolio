@@ -8,8 +8,8 @@ import { Window } from "./Window";
 import { APP_LIST, APPS, appToWindowState, type AppId, type SourceRect } from "../lib/apps";
 import { STORAGE_KEYS, loadJSON, saveJSON } from "../lib/storage";
 
-const GRID_X = 16, GRID_Y = 16, CELL_W = 84, CELL_H = 88;
-const ICON_W = 80, ICON_H = 84;
+const GRID_X = 16, GRID_Y = 16, CELL_W = 92, CELL_H = 96;
+const ICON_W = 88, ICON_H = 92;
 const DRAG_THRESHOLD = 5;
 
 type GridPos = { col: number; row: number };
@@ -350,12 +350,12 @@ export function Desktop() {
                             touchAction: "none",
                         }}
                         className={`flex flex-col items-center justify-center gap-1 p-2 rounded ${isSelected
-                                ? "bg-[#FFE083]/20 ring-1 ring-[#FFE083]/70"
-                                : "hover:bg-white/10"
+                            ? "bg-[#FFE083]/20 ring-1 ring-[#FFE083]/70"
+                            : "hover:bg-white/10"
                             }`}
                     >
-                        <item.Icon size={32} className="drop-shadow-md pointer-events-none" />
-                        <span className="text-[10px] text-gray-200 font-medium text-center leading-tight pointer-events-none truncate w-full">
+                        <item.Icon size={36} className="drop-shadow-md pointer-events-none" />
+                        <span className="text-xs text-gray-200 font-medium text-center leading-tight pointer-events-none truncate w-full">
                             {item.label}
                         </span>
                     </div>

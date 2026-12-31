@@ -249,11 +249,11 @@ function SectionTitle({
 }) {
     return (
         <div className="mb-3">
-            <div className="text-[9px] uppercase tracking-[0.2em] text-[#FFE083] font-semibold mb-1">
+            <div className="text-xs uppercase tracking-[0.2em] text-[#FFE083] font-semibold mb-1">
                 {label}
             </div>
 
-            <h3 className="text-sm font-semibold text-gray-100">
+            <h3 className="text-base font-semibold text-gray-100">
                 {title}
             </h3>
         </div>
@@ -284,15 +284,15 @@ export function AboutApp() {
                     </div>
 
                     <div className="min-w-0">
-                        <h2 className="text-base font-bold text-white">
+                        <h2 className="text-lg font-bold text-white">
                             Sobhan Rasoulzadeh Asl
                         </h2>
 
-                        <p className="text-[10px] text-[#FFE083] mt-1 tracking-wide">
+                        <p className="text-sm text-[#FFE083] mt-1 tracking-wide">
                             FULL-STACK DEVELOPER · FOUNDER OF PERSIAN CAESAR
                         </p>
 
-                        <p className="text-[10px] text-gray-400 mt-1">
+                        <p className="text-sm text-gray-400 mt-1">
                             Mr.Sinre · Sobhan-SRZA · Ardabil, Iran
                         </p>
                     </div>
@@ -308,7 +308,7 @@ export function AboutApp() {
                     ].map((tag) => (
                         <span
                             key={tag}
-                            className="px-2 py-1 text-[9px] rounded-sm bg-black/20 border border-gray-700 text-gray-300"
+                            className="px-2 py-1 text-xs rounded-sm bg-black/20 border border-gray-700 text-gray-300"
                         >
                             {tag}
                         </span>
@@ -323,7 +323,7 @@ export function AboutApp() {
                     title="About Me"
                 />
 
-                <div className="space-y-3 text-xs leading-[1.9] text-gray-300">
+                <div className="space-y-3 text-sm leading-[1.9] text-gray-300">
                     <p>
                         I'm Sobhan Rasoulzadeh Asl (known as Mr.Sinre or
                         Sobhan-SRZA), a full-stack developer from Ardabil,
@@ -402,18 +402,18 @@ export function AboutApp() {
                 ].map((stat) => (
                     <div
                         key={stat.label}
-                        className="p-3 bg-[#252b30] border border-gray-700/60 rounded-sm"
+                        className="p-4 bg-[#252b30] border border-gray-700/60 rounded-sm"
                     >
                         <stat.icon
                             size={15}
                             className="text-[#FFE083] mb-2"
                         />
 
-                        <div className="text-base font-bold text-white">
+                        <div className="text-lg font-bold text-white">
                             {stat.value}
                         </div>
 
-                        <div className="text-[9px] text-gray-500 mt-1">
+                        <div className="text-xs text-gray-500 mt-1">
                             {stat.label}
                         </div>
                     </div>
@@ -431,7 +431,7 @@ export function AboutApp() {
                     {expertise.map((item) => (
                         <div
                             key={item.title}
-                            className="flex gap-3 p-3 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
+                            className="flex gap-3 p-4 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
                         >
                             <div className="shrink-0 w-8 h-8 flex items-center justify-center bg-[#FFE083]/10 rounded-sm">
                                 <item.icon
@@ -441,11 +441,11 @@ export function AboutApp() {
                             </div>
 
                             <div>
-                                <h4 className="text-[11px] font-semibold text-gray-100">
+                                <h4 className="text-sm font-semibold text-gray-100">
                                     {item.title}
                                 </h4>
 
-                                <p className="text-[10px] leading-relaxed text-gray-400 mt-1">
+                                <p className="text-sm leading-relaxed text-gray-400 mt-1">
                                     {item.description}
                                 </p>
                             </div>
@@ -473,11 +473,11 @@ export function AboutApp() {
                             />
 
                             <div className="min-w-0">
-                                <div className="text-[10px] text-gray-200 font-medium">
+                                <div className="text-sm text-gray-200 font-medium">
                                     {tech.name}
                                 </div>
 
-                                <div className="text-[9px] text-gray-500">
+                                <div className="text-xs text-gray-500">
                                     {tech.category}
                                 </div>
                             </div>
@@ -500,7 +500,7 @@ export function AboutApp() {
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex gap-3 p-3 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
+                            className="group flex gap-3 p-4 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
                         >
                             <div className="shrink-0 w-9 h-9 flex items-center justify-center bg-[#FFE083]/10 rounded-sm">
                                 <project.icon
@@ -511,7 +511,7 @@ export function AboutApp() {
 
                             <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1">
-                                    <h4 className="text-[11px] font-semibold text-gray-100">
+                                    <h4 className="text-sm font-semibold text-gray-100">
                                         {project.name}
                                     </h4>
 
@@ -521,11 +521,11 @@ export function AboutApp() {
                                     />
                                 </div>
 
-                                <p className="text-[9px] text-[#FFE083] mt-0.5">
+                                <p className="text-xs text-[#FFE083] mt-0.5">
                                     {project.category}
                                 </p>
 
-                                <p className="text-[10px] leading-relaxed text-gray-400 mt-1">
+                                <p className="text-sm leading-relaxed text-gray-400 mt-1">
                                     {project.description}
                                 </p>
                             </div>
@@ -537,7 +537,7 @@ export function AboutApp() {
                     href="https://github.com/Sobhan-SRZA"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-3 text-[10px] text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-3 text-sm text-[#FFE083] hover:underline"
                 >
                     Explore All GitHub Projects
                     <ArrowUpRight size={12} />
@@ -567,7 +567,7 @@ export function AboutApp() {
                                     className="text-[#FFE083]"
                                 />
 
-                                <span className="text-[9px] font-semibold text-[#FFE083] tracking-wider">
+                                <span className="text-xs font-semibold text-[#FFE083] tracking-wider">
                                     {item.date}
                                 </span>
 
@@ -577,16 +577,16 @@ export function AboutApp() {
                             </div>
 
                             {/* Title */}
-                            <h4 className="text-xs font-semibold text-gray-100">
+                            <h4 className="text-sm font-semibold text-gray-100">
                                 {item.title}
                             </h4>
 
-                            <p className="text-[10px] text-[#FFE083]/80 mt-0.5">
+                            <p className="text-sm text-[#FFE083]/80 mt-0.5">
                                 {item.subtitle}
                             </p>
 
                             {/* Description */}
-                            <p className="text-[10px] leading-relaxed text-gray-400 mt-2">
+                            <p className="text-sm leading-relaxed text-gray-400 mt-2">
                                 {item.description}
                             </p>
 
@@ -598,7 +598,7 @@ export function AboutApp() {
                                         className="text-[#FFE083]"
                                     />
 
-                                    <span className="text-[9px] font-semibold text-gray-300">
+                                    <span className="text-xs font-semibold text-gray-300">
                                         Related Work
                                     </span>
                                 </div>
@@ -607,7 +607,7 @@ export function AboutApp() {
                                     {item.projects.map((project) => (
                                         <span
                                             key={project}
-                                            className="px-2 py-1 text-[9px] bg-black/20 border border-gray-700/70 rounded-sm text-gray-400"
+                                            className="px-2 py-1 text-xs bg-black/20 border border-gray-700/70 rounded-sm text-gray-400"
                                         >
                                             {project}
                                         </span>
@@ -627,12 +627,12 @@ export function AboutApp() {
                         className="text-[#FFE083]"
                     />
 
-                    <h3 className="text-xs font-semibold text-white">
+                    <h3 className="text-sm font-semibold text-white">
                         Persian Caesar
                     </h3>
                 </div>
 
-                <p className="text-[10px] leading-relaxed text-gray-300">
+                <p className="text-sm leading-relaxed text-gray-300">
                     Persian Caesar is the open-source developer organization
                     I founded in 2021. We build high-quality Discord bots,
                     TypeScript packages, APIs, and web solutions with a focus
@@ -645,7 +645,7 @@ export function AboutApp() {
                     href="https://github.com/Persian-Caesar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-3 text-[10px] text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-3 text-sm text-[#FFE083] hover:underline"
                 >
                     Explore GitHub Organization
                     <ArrowUpRight size={12} />
@@ -692,11 +692,11 @@ export function AboutApp() {
                             />
 
                             <div className="min-w-0">
-                                <div className="text-[9px] text-gray-500">
+                                <div className="text-xs text-gray-500">
                                     {item.label}
                                 </div>
 
-                                <div className="text-[10px] text-gray-200 mt-0.5">
+                                <div className="text-sm text-gray-200 mt-0.5">
                                     {item.value}
                                 </div>
                             </div>
@@ -707,11 +707,11 @@ export function AboutApp() {
 
             {/* Footer */}
             <div className="pt-3 border-t border-gray-700/60 text-center">
-                <p className="text-[9px] text-gray-500">
+                <p className="text-xs text-gray-500">
                     Designed & Developed by Sobhan Rasoulzadeh Asl
                 </p>
 
-                <p className="text-[9px] text-gray-600 mt-1">
+                <p className="text-xs text-gray-600 mt-1">
                     SRZA · Personal Portfolio · 2026
                 </p>
 
@@ -719,7 +719,7 @@ export function AboutApp() {
                     href="https://srza.ir"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-2 text-[9px] text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-2 text-xs text-[#FFE083] hover:underline"
                 >
                     srza.ir
                     <ArrowUpRight size={10} />

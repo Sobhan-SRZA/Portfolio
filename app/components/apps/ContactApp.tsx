@@ -55,42 +55,42 @@ const links = [
 
 export function ContactApp() {
     return (
-        <div className="space-y-4 text-gray-200">
+        <div className="space-y-5 text-gray-200">
             <div>
-                <h2 className="text-lg font-semibold text-[#FFE083]">Contact</h2>
-                <p className="text-xs text-gray-400 mt-0.5">Let’s build something together</p>
+                <h2 className="text-xl font-semibold text-[#FFE083]">Contact</h2>
+                <p className="text-sm text-gray-400 mt-1">Let’s build something together</p>
             </div>
 
             <a
                 href="mailto:sobhan.rasoulzadeh.asl@gmail.com"
-                className="flex items-center gap-3 p-3 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
+                className="flex items-center gap-3 p-4 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
             >
-                <ContactIcon size={20} />
+                <ContactIcon size={22} />
                 <div>
-                    <div className="text-sm font-medium text-gray-100">Email</div>
-                    <div className="text-xs text-gray-400">sobhan.rasoulzadeh.asl@gmail.com</div>
+                    <div className="text-base font-medium text-gray-100">Email</div>
+                    <div className="text-sm text-gray-400 break-all">sobhan.rasoulzadeh.asl@gmail.com</div>
                 </div>
             </a>
 
-            <div className="grid gap-2">
+            <div className="grid gap-2.5">
                 {links.map(({ label, value, href, Icon }) => (
                     <a
                         key={label}
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-2.5 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
+                        className="flex items-center gap-3 p-3.5 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
                     >
-                        <Icon size={20} />
+                        <Icon size={22} />
                         <div>
-                            <div className="text-xs font-medium text-gray-100">{label}</div>
-                            <div className="text-[11px] text-gray-400">{value}</div>
+                            <div className="text-sm font-medium text-gray-100">{label}</div>
+                            <div className="text-xs text-gray-400 break-all">{value}</div>
                         </div>
                     </a>
                 ))}
             </div>
 
-            <div className="text-[11px] text-gray-500 pt-1">
+            <div className="text-sm text-gray-500 pt-1">
                 Discord: <span className="text-gray-300">mr.sinre</span>
             </div>
         </div>

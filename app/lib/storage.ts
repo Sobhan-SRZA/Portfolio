@@ -1,6 +1,7 @@
 export const STORAGE_KEYS = {
     DESKTOP_POSITIONS: "srza-os:desktop-positions",
     WINDOWS: "srza-os:windows",
+    SETTINGS: "srza-os:settings",
 } as const;
 
 export function loadJSON<T>(key: string, fallback: T): T {
