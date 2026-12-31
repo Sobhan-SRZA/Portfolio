@@ -46,9 +46,16 @@ export function Window({ window: win }: WindowProps) {
         let actualX = win.x, actualY = win.y;
         let actualW = win.width, actualH = win.height;
         if (win.isMaximized && typeof window !== "undefined") {
-            actualX = 0; actualY = 0;
-            actualW = window.innerWidth; actualH = window.innerHeight;
+            const taskbarEl = document.querySelector(
+                "[data-taskbar]"
+            ) as HTMLElement | null;
+            const taskbarH = taskbarEl?.getBoundingClientRect().height ?? 48;
+            actualX = 0;
+            actualY = 0;
+            actualW = window.innerWidth;
+            actualH = window.innerHeight - taskbarH;
         }
+
         const winCenterX = actualX + actualW / 2;
         const winCenterY = actualY + actualH / 2;
 
@@ -128,8 +135,8 @@ export function Window({ window: win }: WindowProps) {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                 className={`flex flex-col w-full h-full border ${isActive
-                        ? "border-[#FFE083]/60 shadow-lg"
-                        : "border-gray-600 shadow-md"
+                    ? "border-[#FFE083]/60 shadow-lg"
+                    : "border-gray-600 shadow-md"
                     } bg-[#1e2226] text-gray-200 overflow-hidden`}
             >
                 {/* نوار عنوان */}

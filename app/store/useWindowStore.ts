@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import React from "react";
-import { SourceRect } from "../lib/apps";
+import { AppId, SourceRect } from "../lib/apps";
 
 export interface WindowState {
-    id: string;
+    id: AppId;
     title: string;
     icon: string;
     content: React.ReactNode;

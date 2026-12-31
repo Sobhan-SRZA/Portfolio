@@ -11,7 +11,13 @@ export default function OSLayout({
     children: React.ReactNode;
 }) {
     return (
-        <main className="relative w-screen h-screen overflow-hidden">
+        <main
+            className="relative w-screen h-screen overflow-hidden bg-[#2d3436]"
+            style={{
+                backgroundImage:
+                    "radial-gradient(circle at 20% 30%, rgba(255,224,131,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(99,110,114,0.15) 0%, transparent 50%)",
+            }}
+        >
             <Desktop />
             <Suspense fallback={null}>
                 <Panel />

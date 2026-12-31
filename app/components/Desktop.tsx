@@ -276,7 +276,7 @@ export function Desktop() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full h-screen overflow-hidden bg-[#2d3436] select-none"
+            className="relative w-full h-[calc(100vh-3rem)] overflow-hidden select-none"
             style={{
                 backgroundImage:
                     "radial-gradient(circle at 20% 30%, rgba(255,224,131,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(99,110,114,0.15) 0%, transparent 50%)",
