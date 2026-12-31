@@ -6,12 +6,12 @@ export const MIN_FONT_SIZE = 13;
 export const MAX_FONT_SIZE = 22;
 export const DEFAULT_FONT_SIZE = 16;
 
+// Settings فقط در منوی استارت است — پیش‌فرض در تسکبار پین نمی‌شود
 export const DEFAULT_PINNED_APPS: AppId[] = [
     "about",
     "projects",
     "terminal",
     "files",
-    "settings",
 ];
 
 interface SettingsData {
@@ -40,6 +40,10 @@ function clamp(size: number): number {
     return Math.min(MAX_FONT_SIZE, Math.max(MIN_FONT_SIZE, Math.round(size)));
 }
 
+function sanitizePinned(apps: string[]): AppId[] {
+    return Array.from(new Set(apps)).filter((id) => id !== "settings") as AppId[];
+}
+
 function persist(fontSize: number, pinnedApps: AppId[]) {
     saveJSON(STORAGE_KEYS.SETTINGS, { fontSize, pinnedApps });
 }
@@ -63,6 +67,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
     },
 
     pinApp: (id) => {
+        if (id === "settings") return;
         const current = get().pinnedApps;
         if (current.includes(id)) return;
         const next = [...current, id];
@@ -83,10 +88,9 @@ export const useSettingsStore = create<SettingsStore>((set, get) => ({
             typeof saved.fontSize === "number"
                 ? clamp(saved.fontSize)
                 : DEFAULT_FONT_SIZE;
-        const pinned =
-            Array.isArray(saved.pinnedApps)
-                ? (Array.from(new Set(saved.pinnedApps)) as AppId[])
-                : DEFAULT_PINNED_APPS;
+        const pinned = Array.isArray(saved.pinnedApps)
+            ? sanitizePinned(saved.pinnedApps)
+            : DEFAULT_PINNED_APPS;
         applyFontSize(size);
         set({ fontSize: size, pinnedApps: pinned, hydrated: true });
     },
