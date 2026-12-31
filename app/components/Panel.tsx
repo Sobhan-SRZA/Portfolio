@@ -1,13 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence } from "framer-motion";
 import { useWindowStore, type WindowState } from "../store/useWindowStore";
 import { useSettingsStore } from "../store/useSettingsStore";
 import { StartMenu } from "./StartMenu";
 import { PowerDialog } from "./PowerDialog";
-import { MenuIcon, VolumeIcon, NetworkIcon, PinIcon } from "./icons/OSIcons";
+import { VolumeIcon, NetworkIcon, PinIcon } from "./icons/OSIcons";
 import { APPS, appToWindowState, type AppId, type AppConfig } from "../lib/apps";
+
 
 interface ContextMenuState {
     x: number;
@@ -39,6 +41,8 @@ export function Panel() {
     const pinnedApps = useSettingsStore((s) => s.pinnedApps);
     const pinApp = useSettingsStore((s) => s.pinApp);
     const unpinApp = useSettingsStore((s) => s.unpinApp);
+    const theme = useSettingsStore((s) => s.theme);
+    const logoSrc = theme === "light" ? "/logo-light.png" : "/logo-dark.png";
 
     const [currentTime, setCurrentTime] = useState<string | null>(null);
 
@@ -145,10 +149,20 @@ export function Panel() {
                     type="button"
                     data-start-menu-trigger
                     onClick={() => setStartOpen(!isStartOpen)}
-                    className="flex items-center gap-2 px-3 h-9 rounded-sm bg-accent/10 hover:bg-accent/20 text-accent border border-accent/30 text-sm font-medium transition-colors duration-150 shrink-0"
+                    className="flex items-center gap-2 px-2.5 h-9 rounded-sm bg-accent/10 hover:bg-accent/20 border border-accent/30 transition-colors duration-150 shrink-0"
+                    title="SRZA OS Menu"
                 >
-                    <MenuIcon size={18} />
-                    <span className="hidden sm:inline">Menu</span>
+                    <Image
+                        src={logoSrc}
+                        alt="SRZA OS"
+                        width={22}
+                        height={22}
+                        className="object-contain"
+                        style={{ width: 22, height: 22 }}
+                    />
+                    <span className="hidden sm:inline text-sm font-medium text-accent">
+                        Menu
+                    </span>
                 </button>
 
                 <div className="w-px h-6 bg-os-border shrink-0" />
@@ -197,10 +211,10 @@ export function Panel() {
                                 }
                                 title={app.title}
                                 className={`relative flex items-center gap-2 px-2.5 h-9 rounded-sm text-sm max-w-[170px] shrink-0 border transition-colors duration-150 ${isActive
-                                        ? "bg-accent/25 text-accent border-accent/60 shadow-[0_0_14px_var(--os-glow)]"
-                                        : isMinimized
-                                            ? "bg-os-card-2/80 text-os-muted border-os-border hover:text-os-text-2 hover:border-accent/40"
-                                            : "bg-os-card text-os-text-2 border-os-border hover:bg-accent/10 hover:text-os-text hover:border-accent/50"
+                                    ? "bg-accent/25 text-accent border-accent/60 shadow-[0_0_14px_var(--os-glow)]"
+                                    : isMinimized
+                                        ? "bg-os-card-2/80 text-os-muted border-os-border hover:text-os-text-2 hover:border-accent/40"
+                                        : "bg-os-card text-os-text-2 border-os-border hover:bg-accent/10 hover:text-os-text hover:border-accent/50"
                                     }`}
                             >
                                 <IconComp size={18} />
@@ -210,8 +224,8 @@ export function Panel() {
                                 {(isActive || isMinimized) && (
                                     <span
                                         className={`absolute -bottom-px left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-t transition-colors duration-150 ${isActive
-                                                ? "bg-gradient-to-r from-accent to-accent-2"
-                                                : "bg-os-muted"
+                                            ? "bg-gradient-to-r from-accent to-accent-2"
+                                            : "bg-os-muted"
                                             }`}
                                     />
                                 )}
