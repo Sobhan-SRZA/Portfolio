@@ -108,7 +108,7 @@ export function ProjectsApp() {
                             {p.tech.map((t) => (
                                 <span
                                     key={t}
-                                    className="px-2 py-1 text-xs rounded-sm bg-[#1e2226] text-os-text-2 border border-os-border"
+                                    className="px-2 py-1 text-xs rounded-sm bg-os-window text-os-text-2 border border-os-border"
                                 >
                                     {t}
                                 </span>

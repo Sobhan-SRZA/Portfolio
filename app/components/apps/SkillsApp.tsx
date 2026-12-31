@@ -30,7 +30,7 @@ export function SkillsApp() {
                         </div>
                         <div className="h-2 bg-os-card rounded-full overflow-hidden border border-os-border/50">
                             <div
-                                className="h-full bg-gradient-to-r from-accent to-accent-2 rounded-full transition-all"
+                                className="h-full bg-gradient-to-r from-accent to-accent-2 rounded-full"
                                 style={{ width: `${s.level}%` }}
                             />
                         </div>

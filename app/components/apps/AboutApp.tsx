@@ -558,7 +558,7 @@ export function AboutApp() {
                             className="relative"
                         >
                             {/* Timeline Marker */}
-                            <div className="absolute -left-[27px] top-0.5 w-3 h-3 rounded-full bg-[#1e2226] border-2 border-accent" />
+                            <div className="absolute -left-[27px] top-0.5 w-3 h-3 rounded-full bg-os-window border-2 border-accent" />
 
                             {/* Date */}
                             <div className="flex items-center gap-2 mb-1">

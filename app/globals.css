@@ -1,19 +1,22 @@
 @import "tailwindcss";
 
+/* =========================================================
+   THEME VARIABLES — همه‌ی رنگ‌های سایت از اینجا تغییر می‌کنند
+   ========================================================= */
+
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Blue & Turquoise accent palette */
+  /* Accent — آبی و فیروزه‌ای */
   --accent: #38bdf8;
-  /* sky-400 */
   --accent-2: #2dd4bf;
-  /* teal-400 */
   --accent-strong: #0ea5e9;
   --accent-soft: #7dd3fc;
 
   /* Surfaces */
   --os-bg: #07111d;
+  --os-boot-bg: #050d18;
   --os-panel: #0b1626;
   --os-menu: #0e1c2f;
   --os-menu-2: #0a1524;
@@ -30,22 +33,39 @@
   --os-text-2: #9ec0e0;
   --os-muted: #6284a6;
 
-  /* Shadows / glow */
+  /* Glow & shadows */
   --os-glow: rgba(56, 189, 248, 0.45);
   --os-glow-2: rgba(45, 212, 191, 0.35);
+  --os-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --os-shadow-active: 0 0 26px var(--os-glow);
+
+  /* Status */
+  --os-danger: #ef4444;
+  --os-danger-text: #fca5a5;
+  --os-danger-bg: rgba(239, 68, 68, 0.15);
+  --os-danger-border: rgba(239, 68, 68, 0.35);
+  --os-danger-hover: rgba(239, 68, 68, 0.28);
+  --os-success: #4ade80;
+
+  /* Overlays */
+  --os-overlay: rgba(2, 8, 18, 0.65);
+  --os-overlay-solid: #030810;
+
+  /* Desktop glow */
+  --os-desktop-grad-1: rgba(56, 189, 248, 0.14);
+  --os-desktop-grad-2: rgba(45, 212, 191, 0.12);
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
   --accent: #0284c7;
-  /* sky-600 */
   --accent-2: #0d9488;
-  /* teal-600 */
   --accent-strong: #0369a1;
   --accent-soft: #38bdf8;
 
   --os-bg: #dbeafe;
+  --os-boot-bg: #e0f2fe;
   --os-panel: #f0f9ff;
   --os-menu: #ffffff;
   --os-menu-2: #e0f2fe;
@@ -63,6 +83,21 @@
 
   --os-glow: rgba(2, 132, 199, 0.25);
   --os-glow-2: rgba(13, 148, 136, 0.22);
+  --os-shadow: 0 10px 25px rgba(3, 105, 161, 0.15);
+  --os-shadow-active: 0 0 20px var(--os-glow);
+
+  --os-danger: #dc2626;
+  --os-danger-text: #b91c1c;
+  --os-danger-bg: rgba(220, 38, 38, 0.1);
+  --os-danger-border: rgba(220, 38, 38, 0.3);
+  --os-danger-hover: rgba(220, 38, 38, 0.2);
+  --os-success: #15803d;
+
+  --os-overlay: rgba(12, 74, 110, 0.35);
+  --os-overlay-solid: #07111d;
+
+  --os-desktop-grad-1: rgba(2, 132, 199, 0.12);
+  --os-desktop-grad-2: rgba(13, 148, 136, 0.10);
 }
 
 @theme inline {
@@ -72,6 +107,7 @@
   --color-accent-soft: var(--accent-soft);
 
   --color-os-bg: var(--os-bg);
+  --color-os-boot-bg: var(--os-boot-bg);
   --color-os-panel: var(--os-panel);
   --color-os-menu: var(--os-menu);
   --color-os-menu-2: var(--os-menu-2);
@@ -87,13 +123,16 @@
   --color-os-text-2: var(--os-text-2);
   --color-os-muted: var(--os-muted);
 
+  --color-danger: var(--os-danger);
+  --color-danger-text: var(--os-danger-text);
+  --color-success: var(--os-success);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 html {
   font-size: 16px;
-  /* overridden by SettingsHydrator */
 }
 
 body {
@@ -102,16 +141,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Selection */
 ::selection {
   background: color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--os-text);
 }
 
-/* ===== Custom scrollbar ===== */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -138,13 +176,11 @@ body {
   background: transparent;
 }
 
-/* Firefox */
 * {
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
 }
 
-/* Range slider thumb polish */
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -157,7 +193,6 @@ input[type="range"]::-webkit-slider-thumb {
   cursor: pointer;
 }
 
-/* Hide scrollbars while keeping scroll functionality (taskbar) */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
