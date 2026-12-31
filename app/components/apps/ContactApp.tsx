@@ -55,20 +55,20 @@ const links = [
 
 export function ContactApp() {
     return (
-        <div className="space-y-5 text-gray-200">
+        <div className="space-y-5 text-os-text">
             <div>
-                <h2 className="text-xl font-semibold text-[#FFE083]">Contact</h2>
-                <p className="text-sm text-gray-400 mt-1">Let’s build something together</p>
+                <h2 className="text-xl font-semibold text-accent">Contact</h2>
+                <p className="text-sm text-os-text-2 mt-1">Let’s build something together</p>
             </div>
 
             <a
                 href="mailto:sobhan.rasoulzadeh.asl@gmail.com"
-                className="flex items-center gap-3 p-4 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
+                className="flex items-center gap-3 p-4 bg-os-card rounded-sm border border-os-border hover:border-accent/50 transition-colors"
             >
                 <ContactIcon size={22} />
                 <div>
-                    <div className="text-base font-medium text-gray-100">Email</div>
-                    <div className="text-sm text-gray-400 break-all">sobhan.rasoulzadeh.asl@gmail.com</div>
+                    <div className="text-base font-medium text-os-text">Email</div>
+                    <div className="text-sm text-os-text-2 break-all">sobhan.rasoulzadeh.asl@gmail.com</div>
                 </div>
             </a>
 
@@ -79,19 +79,19 @@ export function ContactApp() {
                         href={href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-3 p-3.5 bg-[#2d3436] rounded-sm border border-gray-700/50 hover:border-[#FFE083]/50 transition-colors"
+                        className="flex items-center gap-3 p-3.5 bg-os-card rounded-sm border border-os-border hover:border-accent/50 transition-colors"
                     >
                         <Icon size={22} />
                         <div>
-                            <div className="text-sm font-medium text-gray-100">{label}</div>
-                            <div className="text-xs text-gray-400 break-all">{value}</div>
+                            <div className="text-sm font-medium text-os-text">{label}</div>
+                            <div className="text-xs text-os-text-2 break-all">{value}</div>
                         </div>
                     </a>
                 ))}
             </div>
 
-            <div className="text-sm text-gray-500 pt-1">
-                Discord: <span className="text-gray-300">mr.sinre</span>
+            <div className="text-sm text-os-muted pt-1">
+                Discord: <span className="text-os-text-2">mr.sinre</span>
             </div>
         </div>
     );

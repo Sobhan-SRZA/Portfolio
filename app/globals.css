@@ -1,35 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Blue & Turquoise accent palette */
+  --accent: #38bdf8;
+  /* sky-400 */
+  --accent-2: #2dd4bf;
+  /* teal-400 */
+  --accent-strong: #0ea5e9;
+  --accent-soft: #7dd3fc;
+
+  /* Surfaces */
+  --os-bg: #07111d;
+  --os-panel: #0b1626;
+  --os-menu: #0e1c2f;
+  --os-menu-2: #0a1524;
+  --os-window: #0f1f33;
+  --os-title: #13263d;
+  --os-title-active: #1b3757;
+  --os-card: #12243a;
+  --os-card-2: #0c1a2c;
+  --os-border: #1e3a5c;
+  --os-border-strong: #2b527c;
+
+  /* Text */
+  --os-text: #e2f1ff;
+  --os-text-2: #9ec0e0;
+  --os-muted: #6284a6;
+
+  /* Shadows / glow */
+  --os-glow: rgba(56, 189, 248, 0.45);
+  --os-glow-2: rgba(45, 212, 191, 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --accent: #0284c7;
+  /* sky-600 */
+  --accent-2: #0d9488;
+  /* teal-600 */
+  --accent-strong: #0369a1;
+  --accent-soft: #38bdf8;
+
+  --os-bg: #dbeafe;
+  --os-panel: #f0f9ff;
+  --os-menu: #ffffff;
+  --os-menu-2: #e0f2fe;
+  --os-window: #ffffff;
+  --os-title: #e0f2fe;
+  --os-title-active: #bae6fd;
+  --os-card: #f0f9ff;
+  --os-card-2: #e0f2fe;
+  --os-border: #bae6fd;
+  --os-border-strong: #7dd3fc;
+
+  --os-text: #0c4a6e;
+  --os-text-2: #075985;
+  --os-muted: #0369a1;
+
+  --os-glow: rgba(2, 132, 199, 0.25);
+  --os-glow-2: rgba(13, 148, 136, 0.22);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+
+  --color-os-bg: var(--os-bg);
+  --color-os-panel: var(--os-panel);
+  --color-os-menu: var(--os-menu);
+  --color-os-menu-2: var(--os-menu-2);
+  --color-os-window: var(--os-window);
+  --color-os-title: var(--os-title);
+  --color-os-title-active: var(--os-title-active);
+  --color-os-card: var(--os-card);
+  --color-os-card-2: var(--os-card-2);
+  --color-os-border: var(--os-border);
+  --color-os-border-strong: var(--os-border-strong);
+
+  --color-os-text: var(--os-text);
+  --color-os-text-2: var(--os-text-2);
+  --color-os-muted: var(--os-muted);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 html {
   font-size: 16px;
-  /* default; overridden by SettingsHydrator */
+  /* overridden by SettingsHydrator */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--os-bg);
+  color: var(--os-text);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.5;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Selection */
+::selection {
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--os-text);
 }
 
 /* ===== Custom scrollbar ===== */
@@ -43,14 +122,14 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 224, 131, 0.25);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
   border-radius: 6px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 224, 131, 0.45);
+  background: color-mix(in srgb, var(--accent) 60%, transparent);
   border: 2px solid transparent;
   background-clip: padding-box;
 }
@@ -62,7 +141,7 @@ body {
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 224, 131, 0.3) transparent;
+  scrollbar-color: color-mix(in srgb, var(--accent) 40%, transparent) transparent;
 }
 
 /* Range slider thumb polish */
@@ -72,9 +151,9 @@ input[type="range"]::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 50%;
-  background: #FFE083;
-  border: 2px solid #1e2226;
-  box-shadow: 0 0 0 1px rgba(255, 224, 131, 0.5);
+  background: var(--accent);
+  border: 2px solid var(--os-window);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent);
   cursor: pointer;
 }
 

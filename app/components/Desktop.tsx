@@ -77,7 +77,6 @@ export function Desktop() {
     const pixelX = (col: number) => GRID_X + col * CELL_W;
     const pixelY = (row: number) => GRID_Y + row * CELL_H;
 
-    // ─── Load positions ───
     useEffect(() => {
         const saved = loadJSON<Record<string, GridPos>>(STORAGE_KEYS.DESKTOP_POSITIONS, {});
         if (Object.keys(saved).length > 0) setPositions(saved);
@@ -87,7 +86,6 @@ export function Desktop() {
         saveJSON(STORAGE_KEYS.DESKTOP_POSITIONS, positions);
     }, [positions]);
 
-    // ─── Load windows ───
     useEffect(() => {
         const saved = loadJSON<SavedWindow[]>(STORAGE_KEYS.WINDOWS, []);
         if (saved.length === 0) return;
@@ -123,7 +121,6 @@ export function Desktop() {
         saveJSON(STORAGE_KEYS.WINDOWS, serializable);
     }, [windows]);
 
-    // ─── Icon drag handlers ───
     const onIconPointerDown = (itemId: string, index: number) =>
         (e: ReactPointerEvent<HTMLDivElement>) => {
             if (e.button !== 0) return;
@@ -184,7 +181,6 @@ export function Desktop() {
                 e.currentTarget.releasePointerCapture(e.pointerId);
             }
 
-            // Click without drag → update selection
             if (!dragState.moved) {
                 const isMulti = e.ctrlKey || e.metaKey || e.shiftKey;
                 if (isMulti) {
@@ -195,15 +191,12 @@ export function Desktop() {
                         return next;
                     });
                 } else if (!selectedIds.has(itemId)) {
-                    // Unselected icon → select only it
                     setSelectedIds(new Set([itemId]));
                 }
-                // Already-selected icon → keep selection (needed for drag)
                 setDragState(null);
                 return;
             }
 
-            // Drag end → snap all dragged icons
             const el = containerRef.current;
             const maxCols = el ? Math.floor((el.clientWidth - GRID_X - ICON_W) / CELL_W) : 15;
             const maxRows = el ? Math.floor((el.clientHeight - GRID_Y - ICON_H) / CELL_H) : 8;
@@ -231,7 +224,6 @@ export function Desktop() {
             setDragState(null);
         };
 
-    // ─── Selection box on empty desktop ───
     const onContainerPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
         if (e.button !== 0) return;
         if (e.target !== e.currentTarget) return;
@@ -290,16 +282,15 @@ export function Desktop() {
     return (
         <div
             ref={containerRef}
-            className="relative w-full h-[calc(100vh-3rem)] overflow-hidden select-none"
+            className="relative w-full h-[calc(100vh-3rem)] overflow-hidden select-none bg-os-bg transition-colors duration-200"
             style={{
                 backgroundImage:
-                    "radial-gradient(circle at 20% 30%, rgba(255,224,131,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(99,110,114,0.15) 0%, transparent 50%)",
+                    "radial-gradient(circle at 18% 25%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 48%), radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--accent-2) 12%, transparent) 0%, transparent 48%)",
             }}
             onPointerDown={onContainerPointerDown}
             onPointerMove={onContainerPointerMove}
             onPointerUp={onContainerPointerUp}
         >
-            {/* Selection box */}
             {selectionBox && (
                 <div
                     style={{
@@ -308,8 +299,8 @@ export function Desktop() {
                         top: Math.min(selectionBox.startY, selectionBox.endY),
                         width: Math.abs(selectionBox.endX - selectionBox.startX),
                         height: Math.abs(selectionBox.endY - selectionBox.startY),
-                        border: "1px solid #FFE083",
-                        backgroundColor: "rgba(255, 224, 131, 0.1)",
+                        border: "1px solid var(--accent)",
+                        backgroundColor: "color-mix(in srgb, var(--accent) 15%, transparent)",
                         pointerEvents: "none",
                         zIndex: 20,
                     }}
@@ -320,11 +311,9 @@ export function Desktop() {
                 const p = getPos(item.id, index);
                 const isDragging = !!dragState?.draggingIds.includes(item.id) && dragState.moved;
 
-                // موقعیت پایه از گرید
                 const baseX = pixelX(p.col);
                 const baseY = pixelY(p.row);
 
-                // دلتا فقط در حین درگ واقعی اعمال می‌شه
                 const deltaX = isDragging ? dragState!.currentDelta.dx : 0;
                 const deltaY = isDragging ? dragState!.currentDelta.dy : 0;
 
@@ -351,25 +340,22 @@ export function Desktop() {
                             top: 0,
                             width: ICON_W,
                             height: ICON_H,
-                            // ✅ transform به جای left/top → GPU-accelerated، بدون layout reflow
                             transform: `translate3d(${baseX + deltaX}px, ${baseY + deltaY}px, 0)`,
-                            // ✅ ترنزیشن کوتاه و تند مثل ویندوز
                             transition: isDragging
                                 ? "none"
                                 : "transform 100ms cubic-bezier(0.3, 0.9, 0.4, 1)",
-                            // ✅ GPU layer hint
                             willChange: "transform",
                             cursor: "default",
                             zIndex: isPrimaryDrag ? 25 : isSelected ? 12 : 11,
                             touchAction: "none",
                         }}
-                        className={`flex flex-col items-center justify-center gap-1 p-2 rounded ${isSelected
-                            ? "bg-[#FFE083]/20 ring-1 ring-[#FFE083]/70"
-                            : "hover:bg-white/10"
+                        className={`flex flex-col items-center justify-center gap-1 p-2 rounded transition-colors ${isSelected
+                                ? "bg-accent/20 ring-1 ring-accent/70"
+                                : "hover:bg-accent/10"
                             }`}
                     >
                         <item.Icon size={36} className="drop-shadow-md pointer-events-none" />
-                        <span className="text-xs text-gray-200 font-medium text-center leading-tight pointer-events-none truncate w-full">
+                        <span className="text-xs text-os-text font-medium text-center leading-tight pointer-events-none truncate w-full">
                             {item.label}
                         </span>
                     </div>

@@ -12,10 +12,10 @@ export default function OSLayout({
 }) {
     return (
         <main
-            className="relative w-screen h-screen overflow-hidden bg-[#2d3436]"
+            className="relative w-screen h-screen overflow-hidden bg-os-bg transition-colors duration-200"
             style={{
                 backgroundImage:
-                    "radial-gradient(circle at 20% 30%, rgba(255,224,131,0.06) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(99,110,114,0.15) 0%, transparent 50%)",
+                    "radial-gradient(circle at 18% 25%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 48%), radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--accent-2) 12%, transparent) 0%, transparent 48%)",
             }}
         >
             <Desktop />

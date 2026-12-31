@@ -8,8 +8,8 @@ export function FileManagerApp() {
     const visibleApps = APP_LIST.filter((app) => app.id !== "settings");
 
     return (
-        <div className="text-gray-200 h-full">
-            <div className="text-sm text-gray-500 mb-3 pb-2 border-b border-gray-700/40">
+        <div className="text-os-text h-full">
+            <div className="text-sm text-os-muted mb-3 pb-2 border-b border-gray-700/40">
                 /home/srza
             </div>
 
@@ -35,7 +35,7 @@ export function FileManagerApp() {
                         style={{ width: 92, height: 96 }}
                     >
                         <app.Icon size={36} className="drop-shadow-md pointer-events-none" />
-                        <span className="text-xs text-gray-200 font-medium text-center leading-tight pointer-events-none truncate w-full">
+                        <span className="text-xs text-os-text font-medium text-center leading-tight pointer-events-none truncate w-full">
                             {app.title}
                         </span>
                     </button>
