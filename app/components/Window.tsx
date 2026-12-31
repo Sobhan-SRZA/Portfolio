@@ -23,7 +23,6 @@ export function Window({ window: win }: WindowProps) {
     const app = APPS[win.id as AppId];
     const IconComp = app?.Icon;
 
-    // Maximize transition
     const [transitioning, setTransitioning] = useState(false);
     const isFirstToggle = useRef(true);
     useEffect(() => {
@@ -33,7 +32,6 @@ export function Window({ window: win }: WindowProps) {
         return () => clearTimeout(t);
     }, [win.isMaximized]);
 
-    // Minimize target (from taskbar button)
     const [minimizeTarget, setMinimizeTarget] = useState<{ dx: number; dy: number } | null>(null);
     const prevMinimizedRef = useRef(false);
 
@@ -42,7 +40,6 @@ export function Window({ window: win }: WindowProps) {
         prevMinimizedRef.current = minimized;
         if (!minimized || wasMinimized) return;
 
-        // Compute actual rendered bounds
         let actualX = win.x, actualY = win.y;
         let actualW = win.width, actualH = win.height;
         if (win.isMaximized && typeof window !== "undefined") {
@@ -73,7 +70,6 @@ export function Window({ window: win }: WindowProps) {
         }
     }, [minimized, win.id, win.x, win.y, win.width, win.height, win.isMaximized]);
 
-    // Opening animation offsets (from sourceRect)
     const openingAnim = (() => {
         if (!win.sourceRect) {
             return { x: 0, y: 0, scale: 0.92 };
@@ -135,43 +131,46 @@ export function Window({ window: win }: WindowProps) {
                 exit={{ opacity: 0, scale: 0.92 }}
                 transition={{ duration: 0.28, ease: [0.4, 0, 0.2, 1] }}
                 className={`flex flex-col w-full h-full border ${isActive
-                    ? "border-[#FFE083]/60 shadow-lg"
-                    : "border-gray-600 shadow-md"
-                    } bg-[#1e2226] text-gray-200 overflow-hidden`}
+                        ? "border-accent/60 shadow-[0_0_28px_var(--os-glow)]"
+                        : "border-os-border shadow-lg"
+                    } bg-os-window text-os-text overflow-hidden rounded-sm transition-colors duration-200`}
             >
-                {/* نوار عنوان */}
                 <div
-                    className={`window-title-bar flex items-center justify-between px-2 py-1 select-none ${isActive ? "bg-[#3a4046]" : "bg-[#2d3436]"
+                    className={`window-title-bar flex items-center justify-between px-2.5 py-1.5 select-none transition-colors duration-200 ${isActive
+                            ? "bg-os-title-active border-b border-accent/30"
+                            : "bg-os-title border-b border-os-border"
                         }`}
                     style={{ cursor: "default" }}
                     onDoubleClick={() => maximizeWindow(win.id)}
                 >
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 min-w-0">
                         {IconComp ? (
                             <IconComp size={16} />
                         ) : (
                             <span className="text-xs">{win.icon}</span>
                         )}
-                        <span className="text-xs font-medium truncate">{win.title}</span>
+                        <span className="text-sm font-medium truncate text-os-text">
+                            {win.title}
+                        </span>
                     </div>
                     <div className="flex items-center gap-1">
                         <button
                             onClick={() => minimizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-gray-500/40 text-gray-300"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors"
                             title="Minimize"
                         >
                             –
                         </button>
                         <button
                             onClick={() => maximizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-gray-500/40 text-gray-300"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors"
                             title="Maximize"
                         >
                             □
                         </button>
                         <button
                             onClick={() => closeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-red-500/80 text-gray-300 hover:text-white"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-red-500/80 text-os-text-2 hover:text-white transition-colors"
                             title="Close"
                         >
                             ✕
@@ -179,8 +178,7 @@ export function Window({ window: win }: WindowProps) {
                     </div>
                 </div>
 
-                {/* محتوای پنجره */}
-                <div className="flex-1 overflow-auto p-5 text-base bg-[#1e2226]">
+                <div className="flex-1 overflow-auto p-5 text-base bg-os-window text-os-text">
                     {win.content}
                 </div>
             </motion.div>

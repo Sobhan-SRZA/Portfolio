@@ -43,10 +43,10 @@ export function TerminalApp() {
     };
 
     return (
-        <div className="flex flex-col h-full bg-[#1a1d1f] font-mono text-sm text-gray-300">
+        <div className="flex flex-col h-full bg-os-bg font-mono text-sm text-os-text-2">
             <div className="flex-1 overflow-auto p-4 space-y-1.5">
                 {lines.map((line, i) => (
-                    <div key={i} className={line.startsWith("$") ? "text-[#a8e6a3]" : "text-gray-300"}>
+                    <div key={i} className={line.startsWith("$") ? "text-accent-2" : "text-os-text-2"}>
                         {line}
                     </div>
                 ))}
@@ -60,11 +60,11 @@ export function TerminalApp() {
                 }}
                 className="flex items-center gap-2 border-t border-gray-700 px-4 py-2"
             >
-                <span className="text-[#a8e6a3]">$</span>
+                <span className="text-accent-2">$</span>
                 <input
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    className="flex-1 bg-transparent outline-none text-gray-200"
+                    className="flex-1 bg-transparent outline-none text-os-text"
                     placeholder="type a command..."
                     autoFocus
                 />

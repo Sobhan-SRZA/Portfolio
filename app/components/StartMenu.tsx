@@ -83,7 +83,6 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
         onClose();
     };
 
-    // Settings در ستون راست است، پس از لیست چپ حذف می‌شود
     const leftApps = APP_LIST.filter((app) => app.id !== "settings");
 
     return (
@@ -95,14 +94,13 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
             transition={{ duration: 0.15, ease: [0.4, 0, 0.2, 1] }}
             style={{
                 transformOrigin: "bottom left",
-                // ابعاد px ثابت تا در فونت ۲۲px به‌هم نریزد
                 width: "min(620px, calc(100vw - 1rem))",
                 height: "min(470px, calc(100vh - 4.5rem))",
             }}
-            className="absolute bottom-12 left-2 bg-[#1e2226] border border-gray-600/60 rounded-md shadow-2xl z-[200] overflow-hidden flex flex-col"
+            className="absolute bottom-12 left-2 bg-os-menu border border-os-border-strong rounded-md shadow-2xl z-[200] overflow-hidden flex flex-col"
         >
-            {/* Header — لوگو به جای متن */}
-            <div className="shrink-0 px-3 py-2 bg-[#2d3436] border-b border-gray-700/50 flex items-center justify-between">
+            {/* Header */}
+            <div className="shrink-0 px-3 py-2 bg-os-title border-b border-os-border flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
                     <Image
                         src={logoImage}
@@ -113,13 +111,13 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                         style={{ width: 24, height: 24 }}
                     />
                 </div>
-                <span className="text-xs text-gray-500 shrink-0">v1.0</span>
+                <span className="text-xs text-os-muted shrink-0">v1.0</span>
             </div>
 
             <div className="flex-1 min-h-0 flex">
                 {/* Left column: Applications */}
-                <div className="flex-1 min-w-0 min-h-0 flex flex-col border-r border-gray-700/50">
-                    <div className="shrink-0 px-3 py-1.5 text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                <div className="flex-1 min-w-0 min-h-0 flex flex-col border-r border-os-border">
+                    <div className="shrink-0 px-3 py-1.5 text-xs font-semibold text-os-muted uppercase tracking-wider">
                         Applications
                     </div>
                     <div className="flex-1 min-h-0 overflow-y-auto py-1">
@@ -129,7 +127,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                                 onClick={(e) =>
                                     openAppFromElement(app.id, e.currentTarget)
                                 }
-                                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-200 hover:bg-[#FFE083]/10 hover:text-[#FFE083] transition-colors text-left"
+                                className="w-full flex items-center gap-3 px-3 py-2 text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors text-left"
                             >
                                 <div
                                     className="flex items-center justify-center shrink-0"
@@ -143,12 +141,11 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                     </div>
                 </div>
 
-                {/* Right column: Profile + Settings + Contact links + Power */}
-                <div className="w-[220px] shrink-0 min-h-0 flex flex-col bg-[#191d20]">
-                    {/* Profile */}
-                    <div className="shrink-0 p-3 border-b border-gray-700/50 flex items-center gap-2.5">
+                {/* Right column */}
+                <div className="w-[220px] shrink-0 min-h-0 flex flex-col bg-os-menu-2">
+                    <div className="shrink-0 p-3 border-b border-os-border flex items-center gap-2.5">
                         <div
-                            className="rounded-sm bg-[#FFE083]/15 border border-[#FFE083]/40 flex items-center justify-center shrink-0 overflow-hidden p-1"
+                            className="rounded-sm bg-accent/15 border border-accent/40 flex items-center justify-center shrink-0 overflow-hidden p-1"
                             style={{ width: 38, height: 38 }}
                         >
                             <Image
@@ -160,31 +157,29 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                             />
                         </div>
                         <div className="min-w-0">
-                            <div className="text-sm font-semibold text-gray-100 truncate">
+                            <div className="text-sm font-semibold text-os-text truncate">
                                 Sobhan
                             </div>
-                            <div className="text-xs text-gray-500 truncate">
+                            <div className="text-xs text-os-muted truncate">
                                 Full-Stack Developer
                             </div>
                         </div>
                     </div>
 
-                    {/* Settings button */}
-                    <div className="shrink-0 p-2 border-b border-gray-700/50">
+                    <div className="shrink-0 p-2 border-b border-os-border">
                         <button
                             onClick={(e) =>
                                 openAppFromElement("settings", e.currentTarget)
                             }
-                            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-sm text-gray-200 hover:bg-[#FFE083]/10 hover:text-[#FFE083] transition-colors"
+                            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-sm text-sm text-os-text hover:bg-accent/10 hover:text-accent transition-colors"
                         >
                             <SettingsIcon size={18} className="shrink-0" />
                             <span>Settings</span>
                         </button>
                     </div>
 
-                    {/* Contact links section below Settings */}
                     <div className="flex-1 min-h-0 overflow-y-auto py-1">
-                        <div className="px-3 py-1.5 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                        <div className="px-3 py-1.5 text-xs font-semibold text-os-muted uppercase tracking-wider">
                             Contact & Links
                         </div>
                         {CONTACT_LINKS.map((link) => {
@@ -196,7 +191,7 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                                     href={link.href}
                                     target={isExternal ? "_blank" : undefined}
                                     rel={isExternal ? "noopener noreferrer" : undefined}
-                                    className="w-full flex items-center gap-2.5 px-3 py-1.5 text-xs text-gray-300 hover:bg-white/5 hover:text-[#FFE083] transition-colors"
+                                    className="w-full flex items-center gap-2.5 px-3 py-1.5 text-xs text-os-text-2 hover:bg-accent/10 hover:text-accent transition-colors"
                                 >
                                     <span
                                         className="flex items-center justify-center shrink-0"
@@ -210,11 +205,10 @@ export function StartMenu({ onClose, onPower }: StartMenuProps) {
                         })}
                     </div>
 
-                    {/* Shut down */}
-                    <div className="shrink-0 p-2 border-t border-gray-700/50 bg-[#15181b]">
+                    <div className="shrink-0 p-2 border-t border-os-border bg-os-panel/70">
                         <button
                             onClick={onPower}
-                            className="w-full flex items-center justify-center gap-2 h-9 rounded-sm bg-red-600/20 hover:bg-red-600/40 border border-red-500/30 text-xs font-medium text-red-300 hover:text-red-200 transition-colors"
+                            className="w-full flex items-center justify-center gap-2 h-9 rounded-sm bg-red-500/15 hover:bg-red-500/30 border border-red-500/30 text-xs font-medium text-red-400 hover:text-red-300 transition-colors"
                         >
                             <PowerIcon size={14} />
                             <span>Shut down</span>

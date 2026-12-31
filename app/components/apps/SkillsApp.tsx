@@ -15,22 +15,22 @@ const skills = [
 
 export function SkillsApp() {
     return (
-        <div className="space-y-4 text-gray-200">
+        <div className="space-y-4 text-os-text">
             <div>
-                <h2 className="text-lg font-semibold text-[#FFE083]">Skills</h2>
-                <p className="text-xs text-gray-400 mt-0.5">Technologies I work with daily</p>
+                <h2 className="text-lg font-semibold text-accent">Skills</h2>
+                <p className="text-xs text-os-text-2 mt-0.5">Technologies I work with daily</p>
             </div>
 
             <div className="space-y-3">
                 {skills.map((s) => (
                     <div key={s.name}>
                         <div className="flex justify-between text-xs mb-1">
-                            <span className="text-gray-300">{s.name}</span>
-                            <span className="text-gray-500 font-mono">{s.level}%</span>
+                            <span className="text-os-text-2">{s.name}</span>
+                            <span className="text-os-muted font-mono">{s.level}%</span>
                         </div>
-                        <div className="h-1.5 bg-[#2d3436] rounded-full overflow-hidden">
+                        <div className="h-2 bg-os-card rounded-full overflow-hidden border border-os-border/50">
                             <div
-                                className="h-full bg-[#FFE083] rounded-full transition-all"
+                                className="h-full bg-gradient-to-r from-accent to-accent-2 rounded-full transition-all"
                                 style={{ width: `${s.level}%` }}
                             />
                         </div>

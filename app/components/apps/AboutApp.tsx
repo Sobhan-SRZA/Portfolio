@@ -249,11 +249,11 @@ function SectionTitle({
 }) {
     return (
         <div className="mb-3">
-            <div className="text-xs uppercase tracking-[0.2em] text-[#FFE083] font-semibold mb-1">
+            <div className="text-xs uppercase tracking-[0.2em] text-accent font-semibold mb-1">
                 {label}
             </div>
 
-            <h3 className="text-base font-semibold text-gray-100">
+            <h3 className="text-base font-semibold text-os-text">
                 {title}
             </h3>
         </div>
@@ -264,15 +264,15 @@ export function AboutApp() {
     return (
         <div
             dir="ltr"
-            className="space-y-6 text-gray-200 pb-5"
+            className="space-y-6 text-os-text pb-5"
         >
             {/* Profile Header */}
-            <section className="relative overflow-hidden rounded-sm border border-gray-700/70 bg-gradient-to-br from-[#252b30] to-[#1b2024] p-4">
-                <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full border border-[#FFE083]/10" />
-                <div className="absolute -right-5 -top-5 w-24 h-24 rounded-full border border-[#FFE083]/10" />
+            <section className="relative overflow-hidden rounded-sm border border-gray-700/70 bg-gradient-to-br from-os-card to-[#1b2024] p-4">
+                <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full border border-accent/10" />
+                <div className="absolute -right-5 -top-5 w-24 h-24 rounded-full border border-accent/10" />
 
                 <div className="relative flex items-start gap-3">
-                    <div className="w-14 h-14 shrink-0 rounded-sm overflow-hidden border border-[#FFE083]/30">
+                    <div className="w-14 h-14 shrink-0 rounded-sm overflow-hidden border border-accent/30">
                         <Image
                             src={profileImage}
                             alt="Sobhan Rasoulzadeh Asl"
@@ -288,11 +288,11 @@ export function AboutApp() {
                             Sobhan Rasoulzadeh Asl
                         </h2>
 
-                        <p className="text-sm text-[#FFE083] mt-1 tracking-wide">
+                        <p className="text-sm text-accent mt-1 tracking-wide">
                             FULL-STACK DEVELOPER · FOUNDER OF PERSIAN CAESAR
                         </p>
 
-                        <p className="text-sm text-gray-400 mt-1">
+                        <p className="text-sm text-os-text-2 mt-1">
                             Mr.Sinre · Sobhan-SRZA · Ardabil, Iran
                         </p>
                     </div>
@@ -308,7 +308,7 @@ export function AboutApp() {
                     ].map((tag) => (
                         <span
                             key={tag}
-                            className="px-2 py-1 text-xs rounded-sm bg-black/20 border border-gray-700 text-gray-300"
+                            className="px-2 py-1 text-xs rounded-sm bg-black/20 border border-gray-700 text-os-text-2"
                         >
                             {tag}
                         </span>
@@ -323,7 +323,7 @@ export function AboutApp() {
                     title="About Me"
                 />
 
-                <div className="space-y-3 text-sm leading-[1.9] text-gray-300">
+                <div className="space-y-3 text-sm leading-[1.9] text-os-text-2">
                     <p>
                         I'm Sobhan Rasoulzadeh Asl (known as Mr.Sinre or
                         Sobhan-SRZA), a full-stack developer from Ardabil,
@@ -358,7 +358,7 @@ export function AboutApp() {
                             href="https://srza.ir"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#FFE083] hover:underline"
+                            className="text-accent hover:underline"
                         >
                             srza.ir
                         </a>{" "}
@@ -367,7 +367,7 @@ export function AboutApp() {
                             href="https://github.com/Sobhan-SRZA"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#FFE083] hover:underline"
+                            className="text-accent hover:underline"
                         >
                             GitHub
                         </a>
@@ -402,18 +402,18 @@ export function AboutApp() {
                 ].map((stat) => (
                     <div
                         key={stat.label}
-                        className="p-4 bg-[#252b30] border border-gray-700/60 rounded-sm"
+                        className="p-4 bg-os-card border border-os-border rounded-sm"
                     >
                         <stat.icon
                             size={15}
-                            className="text-[#FFE083] mb-2"
+                            className="text-accent mb-2"
                         />
 
                         <div className="text-lg font-bold text-white">
                             {stat.value}
                         </div>
 
-                        <div className="text-xs text-gray-500 mt-1">
+                        <div className="text-xs text-os-muted mt-1">
                             {stat.label}
                         </div>
                     </div>
@@ -431,21 +431,21 @@ export function AboutApp() {
                     {expertise.map((item) => (
                         <div
                             key={item.title}
-                            className="flex gap-3 p-4 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
+                            className="flex gap-3 p-4 bg-os-card border border-os-border rounded-sm hover:border-accent/40 transition-colors"
                         >
-                            <div className="shrink-0 w-8 h-8 flex items-center justify-center bg-[#FFE083]/10 rounded-sm">
+                            <div className="shrink-0 w-8 h-8 flex items-center justify-center bg-accent/10 rounded-sm">
                                 <item.icon
                                     size={17}
-                                    className="text-[#FFE083]"
+                                    className="text-accent"
                                 />
                             </div>
 
                             <div>
-                                <h4 className="text-sm font-semibold text-gray-100">
+                                <h4 className="text-sm font-semibold text-os-text">
                                     {item.title}
                                 </h4>
 
-                                <p className="text-sm leading-relaxed text-gray-400 mt-1">
+                                <p className="text-sm leading-relaxed text-os-text-2 mt-1">
                                     {item.description}
                                 </p>
                             </div>
@@ -465,19 +465,19 @@ export function AboutApp() {
                     {technologies.map((tech) => (
                         <div
                             key={tech.name}
-                            className="flex items-center gap-2 p-2.5 bg-[#252b30] border border-gray-700/60 rounded-sm"
+                            className="flex items-center gap-2 p-2.5 bg-os-card border border-os-border rounded-sm"
                         >
                             <tech.icon
                                 size={15}
-                                className="text-[#FFE083] shrink-0"
+                                className="text-accent shrink-0"
                             />
 
                             <div className="min-w-0">
-                                <div className="text-sm text-gray-200 font-medium">
+                                <div className="text-sm text-os-text font-medium">
                                     {tech.name}
                                 </div>
 
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-os-muted">
                                     {tech.category}
                                 </div>
                             </div>
@@ -500,32 +500,32 @@ export function AboutApp() {
                             href={project.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="group flex gap-3 p-4 bg-[#252b30] border border-gray-700/60 rounded-sm hover:border-[#FFE083]/40 transition-colors"
+                            className="group flex gap-3 p-4 bg-os-card border border-os-border rounded-sm hover:border-accent/40 transition-colors"
                         >
-                            <div className="shrink-0 w-9 h-9 flex items-center justify-center bg-[#FFE083]/10 rounded-sm">
+                            <div className="shrink-0 w-9 h-9 flex items-center justify-center bg-accent/10 rounded-sm">
                                 <project.icon
                                     size={17}
-                                    className="text-[#FFE083]"
+                                    className="text-accent"
                                 />
                             </div>
 
                             <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1">
-                                    <h4 className="text-sm font-semibold text-gray-100">
+                                    <h4 className="text-sm font-semibold text-os-text">
                                         {project.name}
                                     </h4>
 
                                     <ArrowUpRight
                                         size={11}
-                                        className="text-gray-500 group-hover:text-[#FFE083] transition-colors"
+                                        className="text-os-muted group-hover:text-accent transition-colors"
                                     />
                                 </div>
 
-                                <p className="text-xs text-[#FFE083] mt-0.5">
+                                <p className="text-xs text-accent mt-0.5">
                                     {project.category}
                                 </p>
 
-                                <p className="text-sm leading-relaxed text-gray-400 mt-1">
+                                <p className="text-sm leading-relaxed text-os-text-2 mt-1">
                                     {project.description}
                                 </p>
                             </div>
@@ -537,7 +537,7 @@ export function AboutApp() {
                     href="https://github.com/Sobhan-SRZA"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-3 text-sm text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-3 text-sm text-accent hover:underline"
                 >
                     Explore All GitHub Projects
                     <ArrowUpRight size={12} />
@@ -558,47 +558,47 @@ export function AboutApp() {
                             className="relative"
                         >
                             {/* Timeline Marker */}
-                            <div className="absolute -left-[27px] top-0.5 w-3 h-3 rounded-full bg-[#1e2226] border-2 border-[#FFE083]" />
+                            <div className="absolute -left-[27px] top-0.5 w-3 h-3 rounded-full bg-[#1e2226] border-2 border-accent" />
 
                             {/* Date */}
                             <div className="flex items-center gap-2 mb-1">
                                 <item.icon
                                     size={13}
-                                    className="text-[#FFE083]"
+                                    className="text-accent"
                                 />
 
-                                <span className="text-xs font-semibold text-[#FFE083] tracking-wider">
+                                <span className="text-xs font-semibold text-accent tracking-wider">
                                     {item.date}
                                 </span>
 
-                                <span className="text-[8px] text-gray-500 border border-gray-700 px-1.5 py-0.5 rounded-sm">
+                                <span className="text-[8px] text-os-muted border border-gray-700 px-1.5 py-0.5 rounded-sm">
                                     {item.period}
                                 </span>
                             </div>
 
                             {/* Title */}
-                            <h4 className="text-sm font-semibold text-gray-100">
+                            <h4 className="text-sm font-semibold text-os-text">
                                 {item.title}
                             </h4>
 
-                            <p className="text-sm text-[#FFE083]/80 mt-0.5">
+                            <p className="text-sm text-accent/80 mt-0.5">
                                 {item.subtitle}
                             </p>
 
                             {/* Description */}
-                            <p className="text-sm leading-relaxed text-gray-400 mt-2">
+                            <p className="text-sm leading-relaxed text-os-text-2 mt-2">
                                 {item.description}
                             </p>
 
                             {/* Related Projects */}
-                            <div className="mt-2 p-2.5 bg-[#252b30]/70 border border-gray-700/50 rounded-sm">
+                            <div className="mt-2 p-2.5 bg-os-card/70 border border-os-border rounded-sm">
                                 <div className="flex items-center gap-1.5 mb-2">
                                     <Zap
                                         size={11}
-                                        className="text-[#FFE083]"
+                                        className="text-accent"
                                     />
 
-                                    <span className="text-xs font-semibold text-gray-300">
+                                    <span className="text-xs font-semibold text-os-text-2">
                                         Related Work
                                     </span>
                                 </div>
@@ -607,7 +607,7 @@ export function AboutApp() {
                                     {item.projects.map((project) => (
                                         <span
                                             key={project}
-                                            className="px-2 py-1 text-xs bg-black/20 border border-gray-700/70 rounded-sm text-gray-400"
+                                            className="px-2 py-1 text-xs bg-black/20 border border-gray-700/70 rounded-sm text-os-text-2"
                                         >
                                             {project}
                                         </span>
@@ -620,11 +620,11 @@ export function AboutApp() {
             </section>
 
             {/* Community */}
-            <section className="p-4 rounded-sm border border-[#FFE083]/20 bg-[#FFE083]/5">
+            <section className="p-4 rounded-sm border border-accent/20 bg-accent/5">
                 <div className="flex items-center gap-2 mb-2">
                     <Users
                         size={17}
-                        className="text-[#FFE083]"
+                        className="text-accent"
                     />
 
                     <h3 className="text-sm font-semibold text-white">
@@ -632,7 +632,7 @@ export function AboutApp() {
                     </h3>
                 </div>
 
-                <p className="text-sm leading-relaxed text-gray-300">
+                <p className="text-sm leading-relaxed text-os-text-2">
                     Persian Caesar is the open-source developer organization
                     I founded in 2021. We build high-quality Discord bots,
                     TypeScript packages, APIs, and web solutions with a focus
@@ -645,7 +645,7 @@ export function AboutApp() {
                     href="https://github.com/Persian-Caesar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-3 text-sm text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-3 text-sm text-accent hover:underline"
                 >
                     Explore GitHub Organization
                     <ArrowUpRight size={12} />
@@ -684,19 +684,19 @@ export function AboutApp() {
                     ].map((item) => (
                         <div
                             key={item.label}
-                            className="flex gap-2 items-center p-2.5 bg-[#252b30] border border-gray-700/60 rounded-sm"
+                            className="flex gap-2 items-center p-2.5 bg-os-card border border-os-border rounded-sm"
                         >
                             <item.icon
                                 size={15}
-                                className="text-[#FFE083] shrink-0"
+                                className="text-accent shrink-0"
                             />
 
                             <div className="min-w-0">
-                                <div className="text-xs text-gray-500">
+                                <div className="text-xs text-os-muted">
                                     {item.label}
                                 </div>
 
-                                <div className="text-sm text-gray-200 mt-0.5">
+                                <div className="text-sm text-os-text mt-0.5">
                                     {item.value}
                                 </div>
                             </div>
@@ -706,8 +706,8 @@ export function AboutApp() {
             </section>
 
             {/* Footer */}
-            <div className="pt-3 border-t border-gray-700/60 text-center">
-                <p className="text-xs text-gray-500">
+            <div className="pt-3 border-t border-os-border text-center">
+                <p className="text-xs text-os-muted">
                     Designed & Developed by Sobhan Rasoulzadeh Asl
                 </p>
 
@@ -719,7 +719,7 @@ export function AboutApp() {
                     href="https://srza.ir"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-2 text-xs text-[#FFE083] hover:underline"
+                    className="inline-flex items-center gap-1 mt-2 text-xs text-accent hover:underline"
                 >
                     srza.ir
                     <ArrowUpRight size={10} />
