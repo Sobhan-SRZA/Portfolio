@@ -50,7 +50,7 @@ export function BootScreen() {
                             "radial-gradient(circle at 50% 42%, var(--os-desktop-grad-1) 0%, transparent 45%), radial-gradient(circle at 50% 42%, var(--os-desktop-grad-2) 0%, transparent 38%)",
                     }}
                 >
-                    <div className="relative flex items-center justify-center w-44 h-44 mb-5">
+                    <div className="relative flex items-center justify-center w-36 h-36 sm:w-44 sm:h-44 mb-4 sm:mb-5">
                         {/* Halo */}
                         <motion.div
                             animate={{ opacity: [0.35, 0.6, 0.35], scale: [0.95, 1.1, 0.95] }}
@@ -85,7 +85,7 @@ export function BootScreen() {
                             initial={{ opacity: 0, scale: 0.85 }}
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{ duration: 0.35, ease: "easeOut" }}
-                            className="relative z-10 w-24 h-24 rounded-[22px] p-2.5 bg-os-card shadow-[0_0_35px_var(--os-glow)] ring-1 ring-accent/50 flex items-center justify-center"
+                            className="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-2xl sm:rounded-[22px] p-2 sm:p-2.5 bg-os-card shadow-[0_0_35px_var(--os-glow)] ring-1 ring-accent/50 flex items-center justify-center"
                         >
                             <Image
                                 src={logoSrc}
@@ -99,16 +99,15 @@ export function BootScreen() {
                     </div>
 
                     <div className="text-center">
-                        <div className="text-2xl font-bold text-os-text tracking-[0.28em] pl-[0.28em]">
-                            SRZA
-                            <span className="text-accent-2 ml-2">OS</span>
+                        <div className="text-xl sm:text-2xl font-bold text-os-text tracking-[0.28em] pl-[0.28em]">
+                            SRZA<span className="text-accent-2 ml-2">OS</span>
                         </div>
                         <div className="text-xs text-os-muted tracking-[0.35em] mt-1.5 uppercase">
                             Personal Portfolio System
                         </div>
                     </div>
 
-                    <div className="mt-8 w-64 h-1 rounded-full bg-os-card overflow-hidden relative">
+                    <div className="mt-6 sm:mt-8 w-56 sm:w-64 h-1 rounded-full bg-os-card overflow-hidden relative">
                         <motion.div
                             initial={{ width: "0%" }}
                             animate={{ width: "100%" }}
@@ -120,7 +119,7 @@ export function BootScreen() {
                         />
                     </div>
 
-                    <div className="mt-5 flex items-center gap-2.5 h-5">
+                    <div className="mt-4 sm:mt-5 flex items-center gap-2.5 h-5">
                         <motion.div
                             animate={{ rotate: 360 }}
                             transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
