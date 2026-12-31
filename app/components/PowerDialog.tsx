@@ -34,7 +34,7 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center"
+            className="fixed inset-0 z-[400] flex items-center justify-center"
             style={{
                 backgroundColor:
                     stage === "confirm" ? "rgba(0,0,0,0.6)" : "rgba(0,0,0,1)",

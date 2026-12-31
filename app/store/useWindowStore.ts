@@ -27,7 +27,31 @@ interface WindowStore {
     focusWindow: (id: string) => void;
     updateWindowPosition: (id: string, x: number, y: number) => void;
     updateWindowSize: (id: string, width: number, height: number) => void;
-    hydrateWindows: (windows: WindowState[], activeWindowId: string | null) => void; // ← جدید
+    hydrateWindows: (windows: WindowState[], activeWindowId: string | null) => void;
+}
+
+/**
+ * zIndex را همیشه به 1..N نرمال می‌کند تا هیچ‌وقت بی‌نهایت بزرگ نشود
+ * و پنجره‌ها بالای منوی استارت / منوی کلیک‌راست نیفتند.
+ */
+function normalizeZ(
+    windows: WindowState[],
+    topId: string | null = null
+): WindowState[] {
+    const sorted = [...windows].sort((a, b) => a.zIndex - b.zIndex);
+    let ordered = sorted;
+
+    if (topId) {
+        const top = sorted.find((w) => w.id === topId);
+        if (top) {
+            ordered = [...sorted.filter((w) => w.id !== topId), top];
+        }
+    }
+
+    return ordered.map((w, index) => ({
+        ...w,
+        zIndex: index + 1,
+    }));
 }
 
 export const useWindowStore = create<WindowStore>((set, get) => ({
@@ -47,24 +71,31 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
             }
             return;
         }
-        const maxZ = Math.max(...get().windows.map((w) => w.zIndex), 0);
+
         const win: WindowState = {
             ...newWin,
             isMinimized: false,
             isMaximized: false,
-            zIndex: maxZ + 1,
+            zIndex: get().windows.length + 1,
         };
-        set((state) => ({
-            windows: [...state.windows, win],
+
+        set({
+            windows: normalizeZ([...get().windows, win], newWin.id),
             activeWindowId: newWin.id,
-        }));
+        });
     },
 
     closeWindow: (id) =>
-        set((state) => ({
-            windows: state.windows.filter((w) => w.id !== id),
-            activeWindowId: state.activeWindowId === id ? null : state.activeWindowId,
-        })),
+        set((state) => {
+            const remaining = state.windows.filter((w) => w.id !== id);
+            const nextActive =
+                state.activeWindowId === id ? null : state.activeWindowId;
+
+            return {
+                windows: normalizeZ(remaining, nextActive),
+                activeWindowId: nextActive,
+            };
+        }),
 
     minimizeWindow: (id) =>
         set((state) => ({
@@ -83,10 +114,9 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
         })),
 
     focusWindow: (id) => {
-        const maxZ = Math.max(...get().windows.map((w) => w.zIndex), 0);
         set((state) => ({
-            windows: state.windows.map((w) =>
-                w.id === id ? { ...w, zIndex: maxZ + 1, isMinimized: false } : w
+            windows: normalizeZ(state.windows, id).map((w) =>
+                w.id === id ? { ...w, isMinimized: false } : w
             ),
             activeWindowId: id,
         }));
@@ -94,7 +124,9 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
 
     updateWindowPosition: (id, x, y) =>
         set((state) => ({
-            windows: state.windows.map((w) => (w.id === id ? { ...w, x, y } : w)),
+            windows: state.windows.map((w) =>
+                w.id === id ? { ...w, x, y } : w
+            ),
         })),
 
     updateWindowSize: (id, width, height) =>
@@ -104,5 +136,9 @@ export const useWindowStore = create<WindowStore>((set, get) => ({
             ),
         })),
 
-    hydrateWindows: (windows, activeWindowId) => set({ windows, activeWindowId }),
+    hydrateWindows: (windows, activeWindowId) =>
+        set(() => ({
+            windows: normalizeZ(windows, activeWindowId),
+            activeWindowId,
+        })),
 }));

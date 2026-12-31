@@ -5,6 +5,7 @@ import { APP_LIST, appToWindowState, type SourceRect } from "@/app/lib/apps";
 
 export function FileManagerApp() {
     const openWindow = useWindowStore((s) => s.openWindow);
+    const visibleApps = APP_LIST.filter((app) => app.id !== "settings");
 
     return (
         <div className="text-gray-200 h-full">
@@ -12,15 +13,20 @@ export function FileManagerApp() {
                 /home/srza
             </div>
 
-            <div className="grid gap-2" style={{ gridTemplateColumns: "repeat(auto-fill, 92px)" }}>
-                {APP_LIST.map((app) => (
+            <div
+                className="grid gap-2"
+                style={{ gridTemplateColumns: "repeat(auto-fill, 92px)" }}
+            >
+                {visibleApps.map((app) => (
                     <button
                         key={app.id}
                         onDoubleClick={(e) => {
                             const rect = e.currentTarget.getBoundingClientRect();
                             const sourceRect: SourceRect = {
-                                x: rect.left, y: rect.top,
-                                width: rect.width, height: rect.height,
+                                x: rect.left,
+                                y: rect.top,
+                                width: rect.width,
+                                height: rect.height,
                             };
                             openWindow(appToWindowState(app, sourceRect));
                         }}

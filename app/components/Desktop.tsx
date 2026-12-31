@@ -64,9 +64,13 @@ export function Desktop() {
         startX: number; startY: number; endX: number; endY: number;
     } | null>(null);
 
-    const desktopIcons = APP_LIST.map((app) => ({
-        id: app.id as AppId, label: app.title, Icon: app.Icon,
-    }));
+    const desktopIcons = APP_LIST
+        .filter((app) => app.id !== "settings")
+        .map((app) => ({
+            id: app.id as AppId,
+            label: app.title,
+            Icon: app.Icon,
+        }));
 
     const getPos = (id: string, index: number): GridPos =>
         positions[id] ?? { col: 0, row: index };
@@ -87,17 +91,27 @@ export function Desktop() {
     useEffect(() => {
         const saved = loadJSON<SavedWindow[]>(STORAGE_KEYS.WINDOWS, []);
         if (saved.length === 0) return;
-        const restored = saved.map((s) => {
-            const app = APPS[s.id as AppId];
-            if (!app) return null;
-            return { ...s, title: app.title, icon: app.emojiIcon, content: app.content } as WindowState;
-        }).filter((w): w is WindowState => w !== null);
+
+        const restored = saved
+            .filter((s) => s.id !== "settings")
+            .map((s) => {
+                const app = APPS[s.id as AppId];
+                if (!app) return null;
+                return {
+                    ...s,
+                    title: app.title,
+                    icon: app.emojiIcon,
+                    content: app.content,
+                } as WindowState;
+            })
+            .filter((w): w is WindowState => w !== null);
+
         if (restored.length > 0) {
-            const activeId = saved.find((s) => !s.isMinimized)?.id ?? null;
+            const activeId = saved.find((s) => !s.isMinimized && s.id !== "settings")?.id ?? null;
             hydrateWindows(restored, activeId);
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
     const didMountWindows = useRef(false);
     useEffect(() => {
         if (!didMountWindows.current) { didMountWindows.current = true; return; }

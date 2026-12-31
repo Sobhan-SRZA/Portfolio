@@ -48,7 +48,7 @@ export function BootScreen() {
                         filter: "blur(12px)",
                     }}
                     transition={{ duration: 0.65, ease: [0.4, 0, 0.2, 1] }}
-                    className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden select-none"
+                    className="fixed inset-0 z-[1000] flex flex-col items-center justify-center overflow-hidden select-none"
                     style={{
                         backgroundColor: "#07090c",
                         backgroundImage:

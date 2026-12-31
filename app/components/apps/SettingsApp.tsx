@@ -83,8 +83,8 @@ export function SettingsApp() {
                             key={preset.label}
                             onClick={() => setFontSize(preset.size)}
                             className={`h-9 rounded-sm text-sm font-medium transition-colors ${fontSize === preset.size
-                                    ? "bg-[#FFE083]/20 text-[#FFE083] border border-[#FFE083]/50"
-                                    : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-gray-200"
+                                ? "bg-[#FFE083]/20 text-[#FFE083] border border-[#FFE083]/50"
+                                : "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-gray-200"
                                 }`}
                         >
                             {preset.label}
@@ -127,7 +127,7 @@ export function SettingsApp() {
                 </div>
 
                 <div className="grid gap-2">
-                    {APP_LIST.map((app) => {
+                    {APP_LIST.filter((app) => app.id !== "settings").map((app) => {
                         const isPinned = pinnedApps.includes(app.id);
                         return (
                             <div
@@ -147,8 +147,8 @@ export function SettingsApp() {
                                             : pinApp(app.id)
                                     }
                                     className={`px-3 py-1.5 text-xs rounded-sm shrink-0 transition-colors ${isPinned
-                                            ? "bg-[#FFE083]/20 text-[#FFE083] border border-[#FFE083]/40 hover:bg-[#FFE083]/30"
-                                            : "bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700"
+                                        ? "bg-[#FFE083]/20 text-[#FFE083] border border-[#FFE083]/40 hover:bg-[#FFE083]/30"
+                                        : "bg-gray-800 text-gray-300 border border-gray-700 hover:bg-gray-700"
                                         }`}
                                 >
                                     {isPinned ? "Unpin" : "Pin"}

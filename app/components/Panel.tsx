@@ -49,17 +49,29 @@ export function Panel() {
         return () => clearInterval(interval);
     }, []);
 
-    // Close context menu on outside click / Escape
+    // بستن منوی کلیک‌راست با کلیک بیرون (در capture و با ignoring داخل منو)
     useEffect(() => {
         if (!contextMenu) return;
-        const close = () => setContextMenu(null);
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") close();
+
+        const onDocPointerDown = (e: PointerEvent) => {
+            const target = e.target;
+            if (
+                target instanceof Element &&
+                target.closest("[data-taskbar-context-menu]")
+            ) {
+                return;
+            }
+            setContextMenu(null);
         };
-        document.addEventListener("pointerdown", close);
+
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setContextMenu(null);
+        };
+
+        document.addEventListener("pointerdown", onDocPointerDown, true);
         document.addEventListener("keydown", onKey);
         return () => {
-            document.removeEventListener("pointerdown", close);
+            document.removeEventListener("pointerdown", onDocPointerDown, true);
             document.removeEventListener("keydown", onKey);
         };
     }, [contextMenu]);
@@ -72,23 +84,28 @@ export function Panel() {
     ) => {
         e.preventDefault();
         e.stopPropagation();
-        const menuW = 190;
-        const menuH = isOpen ? 110 : 56;
+
+        const menuW = 200;
+        const menuH = isOpen ? 112 : 52;
         const x = Math.min(e.clientX, window.innerWidth - menuW - 8);
         const y =
             e.clientY + menuH > window.innerHeight
-                ? e.clientY - menuH - 8
+                ? Math.max(8, e.clientY - menuH - 8)
                 : e.clientY;
+
         setContextMenu({ x, y, appId, isOpen, isPinned });
     };
 
-    const pinnedSet = new Set(pinnedApps);
-    const openWinMap = new Map(windows.map((w) => [w.id, w]));
+    // Settings در تسکبار نمایش داده نمی‌شود (فقط منوی استارت)
+    const visiblePinned = pinnedApps.filter((id) => id !== "settings");
+    const pinnedSet = new Set(visiblePinned);
+    const visibleWindows = windows.filter((w) => w.id !== "settings");
+    const openWinMap = new Map(visibleWindows.map((w) => [w.id, w]));
 
     const renderWindowButton = (win: WindowState, isPinned: boolean) => {
         const isActive = activeWindowId === win.id && !win.isMinimized;
         const isMinimized = win.isMinimized;
-        const app = APPS[win.id as AppId];
+        const app = APPS[win.id];
         const IconComp = app?.Icon;
 
         return (
@@ -100,9 +117,7 @@ export function Panel() {
                     else if (isActive) minimizeWindow(win.id);
                     else focusWindow(win.id);
                 }}
-                onContextMenu={(e) =>
-                    openContextMenu(e, win.id, true, isPinned)
-                }
+                onContextMenu={(e) => openContextMenu(e, win.id, true, isPinned)}
                 title={win.title}
                 className={`relative flex items-center gap-2 px-2.5 h-9 rounded-sm text-sm max-w-[170px] shrink-0 transition-colors ${isActive
                     ? "bg-[#FFE083]/25 text-[#FFE083] border border-[#FFE083]/50"
@@ -131,9 +146,8 @@ export function Panel() {
         <>
             <div
                 data-taskbar
-                className="absolute bottom-0 left-0 right-0 h-12 bg-[#1a1d1f]/95 border-t border-gray-700/60 flex items-center gap-2 px-2 z-[60] backdrop-blur-sm overflow-hidden"
+                className="absolute bottom-0 left-0 right-0 h-12 bg-[#1a1d1f]/95 border-t border-gray-700/60 flex items-center gap-2 px-2 z-[100] backdrop-blur-sm overflow-hidden"
             >
-                {/* Start button */}
                 <button
                     data-start-menu-trigger
                     onClick={() => setStartOpen(!isStartOpen)}
@@ -145,10 +159,8 @@ export function Panel() {
 
                 <div className="w-px h-6 bg-gray-700 shrink-0" />
 
-                {/* Pinned + running apps */}
                 <div className="flex items-center gap-1.5 flex-1 min-w-0 overflow-x-auto overflow-y-hidden no-scrollbar">
-                    {/* Pinned apps (if open, render full window button) */}
-                    {pinnedApps.map((appId) => {
+                    {visiblePinned.map((appId) => {
                         const app = APPS[appId as AppId];
                         if (!app) return null;
                         const win = openWinMap.get(appId);
@@ -157,9 +169,7 @@ export function Panel() {
                         return (
                             <button
                                 key={`pin-${appId}`}
-                                onClick={() =>
-                                    openWindow(appToWindowState(app))
-                                }
+                                onClick={() => openWindow(appToWindowState(app))}
                                 onContextMenu={(e) =>
                                     openContextMenu(e, appId, false, true)
                                 }
@@ -171,13 +181,11 @@ export function Panel() {
                         );
                     })}
 
-                    {/* Open windows that are not pinned */}
-                    {windows
-                        .filter((w) => !pinnedSet.has(w.id))
+                    {visibleWindows
+                        .filter((w) => !pinnedSet.has(w.id as any))
                         .map((win) => renderWindowButton(win, false))}
                 </div>
 
-                {/* System tray */}
                 <div className="flex items-center gap-2.5 text-gray-300 text-sm shrink-0">
                     <VolumeIcon size={16} />
                     <NetworkIcon size={16} />
@@ -187,14 +195,15 @@ export function Panel() {
                 </div>
             </div>
 
-            {/* Taskbar context menu */}
             {contextMenu && (
                 <div
+                    data-taskbar-context-menu
                     style={{ left: contextMenu.x, top: contextMenu.y }}
                     onPointerDown={(e) => e.stopPropagation()}
-                    className="fixed z-[80] min-w-[180px] bg-[#1e2226] border border-gray-600/60 rounded-md shadow-2xl py-1 text-sm text-gray-200"
+                    className="fixed z-[300] min-w-[190px] bg-[#1e2226] border border-gray-600/60 rounded-md shadow-2xl py-1 text-sm text-gray-200"
                 >
                     <button
+                        type="button"
                         onClick={() => {
                             const id = contextMenu.appId as AppId;
                             if (contextMenu.isPinned) unpinApp(id);
@@ -215,6 +224,7 @@ export function Panel() {
                         <>
                             <div className="my-1 border-t border-gray-700/60" />
                             <button
+                                type="button"
                                 onClick={() => {
                                     closeWindow(contextMenu.appId);
                                     setContextMenu(null);
