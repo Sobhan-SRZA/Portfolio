@@ -1,21 +1,17 @@
 import type { MetadataRoute } from "next";
-import config from "./config";
-
-const apps = ["about", "projects", "skills", "contact", "terminal", "files"];
+import { PAGES, absoluteUrl, type SeoPageId } from "./lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return [
-        {
-            url: config.host_url,
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 1,
-        },
-        ...apps.map((app) => ({
-            url: `${config.host_url}/${app}`,
-            lastModified: new Date(),
-            changeFrequency: "monthly" as const,
-            priority: 0.8,
-        })),
-    ];
+  const ids = Object.keys(PAGES) as SeoPageId[];
+  return ids
+    .filter((id) => PAGES[id].index)
+    .map((id) => {
+      const p = PAGES[id];
+      return {
+        url: absoluteUrl(p.path),
+        lastModified: new Date(),
+        changeFrequency: p.changeFrequency,
+        priority: p.priority,
+      };
+    });
 }

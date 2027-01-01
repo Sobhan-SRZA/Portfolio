@@ -10,35 +10,35 @@ import { MobileShell } from "@/app/components/MobileShell";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
 
 export default function OSLayout({
-    children,
+  children,
 }: {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }) {
-    const isMobile = useIsMobile();
+  const isMobile = useIsMobile();
 
-    return (
-        <main
-            className="relative w-full h-[100dvh] overflow-hidden bg-os-bg transition-colors duration-200"
-            style={{
-                backgroundImage:
-                    "radial-gradient(circle at 18% 25%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 48%), radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--accent-2) 12%, transparent) 0%, transparent 48%)",
-            }}
-        >
-            {isMobile ? (
-                <MobileShell />
-            ) : (
-                <>
-                    <Desktop />
-                    <Suspense fallback={null}>
-                        <Panel />
-                    </Suspense>
-                </>
-            )}
+  return (
+    <main
+      className="relative w-full h-[100dvh] overflow-hidden bg-os-bg transition-colors duration-200"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 18% 25%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 48%), radial-gradient(circle at 82% 72%, color-mix(in srgb, var(--accent-2) 12%, transparent) 0%, transparent 48%)",
+      }}
+    >
+      {isMobile ? (
+        <MobileShell />
+      ) : (
+        <>
+          <Desktop />
+          <Suspense fallback={null}>
+            <Panel />
+          </Suspense>
+        </>
+      )}
 
-            <RouteSync />
-            {children}
-            <BootScreen />
-            <SettingsHydrator />
-        </main>
-    );
+      <RouteSync />
+      {children}
+      <BootScreen />
+      <SettingsHydrator />
+    </main>
+  );
 }

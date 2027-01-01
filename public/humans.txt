@@ -1,0 +1,18 @@
+/* TEAM */
+Developer: Sobhan Rasoulzadeh Asl
+Aliases: Mr.Sinre, Sobhan-SRZA
+Site: https://srza.ir
+Location: Ardabil, Iran
+Contact: sobhan.rasoulzadeh.asl@gmail.com
+GitHub: https://github.com/Sobhan-SRZA
+
+/* THANKS */
+Persian Caesar — https://github.com/Persian-Caesar
+
+/* SITE */
+Last update: 2027-01-01
+Language: English
+Standards: HTML5, CSS3, ESNext
+Framework: Next.js
+Doctype: HTML5
+IDE: Cursor / VS Code

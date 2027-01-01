@@ -201,3 +201,24 @@ input[type="range"]::-webkit-slider-thumb {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Crawlable SEO summary — available to bots & AT; not competing with OS chrome */
+.seo-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Prefer modern clip-path when supported; keep layout out of desktop hit targets */
+@supports (clip-path: inset(50%)) {
+  .seo-content {
+    clip: auto;
+    clip-path: inset(50%);
+  }
+}
