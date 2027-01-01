@@ -1,103 +1,142 @@
 @import "tailwindcss";
 
 /* =========================================================
-   THEME VARIABLES — همه‌ی رنگ‌های سایت از اینجا تغییر می‌کنند
+   SRZA OS — COLOR SYSTEM (single source of truth)
+   همهٔ رنگ‌های تم از این فایل کنترل می‌شوند.
+   برای تغییر ظاهر سایت فقط مقادیر زیر را ویرایش کنید.
    ========================================================= */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
 
-  /* Accent — آبی و فیروزه‌ای */
-  --accent: #38bdf8;
+  /* ── Accent (cyan → teal) ─────────────────────────────── */
+  --accent: #22d3ee;
   --accent-2: #2dd4bf;
-  --accent-strong: #0ea5e9;
-  --accent-soft: #7dd3fc;
+  --accent-strong: #06b6d4;
+  --accent-soft: #67e8f9;
 
-  /* Surfaces */
-  --os-bg: #07111d;
-  --os-boot-bg: #050d18;
-  --os-panel: #0b1626;
-  --os-menu: #0e1c2f;
-  --os-menu-2: #0a1524;
-  --os-window: #0f1f33;
-  --os-title: #13263d;
-  --os-title-active: #1b3757;
-  --os-card: #12243a;
-  --os-card-2: #0c1a2c;
-  --os-border: #1e3a5c;
-  --os-border-strong: #2b527c;
+  /* ── Surfaces (deep navy OS chrome) ───────────────────── */
+  --os-bg: #060d16;
+  --os-boot-bg: #040a12;
+  --os-panel: #0a1420;
+  --os-menu: #0c1828;
+  --os-menu-2: #091320;
+  --os-window: #0e1a2c;
+  --os-title: #122438;
+  --os-title-active: #18324c;
+  --os-card: #112336;
+  --os-card-2: #0c1c2e;
+  --os-border: #1c3552;
+  --os-border-strong: #2a4f78;
 
-  /* Text */
-  --os-text: #e2f1ff;
-  --os-text-2: #9ec0e0;
-  --os-muted: #6284a6;
+  /* ── Text ─────────────────────────────────────────────── */
+  --os-text: #e8f4ff;
+  --os-text-2: #9bb8d4;
+  --os-muted: #5f7f9e;
 
-  /* Glow & shadows */
-  --os-glow: rgba(56, 189, 248, 0.45);
-  --os-glow-2: rgba(45, 212, 191, 0.35);
-  --os-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  --os-shadow-active: 0 0 26px var(--os-glow);
+  /* ── Glow & shadow ────────────────────────────────────── */
+  --os-glow: rgba(34, 211, 238, 0.42);
+  --os-glow-2: rgba(45, 212, 191, 0.32);
+  --os-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --os-shadow-active: 0 0 28px var(--os-glow);
 
-  /* Status */
-  --os-danger: #ef4444;
-  --os-danger-text: #fca5a5;
-  --os-danger-bg: rgba(239, 68, 68, 0.15);
-  --os-danger-border: rgba(239, 68, 68, 0.35);
-  --os-danger-hover: rgba(239, 68, 68, 0.28);
+  /* ── Status ───────────────────────────────────────────── */
+  --os-danger: #f87171;
+  --os-danger-text: #fecaca;
+  --os-danger-bg: rgba(248, 113, 113, 0.14);
+  --os-danger-border: rgba(248, 113, 113, 0.35);
+  --os-danger-hover: rgba(248, 113, 113, 0.26);
   --os-success: #4ade80;
 
-  /* Overlays */
-  --os-overlay: rgba(2, 8, 18, 0.65);
-  --os-overlay-solid: #030810;
+  /* ── Overlays ─────────────────────────────────────────── */
+  --os-overlay: rgba(2, 6, 14, 0.68);
+  --os-overlay-solid: #02060e;
 
-  /* Desktop glow */
-  --os-desktop-grad-1: rgba(56, 189, 248, 0.14);
-  --os-desktop-grad-2: rgba(45, 212, 191, 0.12);
+  /* ── Desktop ambient gradients ────────────────────────── */
+  --os-desktop-grad-1: rgba(34, 211, 238, 0.12);
+  --os-desktop-grad-2: rgba(45, 212, 191, 0.1);
+
+  /* ── Theme preview tokens (Settings mini UI) ──────────── */
+  --preview-bg: #060d16;
+  --preview-border: #1c3552;
+  --preview-title: #122438;
+  --preview-window: #0e1a2c;
+  --preview-card: #112336;
 }
 
 [data-theme="light"] {
   color-scheme: light;
 
-  --accent: #0284c7;
+  /* ── Accent (deeper cyan for contrast on light) ───────── */
+  --accent: #0891b2;
   --accent-2: #0d9488;
-  --accent-strong: #0369a1;
-  --accent-soft: #38bdf8;
+  --accent-strong: #0e7490;
+  --accent-soft: #22d3ee;
 
-  --os-bg: #dbeafe;
-  --os-boot-bg: #e0f2fe;
-  --os-panel: #f0f9ff;
+  /* ── Surfaces (cool white / soft sky) ─────────────────── */
+  --os-bg: #e8f4fc;
+  --os-boot-bg: #f0f9ff;
+  --os-panel: #f5faff;
   --os-menu: #ffffff;
-  --os-menu-2: #e0f2fe;
+  --os-menu-2: #eef7fd;
   --os-window: #ffffff;
   --os-title: #e0f2fe;
   --os-title-active: #bae6fd;
   --os-card: #f0f9ff;
-  --os-card-2: #e0f2fe;
-  --os-border: #bae6fd;
-  --os-border-strong: #7dd3fc;
+  --os-card-2: #e8f4fc;
+  --os-border: #b8d4ea;
+  --os-border-strong: #7eb8d9;
 
-  --os-text: #0c4a6e;
-  --os-text-2: #075985;
-  --os-muted: #0369a1;
+  /* ── Text ─────────────────────────────────────────────── */
+  --os-text: #0c2d44;
+  --os-text-2: #1e4a66;
+  --os-muted: #3d6b8a;
 
-  --os-glow: rgba(2, 132, 199, 0.25);
+  /* ── Glow & shadow ────────────────────────────────────── */
+  --os-glow: rgba(8, 145, 178, 0.28);
   --os-glow-2: rgba(13, 148, 136, 0.22);
-  --os-shadow: 0 10px 25px rgba(3, 105, 161, 0.15);
-  --os-shadow-active: 0 0 20px var(--os-glow);
+  --os-shadow: 0 10px 28px rgba(12, 45, 68, 0.12);
+  --os-shadow-active: 0 0 22px var(--os-glow);
 
+  /* ── Status ───────────────────────────────────────────── */
   --os-danger: #dc2626;
-  --os-danger-text: #b91c1c;
+  --os-danger-text: #991b1b;
   --os-danger-bg: rgba(220, 38, 38, 0.1);
-  --os-danger-border: rgba(220, 38, 38, 0.3);
-  --os-danger-hover: rgba(220, 38, 38, 0.2);
+  --os-danger-border: rgba(220, 38, 38, 0.28);
+  --os-danger-hover: rgba(220, 38, 38, 0.18);
   --os-success: #15803d;
 
-  --os-overlay: rgba(12, 74, 110, 0.35);
-  --os-overlay-solid: #07111d;
+  /* ── Overlays ─────────────────────────────────────────── */
+  --os-overlay: rgba(12, 45, 68, 0.38);
+  --os-overlay-solid: #0c2d44;
 
-  --os-desktop-grad-1: rgba(2, 132, 199, 0.12);
-  --os-desktop-grad-2: rgba(13, 148, 136, 0.10);
+  /* ── Desktop ambient gradients ────────────────────────── */
+  --os-desktop-grad-1: rgba(8, 145, 178, 0.1);
+  --os-desktop-grad-2: rgba(13, 148, 136, 0.08);
+
+  /* ── Theme preview tokens ─────────────────────────────── */
+  --preview-bg: #e8f4fc;
+  --preview-border: #b8d4ea;
+  --preview-title: #bae6fd;
+  --preview-window: #ffffff;
+  --preview-card: #f0f9ff;
+}
+
+/* Fixed preview swatches (both themes visible at once in Settings) */
+.theme-preview-dark {
+  --preview-bg: #060d16;
+  --preview-border: #1c3552;
+  --preview-title: #122438;
+  --preview-window: #0e1a2c;
+  --preview-card: #112336;
+}
+.theme-preview-light {
+  --preview-bg: #e8f4fc;
+  --preview-border: #b8d4ea;
+  --preview-title: #bae6fd;
+  --preview-window: #ffffff;
+  --preview-card: #f0f9ff;
 }
 
 @theme inline {
@@ -149,7 +188,6 @@ body {
   color: var(--os-text);
 }
 
-/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -202,7 +240,6 @@ input[type="range"]::-webkit-slider-thumb {
   display: none;
 }
 
-/* Crawlable SEO summary — available to bots & AT; not competing with OS chrome */
 .seo-content {
   position: absolute;
   width: 1px;
@@ -215,7 +252,6 @@ input[type="range"]::-webkit-slider-thumb {
   border: 0;
 }
 
-/* Prefer modern clip-path when supported; keep layout out of desktop hit targets */
 @supports (clip-path: inset(50%)) {
   .seo-content {
     clip: auto;

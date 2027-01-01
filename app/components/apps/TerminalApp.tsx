@@ -58,7 +58,7 @@ export function TerminalApp() {
                     run(input);
                     setInput("");
                 }}
-                className="flex items-center gap-2 border-t border-gray-700 px-4 py-2"
+                className="flex items-center gap-2 border-t border-os-border px-4 py-2"
             >
                 <span className="text-accent-2">$</span>
                 <input

@@ -21,12 +21,12 @@ const THEMES: { id: ThemeMode; title: string; desc: string }[] = [
     {
         id: "dark",
         title: "Dark",
-        desc: "Deep ocean blue with cyan glow",
+        desc: "Midnight navy with cyan–teal glow",
     },
     {
         id: "light",
         title: "Light",
-        desc: "Soft sky white with turquoise accents",
+        desc: "Cool sky surfaces with deep cyan accents",
     },
 ];
 
@@ -75,34 +75,31 @@ export function SettingsApp() {
                                         : "border-os-border bg-os-card-2 hover:border-accent/60 hover:bg-accent/5"
                                     }`}
                             >
-                                {/* Mini preview */}
+                                {/* Mini preview — colors from globals.css (--preview-*) */}
                                 <div
-                                    className={`h-16 rounded-sm border mb-2.5 overflow-hidden relative ${t.id === "dark"
-                                            ? "bg-[#07111d] border-[#1e3a5c]"
-                                            : "bg-[#e0f2fe] border-[#bae6fd]"
-                                        }`}
+                                    className={`h-16 rounded-sm border mb-2.5 overflow-hidden relative ${
+                                        t.id === "dark" ? "theme-preview-dark" : "theme-preview-light"
+                                    }`}
+                                    style={{
+                                        background: "var(--preview-bg)",
+                                        borderColor: "var(--preview-border)",
+                                    }}
                                 >
                                     <div
-                                        className={`h-4 px-2 flex items-center gap-1 ${t.id === "dark"
-                                                ? "bg-[#13263d]"
-                                                : "bg-[#bae6fd]"
-                                            }`}
+                                        className="h-4 px-2 flex items-center gap-1"
+                                        style={{ background: "var(--preview-title)" }}
                                     >
                                         <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                                         <span className="w-1.5 h-1.5 rounded-full bg-accent-2" />
                                     </div>
                                     <div className="p-1.5 flex gap-1">
                                         <div
-                                            className={`flex-1 h-7 rounded-sm ${t.id === "dark"
-                                                    ? "bg-[#0f1f33]"
-                                                    : "bg-white"
-                                                }`}
+                                            className="flex-1 h-7 rounded-sm"
+                                            style={{ background: "var(--preview-window)" }}
                                         />
                                         <div
-                                            className={`w-8 h-7 rounded-sm ${t.id === "dark"
-                                                    ? "bg-[#12243a]"
-                                                    : "bg-[#f0f9ff]"
-                                                }`}
+                                            className="w-8 h-7 rounded-sm"
+                                            style={{ background: "var(--preview-card)" }}
                                         />
                                     </div>
                                 </div>
