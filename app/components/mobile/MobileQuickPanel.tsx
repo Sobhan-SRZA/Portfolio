@@ -14,7 +14,7 @@ import {
     Type,
     Power,
 } from "lucide-react";
-import { OsGlass } from "./OsGlass";
+import { OsGlass } from "../OsGlass";
 import { MIN_FONT_SIZE, MAX_FONT_SIZE } from "@/app/store/useSettingsStore";
 
 interface MobileQuickPanelProps {
