@@ -3,20 +3,15 @@
 /* =========================================================
    SRZA OS — COLOR SYSTEM (single source of truth)
    همهٔ رنگ‌های تم از این فایل کنترل می‌شوند.
-   برای تغییر ظاهر سایت فقط مقادیر زیر را ویرایش کنید.
    ========================================================= */
 
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-
-  /* ── Accent (cyan → teal) ─────────────────────────────── */
   --accent: #22d3ee;
   --accent-2: #2dd4bf;
   --accent-strong: #06b6d4;
   --accent-soft: #67e8f9;
-
-  /* ── Surfaces (deep navy OS chrome) ───────────────────── */
   --os-bg: #060d16;
   --os-boot-bg: #040a12;
   --os-panel: #0a1420;
@@ -29,35 +24,23 @@
   --os-card-2: #0c1c2e;
   --os-border: #1c3552;
   --os-border-strong: #2a4f78;
-
-  /* ── Text ─────────────────────────────────────────────── */
   --os-text: #e8f4ff;
   --os-text-2: #9bb8d4;
   --os-muted: #5f7f9e;
-
-  /* ── Glow & shadow ────────────────────────────────────── */
   --os-glow: rgba(34, 211, 238, 0.42);
   --os-glow-2: rgba(45, 212, 191, 0.32);
   --os-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
   --os-shadow-active: 0 0 28px var(--os-glow);
-
-  /* ── Status ───────────────────────────────────────────── */
   --os-danger: #f87171;
   --os-danger-text: #fecaca;
   --os-danger-bg: rgba(248, 113, 113, 0.14);
   --os-danger-border: rgba(248, 113, 113, 0.35);
   --os-danger-hover: rgba(248, 113, 113, 0.26);
   --os-success: #4ade80;
-
-  /* ── Overlays ─────────────────────────────────────────── */
   --os-overlay: rgba(2, 6, 14, 0.68);
   --os-overlay-solid: #02060e;
-
-  /* ── Desktop ambient gradients ────────────────────────── */
   --os-desktop-grad-1: rgba(34, 211, 238, 0.12);
   --os-desktop-grad-2: rgba(45, 212, 191, 0.1);
-
-  /* ── Theme preview tokens (Settings mini UI) ──────────── */
   --preview-bg: #060d16;
   --preview-border: #1c3552;
   --preview-title: #122438;
@@ -67,14 +50,10 @@
 
 [data-theme="light"] {
   color-scheme: light;
-
-  /* ── Accent (deeper cyan for contrast on light) ───────── */
   --accent: #0891b2;
   --accent-2: #0d9488;
   --accent-strong: #0e7490;
   --accent-soft: #22d3ee;
-
-  /* ── Surfaces (cool white / soft sky) ─────────────────── */
   --os-bg: #e8f4fc;
   --os-boot-bg: #f0f9ff;
   --os-panel: #f5faff;
@@ -87,35 +66,23 @@
   --os-card-2: #e8f4fc;
   --os-border: #b8d4ea;
   --os-border-strong: #7eb8d9;
-
-  /* ── Text ─────────────────────────────────────────────── */
   --os-text: #0c2d44;
   --os-text-2: #1e4a66;
   --os-muted: #3d6b8a;
-
-  /* ── Glow & shadow ────────────────────────────────────── */
   --os-glow: rgba(8, 145, 178, 0.28);
   --os-glow-2: rgba(13, 148, 136, 0.22);
   --os-shadow: 0 10px 28px rgba(12, 45, 68, 0.12);
   --os-shadow-active: 0 0 22px var(--os-glow);
-
-  /* ── Status ───────────────────────────────────────────── */
   --os-danger: #dc2626;
   --os-danger-text: #991b1b;
   --os-danger-bg: rgba(220, 38, 38, 0.1);
   --os-danger-border: rgba(220, 38, 38, 0.28);
   --os-danger-hover: rgba(220, 38, 38, 0.18);
   --os-success: #15803d;
-
-  /* ── Overlays ─────────────────────────────────────────── */
   --os-overlay: rgba(12, 45, 68, 0.38);
   --os-overlay-solid: #0c2d44;
-
-  /* ── Desktop ambient gradients ────────────────────────── */
   --os-desktop-grad-1: rgba(8, 145, 178, 0.1);
   --os-desktop-grad-2: rgba(13, 148, 136, 0.08);
-
-  /* ── Theme preview tokens ─────────────────────────────── */
   --preview-bg: #e8f4fc;
   --preview-border: #b8d4ea;
   --preview-title: #bae6fd;
@@ -123,7 +90,6 @@
   --preview-card: #f0f9ff;
 }
 
-/* Fixed preview swatches (both themes visible at once in Settings) */
 .theme-preview-dark {
   --preview-bg: #060d16;
   --preview-border: #1c3552;
@@ -131,6 +97,7 @@
   --preview-window: #0e1a2c;
   --preview-card: #112336;
 }
+
 .theme-preview-light {
   --preview-bg: #e8f4fc;
   --preview-border: #b8d4ea;
@@ -144,7 +111,6 @@
   --color-accent-2: var(--accent-2);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
-
   --color-os-bg: var(--os-bg);
   --color-os-boot-bg: var(--os-boot-bg);
   --color-os-panel: var(--os-panel);
@@ -157,15 +123,12 @@
   --color-os-card-2: var(--os-card-2);
   --color-os-border: var(--os-border);
   --color-os-border-strong: var(--os-border-strong);
-
   --color-os-text: var(--os-text);
   --color-os-text-2: var(--os-text-2);
   --color-os-muted: var(--os-muted);
-
   --color-danger: var(--os-danger);
   --color-danger-text: var(--os-danger-text);
   --color-success: var(--os-success);
-
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -257,4 +220,10 @@ input[type="range"]::-webkit-slider-thumb {
     clip: auto;
     clip-path: inset(50%);
   }
+}
+
+/* Liquid glass helper — ensure children paint above SVG filter layers */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
 }

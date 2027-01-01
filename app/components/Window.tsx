@@ -5,6 +5,7 @@ import { Rnd } from "react-rnd";
 import { motion } from "framer-motion";
 import { useWindowStore, WindowState } from "../store/useWindowStore";
 import { APPS, type AppId } from "../lib/apps";
+import { OsGlass } from "./OsGlass";
 
 interface WindowProps {
     window: WindowState;
@@ -136,54 +137,60 @@ export function Window({ window: win }: WindowProps) {
                 className={`flex flex-col w-full h-full border ${isActive
                     ? "border-accent/60 shadow-[0_0_24px_var(--os-glow)]"
                     : "border-os-border shadow-lg"
-                    } bg-os-window text-os-text overflow-hidden rounded-sm`}
+                    } text-os-text overflow-hidden rounded-sm bg-os-window/90`}
             >
-                <div
-                    className={`window-title-bar flex items-center justify-between px-2.5 py-1.5 select-none ${isActive
-                        ? "bg-os-title-active border-b border-accent/30"
-                        : "bg-os-title border-b border-os-border"
-                        }`}
-                    style={{ cursor: "default" }}
-                    onDoubleClick={() => maximizeWindow(win.id)}
+                <OsGlass
+                    variant="window"
+                    borderRadius={6}
+                    className="flex flex-col w-full h-full overflow-hidden rounded-sm"
                 >
-                    <div className="flex items-center gap-2 min-w-0">
-                        {IconComp ? (
-                            <IconComp size={16} />
-                        ) : (
-                            <span className="text-xs">{win.icon}</span>
-                        )}
-                        <span className="text-sm font-medium truncate text-os-text">
-                            {win.title}
-                        </span>
+                    <div
+                        className={`window-title-bar flex items-center justify-between px-2.5 py-1.5 select-none ${isActive
+                            ? "bg-os-title-active/80 border-b border-accent/30"
+                            : "bg-os-title/80 border-b border-os-border"
+                            }`}
+                        style={{ cursor: "default" }}
+                        onDoubleClick={() => maximizeWindow(win.id)}
+                    >
+                        <div className="flex items-center gap-2 min-w-0">
+                            {IconComp ? (
+                                <IconComp size={16} />
+                            ) : (
+                                <span className="text-xs">{win.icon}</span>
+                            )}
+                            <span className="text-sm font-medium truncate text-os-text">
+                                {win.title}
+                            </span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                            <button
+                                onClick={() => minimizeWindow(win.id)}
+                                className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
+                                title="Minimize"
+                            >
+                                –
+                            </button>
+                            <button
+                                onClick={() => maximizeWindow(win.id)}
+                                className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
+                                title="Maximize"
+                            >
+                                □
+                            </button>
+                            <button
+                                onClick={() => closeWindow(win.id)}
+                                className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-danger hover:text-os-text text-os-text-2 transition-colors duration-100"
+                                title="Close"
+                            >
+                                ✕
+                            </button>
+                        </div>
                     </div>
-                    <div className="flex items-center gap-1">
-                        <button
-                            onClick={() => minimizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
-                            title="Minimize"
-                        >
-                            –
-                        </button>
-                        <button
-                            onClick={() => maximizeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-accent/20 text-os-text-2 hover:text-accent transition-colors duration-100"
-                            title="Maximize"
-                        >
-                            □
-                        </button>
-                        <button
-                            onClick={() => closeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-danger hover:text-os-text text-os-text-2 transition-colors duration-100"
-                            title="Close"
-                        >
-                            ✕
-                        </button>
-                    </div>
-                </div>
 
-                <div className="flex-1 overflow-auto p-5 text-base bg-os-window text-os-text">
-                    {win.content}
-                </div>
+                    <div className="flex-1 overflow-auto p-5 text-base text-os-text">
+                        {win.content}
+                    </div>
+                </OsGlass>
             </motion.div>
         </Rnd>
     );

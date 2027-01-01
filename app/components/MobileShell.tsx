@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
@@ -40,6 +41,7 @@ export function MobileShell() {
     const focusWindow = useWindowStore((s) => s.focusWindow);
 
     const theme = useSettingsStore((s) => s.theme);
+    const logoSrc = theme === "light" ? "/logo-light.png" : "/logo-dark.png";
     const setTheme = useSettingsStore((s) => s.setTheme);
     const pinnedApps = useSettingsStore((s) => s.pinnedApps);
 
@@ -462,10 +464,14 @@ export function MobileShell() {
                         >
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex items-center gap-2">
-                                    <div className="w-6 h-6 flex items-center justify-center rounded-md bg-accent/15 border border-accent/40">
-                                        <span className="text-[10px] font-bold text-accent">
-                                            S
-                                        </span>
+                                    <div className="w-6 h-6 flex items-center justify-center rounded-md bg-accent/15 border border-accent/40 overflow-hidden p-0.5">
+                                        <Image
+                                            src={logoSrc}
+                                            alt="SRZA OS"
+                                            width={20}
+                                            height={20}
+                                            className="object-contain w-full h-full"
+                                        />
                                     </div>
                                     <span className="text-sm font-semibold text-os-text">
                                         SRZA <span className="text-accent">OS</span>
