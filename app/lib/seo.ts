@@ -361,7 +361,7 @@ export function breadcrumbJsonLd(page: SeoPageId) {
       "@type": "ListItem",
       position: 2,
       name: item.title.split("—")[0].trim().split("|")[0].trim(),
-      item: absoluteUrl(item.path),
+      item: absoluteUrl(item.path) as any,
     });
   }
   return {
