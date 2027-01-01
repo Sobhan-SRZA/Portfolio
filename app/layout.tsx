@@ -1,94 +1,109 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import config from "./config";
+import { SITE, PAGES, absoluteUrl } from "./lib/seo";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Allow zoom for accessibility (better SEO / Core Web Vitals perception)
+  maximumScale: 5,
+  userScalable: true,
   viewportFit: "cover",
-  themeColor: "#07111d",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#07111d" },
+    { media: "(prefers-color-scheme: light)", color: "#e0f2fe" },
+  ],
 };
 
+const home = PAGES.home;
+const ogImage = {
+  url: absoluteUrl("/opengraph-image.png"),
+  width: 1200,
+  height: 630,
+  alt: `${SITE.fullName} — ${SITE.name} OS Portfolio`,
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL(`${config.host_url}`),
+  metadataBase: new URL(config.host_url),
 
   title: {
-    default: "Sobhan Rasoulzadeh Asl | Mr.Sinre | Sobhan-SRZA",
-    template: "%s | SRZA",
+    default: home.title,
+    template: `%s | ${SITE.name}`,
   },
 
-  description:
-    "Sobhan Rasoulzadeh Asl, known as Mr.Sinre and Sobhan-SRZA, is a full-stack developer specializing in JavaScript, TypeScript, Node.js, React, Next.js, APIs, Discord and Telegram bots, and open-source projects.",
+  description: home.description,
+  keywords: [...home.keywords, ...SITE.aliases],
+  applicationName: `${SITE.name} OS`,
+  authors: [{ name: SITE.fullName, url: SITE.host }],
+  creator: SITE.fullName,
+  publisher: SITE.fullName,
+  category: "technology",
+  classification: "Portfolio",
 
-  keywords: [
-    "Sobhan Rasoulzadeh Asl",
-    "Sobhan-SRZA",
-    "Sobhan_SRZA",
-    "SobhanSRZA",
-    "Mr.Sinre",
-    "SRZA",
-    "Full Stack Developer",
-    "JavaScript Developer",
-    "TypeScript Developer",
-    "Node.js Developer",
-    "React Developer",
-    "Next.js Developer",
-    "Discord Bot Developer",
-    "Telegram Bot Developer",
-    "Persian Caesar",
-  ],
-
-  authors: [{ name: "Sobhan Rasoulzadeh Asl", url: `${config.host_url}` }],
-  creator: "Sobhan Rasoulzadeh Asl",
-  publisher: "Sobhan Rasoulzadeh Asl",
-
-  alternates: { canonical: `${config.host_url}` },
+  alternates: {
+    canonical: absoluteUrl("/"),
+    types: {
+      "text/plain": absoluteUrl("/llms.txt"),
+    },
+  },
 
   icons: {
     icon: [
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
       { url: "/logo-light.png", media: "(prefers-color-scheme: light)", type: "image/png" },
       { url: "/logo-dark.png", media: "(prefers-color-scheme: dark)", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
     ],
-    apple: "/logo-light.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
+
+  manifest: "/manifest.webmanifest",
 
   openGraph: {
     type: "website",
-    locale: "en_US",
-    url: `${config.host_url}`,
-    siteName: "SRZA",
-    title: "Sobhan Rasoulzadeh Asl | Mr.Sinre | Sobhan-SRZA",
-    description:
-      "Full-stack developer building modern web applications, backend systems, bots and digital products.",
-    images: [
-      {
-        url: "/logo-dark.png",
-        width: 512,
-        height: 512,
-        alt: "SRZA OS Logo",
-      },
-    ],
+    locale: SITE.locale,
+    url: SITE.host,
+    siteName: SITE.name,
+    title: home.title,
+    description: home.description,
+    images: [ogImage],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Sobhan Rasoulzadeh Asl | SRZA",
-    description:
-      "Full-stack developer, open-source contributor and builder of digital products.",
-    images: ["/logo-dark.png"],
+    title: home.title,
+    description: home.description,
+    images: [absoluteUrl("/opengraph-image.png")],
   },
 
-  robots: { index: true, follow: true },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
+  other: {
+    "geo.region": "IR-07",
+    "geo.placename": "Ardabil",
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={SITE.language} suppressHydrationWarning>
+      <head>
+        <link rel="author" href="/humans.txt" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable site summary" />
+      </head>
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

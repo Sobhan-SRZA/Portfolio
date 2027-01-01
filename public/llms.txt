@@ -2,8 +2,20 @@
 
 > Full-stack developer from Ardabil, Iran. Founder of Persian Caesar (open-source org). Specializing in JavaScript, TypeScript, Node.js, React, Next.js, Discord & Telegram bots, and developer tools.
 
+Site: https://srza.ir
+Email: sobhan.rasoulzadeh.asl@gmail.com
+
+## Identity
+
+- Name: Sobhan Rasoulzadeh Asl
+- Also known as: Mr.Sinre, Sobhan-SRZA, Sobhan_SRZA
+- Role: Full-Stack Developer
+- Location: Ardabil, Iran
+- Organization: Persian Caesar (founded 2021) — https://github.com/Persian-Caesar
+
 ## Core Pages
 
+- [Home](https://srza.ir/): Interactive OS-style portfolio desktop
 - [About](https://srza.ir/about): Biography, timeline, expertise, tech stack, featured projects
 - [Projects](https://srza.ir/projects): Discord bots, NPM packages, client projects
 - [Skills](https://srza.ir/skills): Technology proficiency levels
@@ -17,15 +29,24 @@
 - Ticker Boy: Professional Discord ticket system (75+ stars) — https://github.com/Persian-Caesar/Ticker-Boy
 - Aparat.js: TypeScript wrapper for Aparat platform — https://github.com/aparatjs/aparat.js
 - @persian-caesar/discord-player: Lavalink-powered music player — https://github.com/Persian-Caesar/discord-player
+- Padio: Multi-language Discord radio bot — https://github.com/Persian-Caesar/Padio
+- DJ Boy: Discord music bot with custom channels — https://github.com/Persian-Caesar/DJ-Boy
 
-## Organization
+## Tech Stack
 
-- Persian Caesar: https://github.com/Persian-Caesar
-- Founded: 2021
+JavaScript, TypeScript, Node.js, Express, NestJS, React, Next.js, React Native, MongoDB, Prisma, Discord.js, Telegraf, Lavalink, Python, Git
 
 ## Contact
 
 - Email: sobhan.rasoulzadeh.asl@gmail.com
 - GitHub: https://github.com/Sobhan-SRZA
-- LinkedIn: https://linkedin.com/in/sobhan-rasoulzadeh-asl-a0679635b
+- LinkedIn: https://linkedin.com/in/sobhan-rasoulzadeh-asl/
 - Telegram: https://t.me/Sobhan_SRZA
+- Instagram: https://instagram.com/mr.sinre
+- Discord: mr.sinre
+
+## Optional
+
+- Sitemap: https://srza.ir/sitemap.xml
+- Robots: https://srza.ir/robots.txt
+- Humans: https://srza.ir/humans.txt
