@@ -12,9 +12,7 @@ export type ThemeMode = "dark" | "light";
 export const DEFAULT_PINNED_APPS: AppId[] = [
     "settings",
     "about",
-    "projects",
     "terminal",
-    "files",
 ];
 
 interface SettingsData {
