@@ -409,7 +409,7 @@ export function AboutApp() {
                             className="text-accent mb-2"
                         />
 
-                        <div className="text-lg font-bold text-white">
+                        <div className="text-lg font-bold text-os-text">
                             {stat.value}
                         </div>
 
