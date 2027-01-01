@@ -35,7 +35,7 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
             className="fixed inset-0 z-[400] flex items-center justify-center"
             style={{
                 backgroundColor:
-                    stage === "confirm" ? "rgba(2, 8, 18, 0.65)" : "rgba(3, 8, 16, 1)",
+                    stage === "confirm" ? "var(--os-overlay)" : "var(--os-overlay-solid)",
                 transition: "background-color 0.3s ease",
             }}
             onClick={stage === "confirm" ? onCancel : undefined}
@@ -89,10 +89,10 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
                     <motion.div
                         animate={{ rotate: 360 }}
                         transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }}
-                        className="w-12 h-12 border-4 border-slate-800 border-t-accent rounded-full mx-auto mb-4"
+                        className="w-12 h-12 border-4 border-os-border-strong border-t-accent rounded-full mx-auto mb-4"
                     />
-                    <p className="text-base text-slate-300">Shutting down...</p>
-                    <p className="text-xs text-slate-500 mt-2">SRZA OS · v1.0</p>
+                    <p className="text-base text-os-text-2">Shutting down...</p>
+                    <p className="text-xs text-os-muted mt-2">SRZA OS · v1.0</p>
                 </motion.div>
             )}
 
@@ -101,13 +101,13 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 0.4 }}
-                    className="text-center text-slate-400"
+                    className="text-center text-os-text-2"
                 >
-                    <PowerIcon size={64} className="mx-auto mb-4 text-slate-600" />
-                    <p className="text-xl font-medium text-slate-300">
+                    <PowerIcon size={64} className="mx-auto mb-4 text-os-muted" />
+                    <p className="text-xl font-medium text-os-text">
                         It's now safe to close this tab.
                     </p>
-                    <p className="text-base mt-2 text-slate-500">
+                    <p className="text-base mt-2 text-os-muted">
                         Powered off · SRZA OS
                     </p>
                     <button

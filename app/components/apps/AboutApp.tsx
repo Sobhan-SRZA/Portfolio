@@ -267,7 +267,7 @@ export function AboutApp() {
             className="space-y-6 text-os-text pb-5"
         >
             {/* Profile Header */}
-            <section className="relative overflow-hidden rounded-sm border border-gray-700/70 bg-gradient-to-br from-os-card to-[#1b2024] p-4">
+            <section className="relative overflow-hidden rounded-sm border border-os-border bg-gradient-to-br from-os-card to-os-card-2 p-4">
                 <div className="absolute -right-10 -top-10 w-36 h-36 rounded-full border border-accent/10" />
                 <div className="absolute -right-5 -top-5 w-24 h-24 rounded-full border border-accent/10" />
 
@@ -308,7 +308,7 @@ export function AboutApp() {
                     ].map((tag) => (
                         <span
                             key={tag}
-                            className="px-2 py-1 text-xs rounded-sm bg-black/20 border border-gray-700 text-os-text-2"
+                            className="px-2 py-1 text-xs rounded-sm bg-os-card-2 border border-os-border text-os-text-2"
                         >
                             {tag}
                         </span>
@@ -551,7 +551,7 @@ export function AboutApp() {
                     title="My Journey & Milestones"
                 />
 
-                <div className="relative ml-2 border-l border-gray-700 pl-5 space-y-6">
+                <div className="relative ml-2 border-l border-os-border pl-5 space-y-6">
                     {timeline.map((item) => (
                         <div
                             key={item.date + item.title}
@@ -571,7 +571,7 @@ export function AboutApp() {
                                     {item.date}
                                 </span>
 
-                                <span className="text-[8px] text-os-muted border border-gray-700 px-1.5 py-0.5 rounded-sm">
+                                <span className="text-[8px] text-os-muted border border-os-border px-1.5 py-0.5 rounded-sm">
                                     {item.period}
                                 </span>
                             </div>
@@ -607,7 +607,7 @@ export function AboutApp() {
                                     {item.projects.map((project) => (
                                         <span
                                             key={project}
-                                            className="px-2 py-1 text-xs bg-black/20 border border-gray-700/70 rounded-sm text-os-text-2"
+                                            className="px-2 py-1 text-xs bg-os-card-2 border border-os-border rounded-sm text-os-text-2"
                                         >
                                             {project}
                                         </span>
@@ -711,7 +711,7 @@ export function AboutApp() {
                     Designed & Developed by Sobhan Rasoulzadeh Asl
                 </p>
 
-                <p className="text-xs text-gray-600 mt-1">
+                <p className="text-xs text-os-muted mt-1">
                     SRZA · Personal Portfolio · 2026
                 </p>
 

@@ -9,7 +9,7 @@ export function FileManagerApp() {
 
     return (
         <div className="text-os-text h-full">
-            <div className="text-sm text-os-muted mb-3 pb-2 border-b border-gray-700/40">
+            <div className="text-sm text-os-muted mb-3 pb-2 border-b border-os-border/40">
                 /home/srza
             </div>
 
@@ -31,7 +31,7 @@ export function FileManagerApp() {
                             openWindow(appToWindowState(app, sourceRect));
                         }}
                         title={`Double-click to open ${app.title}`}
-                        className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded hover:bg-white/10 cursor-default select-none transition-colors"
+                        className="flex flex-col items-center justify-center gap-1.5 p-2.5 rounded hover:bg-accent/10 cursor-default select-none transition-colors"
                         style={{ width: 92, height: 96 }}
                     >
                         <app.Icon size={36} className="drop-shadow-md pointer-events-none" />
