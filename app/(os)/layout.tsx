@@ -6,7 +6,7 @@ import { Panel } from "@/app/components/Panel";
 import { RouteSync } from "@/app/components/RouteSync";
 import { BootScreen } from "@/app/components/BootScreen";
 import { SettingsHydrator } from "@/app/components/SettingsHydrator";
-import { MobileShell } from "@/app/components/MobileShell";
+import { MobileShell } from "@/app/components/mobile/MobileShell";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
 
 export default function OSLayout({
