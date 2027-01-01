@@ -71,7 +71,7 @@ export function PowerDialog({ onCancel }: PowerDialogProps) {
                         </button>
                         <button
                             onClick={() => setStage("shutting-down")}
-                            className="px-4 py-1.5 text-sm text-white bg-red-600/85 hover:bg-red-600 rounded-sm transition-colors"
+                            className="px-4 py-1.5 text-sm text-os-text bg-red-600/85 hover:bg-red-600 rounded-sm transition-colors"
                         >
                             Shut down
                         </button>

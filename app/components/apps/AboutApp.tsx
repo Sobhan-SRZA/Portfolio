@@ -284,7 +284,7 @@ export function AboutApp() {
                     </div>
 
                     <div className="min-w-0">
-                        <h2 className="text-lg font-bold text-white">
+                        <h2 className="text-lg font-bold text-os-text">
                             Sobhan Rasoulzadeh Asl
                         </h2>
 
@@ -627,7 +627,7 @@ export function AboutApp() {
                         className="text-accent"
                     />
 
-                    <h3 className="text-sm font-semibold text-white">
+                    <h3 className="text-sm font-semibold text-os-text">
                         Persian Caesar
                     </h3>
                 </div>

@@ -173,7 +173,7 @@ export function Window({ window: win }: WindowProps) {
                         </button>
                         <button
                             onClick={() => closeWindow(win.id)}
-                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-danger hover:text-white text-os-text-2 transition-colors duration-100"
+                            className="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-danger hover:text-os-text text-os-text-2 transition-colors duration-100"
                             title="Close"
                         >
                             ✕
