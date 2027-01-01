@@ -77,7 +77,7 @@ function DesktopPowerDialog({ onCancel }: { onCancel: () => void }) {
                     className="w-[420px] max-w-[calc(100vw-2rem)] bg-os-menu border border-os-border-strong rounded-md shadow-2xl overflow-hidden"
                 >
                     <div className="p-5 flex items-start gap-4">
-                        <div className="w-12 h-12 shrink-0 rounded-full bg-red-500/10 border border-danger/35 flex items-center justify-center">
+                        <div className="w-12 h-12 shrink-0 rounded-full bg-danger/10 border border-danger/35 flex items-center justify-center">
                             <PowerIcon
                                 size={24}
                                 className="text-danger-text"
@@ -103,7 +103,7 @@ function DesktopPowerDialog({ onCancel }: { onCancel: () => void }) {
                         </button>
                         <button
                             onClick={() => setStage("shutting-down")}
-                            className="px-4 py-1.5 text-sm text-os-text bg-red-600/85 hover:bg-red-600 rounded-sm transition-colors"
+                            className="px-4 py-1.5 text-sm text-os-bg bg-danger hover:bg-danger/90 rounded-sm transition-colors"
                         >
                             Shut down
                         </button>
@@ -262,7 +262,14 @@ function MobilePowerDialogView({ onCancel }: { onCancel: () => void }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-[500] bg-os-boot-bg/90 backdrop-blur-xl flex flex-col items-center justify-center px-6 select-none touch-none"
+            className="fixed inset-0 z-[500] backdrop-blur-xl flex flex-col items-center justify-center px-6 select-none touch-none"
+            style={{
+                backgroundColor:
+                    stage === "confirm"
+                        ? "var(--os-overlay)"
+                        : "var(--os-overlay-solid)",
+                transition: "background-color 0.3s ease",
+            }}
             onClick={stage === "confirm" ? onCancel : undefined}
         >
             {stage === "confirm" && (
@@ -270,18 +277,33 @@ function MobilePowerDialogView({ onCancel }: { onCancel: () => void }) {
                     className="w-full max-w-sm flex flex-col items-center"
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <div className="w-16 h-16 rounded-full border border-danger/40 bg-danger/10 flex items-center justify-center mb-10">
-                        <PowerIcon size={28} className="text-danger-text" />
+                    <div
+                        className="w-16 h-16 rounded-full border flex items-center justify-center mb-10"
+                        style={{
+                            borderColor: "var(--os-danger-border)",
+                            backgroundColor: "var(--os-danger-bg)",
+                            color: "var(--os-danger-text)",
+                        }}
+                    >
+                        <PowerIcon size={28} />
                     </div>
 
                     <div
                         ref={trackRef}
-                        className="relative w-full max-w-[280px] rounded-full bg-os-bg/10 border border-os-border/15 backdrop-blur-md overflow-hidden touch-none"
-                        style={{ height: TRACK_H }}
+                        className="relative w-full max-w-[280px] rounded-full backdrop-blur-md overflow-hidden touch-none"
+                        style={{
+                            height: TRACK_H,
+                            backgroundColor:
+                                "color-mix(in srgb, var(--os-text) 10%, transparent)",
+                            border: "1px solid color-mix(in srgb, var(--os-text) 15%, transparent)",
+                        }}
                     >
                         <span
-                            className="absolute inset-0 flex items-center justify-center text-sm font-medium text-os-text/75 pointer-events-none"
-                            style={{ opacity: 1 - progress }}
+                            className="absolute inset-0 flex items-center justify-center text-sm font-medium pointer-events-none"
+                            style={{
+                                opacity: 1 - progress,
+                                color: "color-mix(in srgb, var(--os-text) 75%, transparent)",
+                            }}
                         >
                             Slide to power off
                         </span>
@@ -291,12 +313,17 @@ function MobilePowerDialogView({ onCancel }: { onCancel: () => void }) {
                             onPointerMove={onThumbMove}
                             onPointerUp={onThumbUp}
                             onPointerCancel={onThumbUp}
-                            className="absolute rounded-full bg-gradient-to-b from-red-500 to-red-600 text-os-text shadow-lg flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"
+                            className="absolute rounded-full shadow-lg flex items-center justify-center touch-none cursor-grab active:cursor-grabbing"
                             style={{
                                 width: THUMB,
                                 height: THUMB,
                                 top: PAD,
                                 left: PAD + offset,
+                                background:
+                                    "linear-gradient(to bottom, var(--os-danger), color-mix(in srgb, var(--os-danger) 78%, var(--os-overlay-solid)))",
+                                color: "var(--os-bg)",
+                                boxShadow:
+                                    "0 8px 22px color-mix(in srgb, var(--os-danger) 35%, transparent)",
                                 transition: dragging
                                     ? "none"
                                     : "left 180ms cubic-bezier(0.3, 0.9, 0.4, 1)",
@@ -309,7 +336,13 @@ function MobilePowerDialogView({ onCancel }: { onCancel: () => void }) {
                     <button
                         type="button"
                         onClick={onCancel}
-                        className="mt-8 px-5 py-2 rounded-full text-xs text-os-text/70 bg-os-bg/5 border border-os-border/10 active:scale-95 transition-transform"
+                        className="mt-8 px-5 py-2 rounded-full text-xs active:scale-95 transition-transform"
+                        style={{
+                            color: "color-mix(in srgb, var(--os-text) 70%, transparent)",
+                            backgroundColor:
+                                "color-mix(in srgb, var(--os-text) 5%, transparent)",
+                            border: "1px solid color-mix(in srgb, var(--os-text) 10%, transparent)",
+                        }}
                     >
                         Cancel
                     </button>
@@ -325,19 +358,50 @@ function MobilePowerDialogView({ onCancel }: { onCancel: () => void }) {
                             repeat: Infinity,
                             ease: "linear",
                         }}
-                        className="w-12 h-12 border-4 border-os-border/15 border-t-white/80 rounded-full mb-4"
+                        className="w-12 h-12 rounded-full mb-4"
+                        style={{
+                            border: "4px solid color-mix(in srgb, var(--os-text) 15%, transparent)",
+                            borderTopColor:
+                                "color-mix(in srgb, var(--os-text) 80%, transparent)",
+                        }}
                     />
-                    <p className="text-sm text-os-text/80">Shutting down...</p>
+                    <p
+                        className="text-sm"
+                        style={{
+                            color: "color-mix(in srgb, var(--os-text) 80%, transparent)",
+                        }}
+                    >
+                        Shutting down...
+                    </p>
                 </div>
             )}
 
             {stage === "shutdown" && (
                 <div className="flex flex-col items-center text-center">
-                    <PowerIcon size={56} className="text-os-text/40 mb-4" />
-                    <p className="text-base font-medium text-os-text/80">
+                    <span
+                        className="mb-4"
+                        style={{
+                            color: "color-mix(in srgb, var(--os-text) 40%, transparent)",
+                        }}
+                    >
+                        <PowerIcon size={56} />
+                    </span>
+                    <p
+                        className="text-base font-medium"
+                        style={{
+                            color: "color-mix(in srgb, var(--os-text) 80%, transparent)",
+                        }}
+                    >
                         Powered off
                     </p>
-                    <p className="text-xs text-os-text/40 mt-1">SRZA OS</p>
+                    <p
+                        className="text-xs mt-1"
+                        style={{
+                            color: "color-mix(in srgb, var(--os-text) 40%, transparent)",
+                        }}
+                    >
+                        SRZA OS
+                    </p>
                 </div>
             )}
         </motion.div>

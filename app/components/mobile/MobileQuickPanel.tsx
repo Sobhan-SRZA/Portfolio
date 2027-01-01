@@ -14,7 +14,7 @@ import {
     Type,
     Power,
 } from "lucide-react";
-import { OsGlass } from "../OsGlass";
+import { OsGlass } from "./OsGlass";
 import { MIN_FONT_SIZE, MAX_FONT_SIZE } from "@/app/store/useSettingsStore";
 
 interface MobileQuickPanelProps {
@@ -60,8 +60,11 @@ export function MobileQuickPanel({
         <>
             <motion.div
                 data-sheet
-                className="absolute inset-0 z-[80] bg-black/45 backdrop-blur-[2px]"
-                style={{ opacity: backdropOpacity }}
+                className="absolute inset-0 z-[80] backdrop-blur-[2px]"
+                style={{
+                    opacity: backdropOpacity,
+                    backgroundColor: "var(--os-overlay)",
+                }}
                 onClick={onClose}
             />
             <motion.div
