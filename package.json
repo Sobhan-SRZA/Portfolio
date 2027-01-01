@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next typegen && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@persian-caesar/liquid-glass": "^1.0.2",
     "@tabler/icons-react": "^3.62.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",

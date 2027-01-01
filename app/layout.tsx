@@ -23,6 +23,12 @@ const ogImage = {
   height: 630,
   alt: `${SITE.fullName} — ${SITE.name} OS Portfolio`,
 };
+const ogProfileImg = {
+  url: absoluteUrl("/profile.png"),
+  width: 720,
+  height: 720,
+  alt: `${SITE.fullName} — ${SITE.name} Profile`,
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.host_url),
@@ -67,14 +73,14 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: home.title,
     description: home.description,
-    images: [ogImage],
+    images: [ogImage, ogProfileImg],
   },
 
   twitter: {
     card: "summary_large_image",
     title: home.title,
     description: home.description,
-    images: [absoluteUrl("/opengraph-image.png")],
+    images: [absoluteUrl("/opengraph-image.png"), absoluteUrl("/profile.png")],
   },
 
   robots: {

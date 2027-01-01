@@ -7,6 +7,7 @@ import { useWindowStore, type WindowState } from "../store/useWindowStore";
 import { useSettingsStore } from "../store/useSettingsStore";
 import { StartMenu } from "./StartMenu";
 import { PowerDialog } from "./PowerDialog";
+import { OsGlass } from "./OsGlass";
 import { VolumeIcon, NetworkIcon, PinIcon } from "./icons/OSIcons";
 import { APPS, appToWindowState, type AppId, type AppConfig } from "../lib/apps";
 
@@ -142,7 +143,12 @@ export function Panel() {
         <>
             <div
                 data-taskbar
-                className="absolute bottom-0 left-0 right-0 h-12 bg-os-panel/95 border-t border-os-border flex items-center gap-2 px-2 z-[100] backdrop-blur-md overflow-hidden"
+                className="absolute bottom-0 left-0 right-0 h-12 z-[100]"
+            >
+            <OsGlass
+                variant="panel"
+                borderRadius={0}
+                className="h-full w-full border-t border-os-border flex items-center gap-2 px-2 overflow-hidden"
             >
                 {/* Start button */}
                 <button
@@ -242,6 +248,7 @@ export function Panel() {
                         {currentTime ?? "--:--"}
                     </span>
                 </div>
+            </OsGlass>
             </div>
 
             {/* Context menu */}
@@ -250,7 +257,12 @@ export function Panel() {
                     data-taskbar-context-menu
                     style={{ left: contextMenu.x, top: contextMenu.y }}
                     onPointerDown={(e) => e.stopPropagation()}
-                    className="fixed z-[300] min-w-[190px] bg-os-menu border border-os-border-strong rounded-md shadow-2xl py-1 text-sm text-os-text"
+                    className="fixed z-[300] min-w-[190px]"
+                >
+                <OsGlass
+                    variant="popup"
+                    borderRadius={8}
+                    className="min-w-[190px] border border-os-border-strong rounded-md py-1 text-sm text-os-text"
                 >
                     <button
                         type="button"
@@ -286,6 +298,7 @@ export function Panel() {
                             </button>
                         </>
                     )}
+                </OsGlass>
                 </div>
             )}
 
