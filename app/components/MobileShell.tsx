@@ -22,11 +22,6 @@ import {
     Sun,
     Type,
     Phone,
-    Bluetooth,
-    Volume2,
-    Plane,
-    MapPin,
-    BatteryCharging,
 } from "lucide-react";
 import { useWindowStore } from "@/app/store/useWindowStore";
 import {
@@ -36,6 +31,7 @@ import {
 } from "@/app/store/useSettingsStore";
 import { APP_LIST, APPS, appToWindowState, type AppId } from "@/app/lib/apps";
 import { loadJSON, saveJSON } from "@/app/lib/storage";
+import { OsGlass } from "./OsGlass";
 
 const LONG_PRESS_MS = 350;
 const LAYOUT_KEY = "mobileHomeLayout_v5";
@@ -160,9 +156,9 @@ function loadLayout(): LayoutState {
 
     let dock: ItemId[] = Array.isArray(raw.dock)
         ? raw.dock.filter(
-              (id): id is ItemId =>
-                  id === PHONE_ID || validIds.has(id as string)
-          )
+            (id): id is ItemId =>
+                id === PHONE_ID || validIds.has(id as string)
+        )
         : base.dock;
 
     dock = Array.from(new Set(dock)).slice(0, MAX_DOCK);
@@ -370,15 +366,6 @@ function sameTarget(a: HitTarget | null, b: HitTarget | null): boolean {
     return false;
 }
 
-const QUICK_TILES_DECOR = [
-    { id: "wifi", label: "Wi-Fi", Icon: Wifi },
-    { id: "bluetooth", label: "Bluetooth", Icon: Bluetooth },
-    { id: "sound", label: "Sound", Icon: Volume2 },
-    { id: "airplane", label: "Airplane", Icon: Plane },
-    { id: "location", label: "Location", Icon: MapPin },
-    { id: "battery", label: "Battery", Icon: BatteryCharging },
-] as const;
-
 export function MobileShell() {
     const windows = useWindowStore((s) => s.windows);
     const activeWindowId = useWindowStore((s) => s.activeWindowId);
@@ -406,15 +393,6 @@ export function MobileShell() {
         dock: Array(MAX_DOCK).fill(null),
         gridRect: null,
         dockRect: null,
-    });
-
-    const [quickToggles, setQuickToggles] = useState<Record<string, boolean>>({
-        wifi: true,
-        bluetooth: false,
-        sound: true,
-        airplane: false,
-        location: false,
-        battery: false,
     });
 
     const gridRef = useRef<HTMLDivElement>(null);
@@ -740,37 +718,37 @@ export function MobileShell() {
 
     const onItemPointerDown =
         (id: ItemId, from: "grid" | "dock") =>
-        (e: ReactPointerEvent<HTMLButtonElement>) => {
-            if (e.pointerType === "mouse" && e.button !== 0) return;
-            if (activeWin || sheetOpenRef.current) return;
-            e.stopPropagation();
-            e.preventDefault();
+            (e: ReactPointerEvent<HTMLButtonElement>) => {
+                if (e.pointerType === "mouse" && e.button !== 0) return;
+                if (activeWin || sheetOpenRef.current) return;
+                e.stopPropagation();
+                e.preventDefault();
 
-            try {
-                e.currentTarget.setPointerCapture(e.pointerId);
-            } catch {
-                /* */
-            }
+                try {
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                } catch {
+                    /* */
+                }
 
-            if (editingRef.current) {
-                startDrag(id, from, e.clientX, e.clientY, e.pointerId);
-                return;
-            }
+                if (editingRef.current) {
+                    startDrag(id, from, e.clientX, e.clientY, e.pointerId);
+                    return;
+                }
 
-            clearLongPress();
-            pressRef.current = {
-                id,
-                from,
-                pointerId: e.pointerId,
-                startX: e.clientX,
-                startY: e.clientY,
+                clearLongPress();
+                pressRef.current = {
+                    id,
+                    from,
+                    pointerId: e.pointerId,
+                    startX: e.clientX,
+                    startY: e.clientY,
+                };
+                longPressTimer.current = window.setTimeout(() => {
+                    const p = pressRef.current;
+                    if (!p || p.id !== id) return;
+                    startDrag(id, from, p.startX, p.startY, p.pointerId);
+                }, LONG_PRESS_MS);
             };
-            longPressTimer.current = window.setTimeout(() => {
-                const p = pressRef.current;
-                if (!p || p.id !== id) return;
-                startDrag(id, from, p.startX, p.startY, p.pointerId);
-            }, LONG_PRESS_MS);
-        };
 
     const onItemPointerMove = (e: ReactPointerEvent<HTMLButtonElement>) => {
         const d = dragRef.current;
@@ -1017,13 +995,6 @@ export function MobileShell() {
 
     const ready = !!centers.gridRect && !!centers.dockRect;
 
-    const quickTiles = [
-        ...QUICK_TILES_DECOR.slice(0, 2),
-        { id: "theme", label: theme === "dark" ? "Dark" : "Light", Icon: theme === "dark" ? Moon : Sun, kind: "theme" as const },
-        { id: "settings", label: "Settings", Icon: SettingsIcon, kind: "settings" as const },
-        ...QUICK_TILES_DECOR.slice(2),
-    ];
-
     return (
         <div
             className="srza-mobile-root relative w-full h-[100dvh] overflow-hidden bg-os-bg flex flex-col"
@@ -1054,20 +1025,22 @@ export function MobileShell() {
                 onPointerMove={onPullPointerMove}
                 onPointerUp={onPullPointerUp}
                 onPointerCancel={onPullPointerUp}
-                className="shrink-0 px-4 pt-1 pb-1 flex items-center justify-between text-os-text z-50 select-none touch-none"
+                className="shrink-0 px-4 pt-1.5 pb-1.5 flex items-center justify-between text-os-text z-50 select-none touch-none"
             >
                 <motion.div
-                    style={{ opacity: statusClockOpacity }}
-                    className="flex items-baseline gap-1.5 min-w-0"
+                    style={{ opacity: sheetOpen ? statusClockOpacity : 1 }}
+                    className="flex items-center gap-2 min-w-0"
                 >
-                    <span className="text-[15px] font-semibold tabular-nums tracking-tight">
+                    <span className="text-[15px] font-semibold tabular-nums tracking-tight leading-none text-os-text">
                         {time ?? "--:--"}
                     </span>
-                    <span className="text-[11px] text-os-muted truncate">
-                        {dateShort}
-                    </span>
+                    {dateShort && (
+                        <span className="text-[11px] text-os-muted truncate leading-none pt-0.5">
+                            {dateShort}
+                        </span>
+                    )}
                 </motion.div>
-                <div className="flex items-center gap-1.5 text-os-text/90">
+                <div className="flex items-center gap-2 text-os-text/90 shrink-0">
                     <Signal size={14} strokeWidth={2.2} />
                     <Wifi size={14} strokeWidth={2.2} />
                     <BatteryFull size={16} strokeWidth={2.2} />
@@ -1190,16 +1163,14 @@ export function MobileShell() {
                                                         key={`${colLine}-${rowLine}`}
                                                         className="absolute w-[3px] h-[3px] rounded-[0.5px]"
                                                         style={{
-                                                            left: `${
-                                                                (colLine /
+                                                            left: `${(colLine /
                                                                     COLS) *
                                                                 100
-                                                            }%`,
-                                                            top: `${
-                                                                (rowLine /
+                                                                }%`,
+                                                            top: `${(rowLine /
                                                                     ROWS) *
                                                                 100
-                                                            }%`,
+                                                                }%`,
                                                             transform:
                                                                 "translate(-50%, -50%)",
                                                             backgroundColor:
@@ -1227,11 +1198,10 @@ export function MobileShell() {
                                         setPage(i);
                                         pageRef.current = i;
                                     }}
-                                    className={`h-1.5 rounded-full transition-all ${
-                                        i === page
+                                    className={`h-1.5 rounded-full transition-all ${i === page
                                             ? "w-5 bg-os-text/90"
                                             : "w-1.5 bg-os-text/35"
-                                    }`}
+                                        }`}
                                 />
                             ))}
                         </div>
@@ -1239,41 +1209,50 @@ export function MobileShell() {
                 )}
             </div>
 
-            {/* Dock / bottom panel */}
+            {/* Dock / bottom panel — Liquid Glass */}
             {!activeWin && (
                 <div className="shrink-0 px-3 pb-2 z-40">
-                    <div
-                        ref={dockRef}
-                        className="flex items-stretch justify-around gap-1 p-2 rounded-[28px] bg-os-panel/75 backdrop-blur-2xl border border-os-border shadow-2xl"
+                    <OsGlass
+                        variant="panel"
+                        borderRadius={28}
+                        className="w-full border border-os-border shadow-2xl overflow-hidden"
                         style={{ minHeight: ICON + 16 }}
                     >
-                        {Array.from({ length: MAX_DOCK }).map((_, index) => {
-                            const isHover =
-                                hover?.zone === "dock" &&
-                                hover.dockIndex === index &&
-                                !!drag;
-                            return (
-                                <div
-                                    key={`dock-slot-${index}`}
-                                    data-dock-slot={index}
-                                    className="flex-1 flex items-center justify-center relative"
-                                    style={{ minHeight: ICON }}
-                                >
-                                    {isHover && (
+                        <div
+                            ref={dockRef}
+                            className="flex items-stretch justify-around gap-1 p-2 w-full"
+                            style={{ minHeight: ICON + 16 }}
+                        >
+                            {Array.from({ length: MAX_DOCK }).map(
+                                (_, index) => {
+                                    const isHover =
+                                        hover?.zone === "dock" &&
+                                        hover.dockIndex === index &&
+                                        !!drag;
+                                    return (
                                         <div
-                                            className="rounded-[21px] border pointer-events-none"
-                                            style={{
-                                                width: ICON + 8,
-                                                height: ICON + 8,
-                                                borderColor:
-                                                    "color-mix(in srgb, var(--os-text) 32%, transparent)",
-                                            }}
-                                        />
-                                    )}
-                                </div>
-                            );
-                        })}
-                    </div>
+                                            key={`dock-slot-${index}`}
+                                            data-dock-slot={index}
+                                            className="flex-1 flex items-center justify-center relative"
+                                            style={{ minHeight: ICON }}
+                                        >
+                                            {isHover && (
+                                                <div
+                                                    className="rounded-[21px] border pointer-events-none"
+                                                    style={{
+                                                        width: ICON + 8,
+                                                        height: ICON + 8,
+                                                        borderColor:
+                                                            "color-mix(in srgb, var(--os-text) 32%, transparent)",
+                                                    }}
+                                                />
+                                            )}
+                                        </div>
+                                    );
+                                }
+                            )}
+                        </div>
+                    </OsGlass>
                 </div>
             )}
 
@@ -1298,7 +1277,7 @@ export function MobileShell() {
                                 cx =
                                     dr.left +
                                     ((item.dockIndex! + 0.5) / MAX_DOCK) *
-                                        dr.width;
+                                    dr.width;
                                 cy = dr.top + dr.height / 2;
                             }
                         } else {
@@ -1357,7 +1336,7 @@ export function MobileShell() {
                 </div>
             )}
 
-            {/* Quick settings sheet — Samsung One UI style */}
+            {/* Quick settings sheet — Liquid Glass */}
             {sheetOpen && (
                 <>
                     <motion.div
@@ -1374,155 +1353,126 @@ export function MobileShell() {
                             paddingTop: "env(safe-area-inset-top)",
                         }}
                     >
-                        <div className="rounded-b-[30px] bg-os-panel/95 backdrop-blur-2xl border-b border-os-border shadow-2xl px-4 pt-2 pb-5">
+                        <OsGlass
+                            variant="menu"
+                            borderRadius={30}
+                            className="rounded-b-[30px] border-b border-os-border shadow-2xl overflow-hidden"
+                        >
                             <div
                                 onPointerDown={onPullPointerDown}
                                 onPointerMove={onPullPointerMove}
                                 onPointerUp={onPullPointerUp}
                                 onPointerCancel={onPullPointerUp}
-                                className="touch-none select-none"
+                                className="touch-none select-none px-5 pt-2 pb-6"
                             >
                                 <div className="flex justify-center mb-3">
                                     <div className="w-10 h-1 rounded-full bg-os-muted/40" />
                                 </div>
-
-                                {/* Header */}
-                                <div className="flex items-center justify-between mb-1">
-                                    <div className="flex items-center gap-2 min-w-0">
-                                        <div className="w-8 h-8 rounded-[10px] bg-accent/15 border border-accent/40 flex items-center justify-center overflow-hidden p-1 shrink-0">
-                                            <Image
-                                                src={logoSrc}
-                                                alt="SRZA OS"
-                                                width={22}
-                                                height={22}
-                                                className="object-contain w-full h-full"
-                                            />
-                                        </div>
-                                        <div className="min-w-0">
-                                            <div className="text-sm font-semibold text-os-text leading-tight">
-                                                SRZA{" "}
-                                                <span className="text-accent">
-                                                    OS
-                                                </span>
-                                            </div>
-                                            <div className="text-[10px] text-os-muted leading-tight truncate">
-                                                Personal Portfolio System
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div className="text-right shrink-0">
-                                        <div className="text-xl font-semibold tabular-nums tracking-tight text-os-text leading-none">
-                                            {time ?? "--:--"}
-                                        </div>
-                                        <div className="text-[10px] text-os-muted mt-0.5">
-                                            {dateShort}
-                                        </div>
-                                    </div>
+                                <div className="flex items-center justify-end gap-1.5 text-os-muted mb-3 px-1">
+                                    <Signal size={14} />
+                                    <Wifi size={14} />
+                                    <BatteryFull size={15} />
                                 </div>
-                            </div>
-
-                            {/* Quick tiles — 4-col × 2-row */}
-                            <div className="grid grid-cols-4 gap-2.5 mt-4">
-                                {quickTiles.map((tile) => {
-                                    const isTheme =
-                                        "kind" in tile &&
-                                        tile.kind === "theme";
-                                    const isSettings =
-                                        "kind" in tile &&
-                                        tile.kind === "settings";
-                                    const isToggle =
-                                        !("kind" in tile);
-                                    const active = isTheme
-                                        ? true
-                                        : isSettings
-                                        ? true
-                                        : isToggle
-                                        ? !!quickToggles[tile.id]
-                                        : false;
-                                    const Icon = tile.Icon;
-
-                                    return (
-                                        <button
-                                            key={tile.id}
-                                            type="button"
-                                            onClick={() => {
-                                                if (isTheme) {
-                                                    setTheme(
-                                                        theme === "dark"
-                                                            ? "light"
-                                                            : "dark"
-                                                    );
-                                                } else if (isSettings) {
-                                                    closeSheet();
-                                                    openApp(
-                                                        "settings" as AppId
-                                                    );
-                                                } else if (isToggle) {
-                                                    setQuickToggles((q) => ({
-                                                        ...q,
-                                                        [tile.id]:
-                                                            !q[tile.id],
-                                                    }));
-                                                }
-                                            }}
-                                            className={`relative flex flex-col items-center justify-center gap-1 aspect-square rounded-[18px] border transition-all active:scale-95 ${
-                                                active
-                                                    ? "bg-accent/20 border-accent/45 text-accent"
-                                                    : "bg-os-card border-os-border text-os-muted"
-                                            }`}
-                                        >
-                                            <Icon size={21} />
-                                            <span className="text-[9.5px] font-medium leading-none">
-                                                {tile.label}
-                                            </span>
-                                        </button>
-                                    );
-                                })}
-                            </div>
-
-                            {/* Text size slider */}
-                            <div className="rounded-2xl border border-os-border bg-os-card/70 px-4 py-3 mt-4">
-                                <div className="flex items-center justify-between mb-2">
-                                    <div className="flex items-center gap-2 text-os-text">
-                                        <Type
-                                            size={15}
-                                            className="text-accent"
+                                <div className="flex flex-col items-center mb-6">
+                                    <div className="w-14 h-14 rounded-full border border-accent/40 bg-accent/10 overflow-hidden p-2.5 flex items-center justify-center mb-3">
+                                        <Image
+                                            src={logoSrc}
+                                            alt="SRZA OS"
+                                            width={36}
+                                            height={36}
+                                            className="object-contain w-full h-full"
                                         />
-                                        <span className="text-xs font-medium">
-                                            Text size
-                                        </span>
                                     </div>
-                                    <span className="text-[11px] font-mono text-os-muted">
-                                        {fontSize}px
-                                    </span>
+                                    <div className="text-sm font-semibold text-os-text mb-1">
+                                        SRZA{" "}
+                                        <span className="text-accent">OS</span>
+                                    </div>
+                                    <div className="text-3xl font-semibold tabular-nums tracking-tight text-os-text leading-none">
+                                        {time ?? "--:--"}
+                                    </div>
+                                    <div className="text-xs text-os-muted mt-1">
+                                        {dateShort}
+                                    </div>
                                 </div>
-                                <div className="flex items-center gap-3">
-                                    <span className="text-[11px] text-os-muted">
-                                        A
-                                    </span>
-                                    <input
-                                        type="range"
-                                        min={MIN_FONT_SIZE}
-                                        max={MAX_FONT_SIZE}
-                                        step={1}
-                                        value={fontSize}
-                                        onChange={(e) =>
-                                            setFontSize(
-                                                Number(e.target.value)
+
+                                <div className="flex items-center justify-center gap-10 mb-6">
+                                    <button
+                                        type="button"
+                                        aria-label="Toggle theme"
+                                        onClick={() =>
+                                            setTheme(
+                                                theme === "dark"
+                                                    ? "light"
+                                                    : "dark"
                                             )
                                         }
-                                        className="flex-1 accent-[var(--accent)]"
-                                        style={{ touchAction: "auto" }}
-                                        onPointerDown={(e) =>
-                                            e.stopPropagation()
-                                        }
-                                    />
-                                    <span className="text-base text-os-muted font-medium">
-                                        A
-                                    </span>
+                                        className={`w-14 h-14 rounded-full flex items-center justify-center border active:scale-95 transition-transform ${theme === "dark"
+                                                ? "bg-accent text-os-bg border-accent"
+                                                : "bg-os-card border-os-border text-os-text"
+                                            }`}
+                                    >
+                                        {theme === "dark" ? (
+                                            <Moon size={22} />
+                                        ) : (
+                                            <Sun size={22} />
+                                        )}
+                                    </button>
+                                    <button
+                                        type="button"
+                                        aria-label="Settings"
+                                        onClick={() => {
+                                            closeSheet();
+                                            openApp("settings" as AppId);
+                                        }}
+                                        className="w-14 h-14 rounded-full flex items-center justify-center border border-os-border bg-os-card text-os-text active:scale-95 transition-transform"
+                                    >
+                                        <SettingsIcon size={22} />
+                                    </button>
+                                </div>
+
+                                <div className="rounded-2xl border border-os-border bg-os-card/70 px-4 py-3">
+                                    <div className="flex items-center justify-between mb-2">
+                                        <div className="flex items-center gap-2 text-os-text">
+                                            <Type
+                                                size={15}
+                                                className="text-accent"
+                                            />
+                                            <span className="text-xs font-medium">
+                                                Text size
+                                            </span>
+                                        </div>
+                                        <span className="text-[11px] font-mono text-os-muted">
+                                            {fontSize}px
+                                        </span>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-[11px] text-os-muted">
+                                            A
+                                        </span>
+                                        <input
+                                            type="range"
+                                            min={MIN_FONT_SIZE}
+                                            max={MAX_FONT_SIZE}
+                                            step={1}
+                                            value={fontSize}
+                                            onChange={(e) =>
+                                                setFontSize(
+                                                    Number(e.target.value)
+                                                )
+                                            }
+                                            className="flex-1 accent-[var(--accent)]"
+                                            style={{ touchAction: "auto" }}
+                                            onPointerDown={(e) =>
+                                                e.stopPropagation()
+                                            }
+                                        />
+                                        <span className="text-base text-os-muted font-medium">
+                                            A
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </OsGlass>
                     </motion.div>
                 </>
             )}
@@ -1563,9 +1513,8 @@ function ItemButton({
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
             onContextMenu={(e) => e.preventDefault()}
-            className={`relative touch-none select-none flex items-center justify-center ${
-                editing && !dragging ? "srza-jiggle" : ""
-            }`}
+            className={`relative touch-none select-none flex items-center justify-center ${editing && !dragging ? "srza-jiggle" : ""
+                }`}
             style={{
                 width: ICON,
                 height: ICON,
@@ -1581,11 +1530,10 @@ function ItemButton({
                 }}
             >
                 <div
-                    className={`flex items-center justify-center bg-os-card border border-os-border ${
-                        dragging
+                    className={`flex items-center justify-center bg-os-card border border-os-border ${dragging
                             ? "shadow-2xl ring-1 ring-os-text/25"
                             : "shadow-sm"
-                    }`}
+                        }`}
                     style={{
                         width: ICON,
                         height: ICON,
